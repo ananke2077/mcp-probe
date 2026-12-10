@@ -1,5 +1,9 @@
 # mcp-probe
 
+[![CI](https://github.com/ananke2077/mcp-probe/actions/workflows/mcp-probe.yml/badge.svg)](https://github.com/ananke2077/mcp-probe/actions/workflows/mcp-probe.yml)
+[![npm](https://img.shields.io/npm/v/@ananke2077/mcp-probe.svg)](https://www.npmjs.com/package/@ananke2077/mcp-probe)
+[![license](https://img.shields.io/github/license/ananke2077/mcp-probe.svg)](LICENSE)
+
 **Behavior-level contract testing for MCP servers.** Start the real server, perform the real MCP handshake, make real tool calls, and report where the declared contract and the observed behavior disagree.
 
 Static linters read the server source or the advertised schemas; they cannot see that `readOnlyHint: true` writes a file, that a domain error comes back as a bare string, that the same "idempotent" call mutates state again, or that a single response is 200 KB. mcp-probe runs the server and measures those things.
