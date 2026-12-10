@@ -1,5 +1,5 @@
 {
-  "name": "mcp-probe",
+  "name": "@ananke2077/mcp-probe",
   "version": "0.1.0",
   "description": "Behavior-level contract testing for MCP servers: 20 runtime probes, evidence-backed HTML/JSON reports, baseline regression and a CI gate.",
   "type": "module",
@@ -47,5 +47,8 @@
   "bugs": {
     "url": "https://github.com/ananke2077/mcp-probe/issues"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
 }

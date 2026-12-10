@@ -56,7 +56,11 @@ Full method, spec references and false-positive controls: [docs/PROBES.md](docs/
 ## Quick start
 
 ```bash
-# Node.js >= 20 is enough to run mcp-probe; servers may need their own runtime
+# npm (recommended): https://www.npmjs.com/package/@ananke2077/mcp-probe
+npx @ananke2077/mcp-probe init              # writes mcp-probe.config.json
+npx @ananke2077/mcp-probe scan --config mcp-probe.config.json --out reports/
+
+# or from a clone (Node.js >= 20; servers may need their own runtime)
 node bin/mcp-probe.mjs init                 # writes mcp-probe.config.json
 node bin/mcp-probe.mjs doctor --config mcp-probe.config.json
 node bin/mcp-probe.mjs scan --config mcp-probe.config.json --out reports/

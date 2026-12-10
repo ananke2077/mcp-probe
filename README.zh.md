@@ -7,6 +7,11 @@
 ## 快速开始
 
 ```bash
+# 从 npm（推荐）：https://www.npmjs.com/package/@ananke2077/mcp-probe
+npx @ananke2077/mcp-probe init
+npx @ananke2077/mcp-probe scan --config mcp-probe.config.json --out reports/
+
+# 或本地克隆
 node bin/mcp-probe.mjs init
 node bin/mcp-probe.mjs doctor --config mcp-probe.config.json
 node bin/mcp-probe.mjs scan --config mcp-probe.config.json --out reports/

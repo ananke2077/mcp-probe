@@ -9,3 +9,4 @@
 - Labeled corpus of 14 executable fixtures with benchmark assertions for recall, false-positive rate, clean-server false positives and per-server runtime.
 - GitHub composite action and workflow.
 - Real-world scan matrix of 13 published MCP servers; triage in `docs/FINDINGS.md`.
+- Published to npm as `@ananke2077/mcp-probe` (the unscoped name `mcp-probe` was rejected by npm as too similar to `mcpprobe`).
