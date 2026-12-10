@@ -1,84 +1,96 @@
-# Publishing without git on PATH
+# 发布步骤（照抄即可）
 
-This machine has no `git`, `npm` or `pnpm` on `PATH`. A portable MinGit is available at `D:\dsh-workspace\_tools\MinGit\cmd\git.exe`, and the repository already has a complete commit history (scaffold → protocol → probes → tests → CI → docs → release) plus a `v0.1.0` tag. Inspect it with:
+> 本地已就绪：`main` 分支 6 个 commit、标签 `v0.1.0`、`origin` 已指向 `https://github.com/ananke2077/mcp-probe.git`、工作区干净、MinGit 在 `D:\dsh-workspace\_tools\MinGit\cmd\git.exe`。
+> 下文 `<TOKEN>` 是占位符，**不要**把真实 token 写进任何文件。
+
+## 第 1 步：建仓库
+
+打开 <https://github.com/new>，逐项填：
+
+| 字段 | 填什么 |
+|---|---|
+| Owner | `ananke2077`（默认就是） |
+| Repository name | `mcp-probe`（全小写 + 连字符；不要 `mcp_probe`、`MCP-Probe`） |
+| Description | `Behavior-level contract testing for MCP servers: 20 runtime probes, HTML/JSON reports, baseline regression` |
+| Visibility | **Public** |
+| Add a README file | **不勾** |
+| Add .gitignore | **None** |
+| Choose a license | **None** |
+
+点 **Create repository**。建完停在 Quick setup 页面，**不要**点 "uploading an existing file"。
+
+## 第 2 步：建推送用的 token
+
+1. 打开 <https://github.com/settings/tokens/new?scopes=repo&description=mcp-probe>
+2. Note 已预填 `mcp-probe`；Expiration 选 **30 days**；勾 **`repo`**
+3. 点 Generate token，复制 `ghp_...`（只显示一次）
+
+## 第 3 步：推送
+
+在 PowerShell 里跑这一条（用户名 `ananke2077`，密码处粘贴 token）：
 
 ```powershell
-& "D:\dsh-workspace\_tools\MinGit\cmd\git.exe" -C D:\dsh-workspace\mcp-probe log --oneline --decorate
+& "D:\dsh-workspace\_tools\MinGit\cmd\git.exe" -C D:\dsh-workspace\mcp-probe push -u origin main --tags
 ```
 
-A `git bundle` with the complete history is at `D:\dsh-workspace\mcp-probe.bundle`.
+期望看到：`To https://github.com/ananke2077/mcp-probe.git` + `branch 'main' -> 'main'` + `[new tag] v0.1.0`。
 
-## 1. Create the repository
+常见报错与处理：
 
-Open <https://github.com/new> and use:
+| 报错 | 原因 | 处理 |
+|---|---|---|
+| `Authentication failed` | 密码处填了 GitHub 密码 | 改成 token |
+| `could not read Username` | MinGit 没有凭据管理器 | 用带 token 的 URL 推一次：`git remote set-url origin https://ananke2077:<TOKEN>@github.com/ananke2077/mcp-probe.git`，推完改回无 token 的 URL |
+| `Repository not found` | 仓库没建或名字拼错 | 回第 1 步核对 |
+| `src refspec main does not match` | 不在 main 分支 | `git -C D:\dsh-workspace\mcp-probe branch -M main` |
 
-- **Repository name:** `mcp-probe`
-- **Description:** `Behavior-level contract testing for MCP servers: 20 runtime probes, HTML/JSON reports, baseline regression`
-- **Visibility:** Public
-- **Initialize this repository:** leave all boxes unchecked (no README, no .gitignore, no license)
+推完验证：<https://github.com/ananke2077/mcp-probe> 能看到 40+ 文件、README 正常渲染、Actions 页有 `mcp-probe` 工作流。
 
-## 2. Push the existing history (recommended)
+## 第 4 步：发 npm
 
-1. Create a token with `repo` scope: <https://github.com/settings/tokens/new?scopes=repo&description=mcp-probe>
-2. From `D:\dsh-workspace\mcp-probe` run:
+1. 建 token：<https://www.npmjs.com/settings/ananke2077/tokens/new>
+   - Name：`mcp-probe-publish`
+   - Expiration：30 days
+   - Permissions：**Read and write**
+   - Packages：**All packages**（首次新包选不到具体包）
+2. 写认证文件（**已在 .gitignore 里，不会被提交**）：
 
 ```powershell
-node scripts/push-to-github.mjs https://github.com/<your-user>/mcp-probe.git
+Set-Content -LiteralPath "D:\dsh-workspace\mcp-probe\.npmrc" -Value "//registry.npmjs.org/:_authToken=<TOKEN>" -Encoding utf8
 ```
 
-The script uses `D:\dsh-workspace\_tools\MinGit\cmd\git.exe`, adds `origin`, pushes `main` and `v0.1.0`. When Git asks for a password, paste the token (not your GitHub password).
-
-Alternative with the bundle:
+3. 发布（本机没有 npm CLI，用运行时的 pnpm）：
 
 ```powershell
-& "D:\dsh-workspace\_tools\MinGit\cmd\git.exe" clone D:\dsh-workspace\mcp-probe.bundle mcp-probe-push
-cd mcp-probe-push
-& "D:\dsh-workspace\_tools\MinGit\cmd\git.exe" remote add origin https://github.com/<your-user>/mcp-probe.git
-& "D:\dsh-workspace\_tools\MinGit\cmd\git.exe" push -u origin main
-& "D:\dsh-workspace\_tools\MinGit\cmd\git.exe" push origin v0.1.0
+Set-Location D:\dsh-workspace\mcp-probe
+& "C:\Users\lenovo\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe" "C:\Users\lenovo\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\pnpm\bin\pnpm.mjs" publish --access public --no-git-checks
 ```
 
-## 3. Fallback: web upload (no history)
+常见报错与处理：
 
-If pushing is not possible, upload via `https://github.com/<your-user>/mcp-probe/upload/main`. This preserves files but **not** commit history, so prefer step 2.
+| 报错 | 处理 |
+|---|---|
+| `403 Forbidden` + 包名相似 | 改用 scoped：把 package.json 的 `"name"` 改成 `@ananke2077/mcp-probe` 再发 |
+| `EOTP` / 要求 2FA | token 类型改选 **Automation**，或在 npm 设置里开启 "Bypass 2FA for automation" |
+| `EPUBLISHCONFLICT` | 版本号已存在：改 `"version": "0.1.1"` 再发 |
+| `no such file .npmrc` | 第 2 步没写成功，重写；注意路径必须在 mcp-probe 目录下 |
 
-Do **not** upload:
+发布成功验证：<https://www.npmjs.com/package/mcp-probe>（约 1–2 分钟生效），以及：
 
-- `servers/node_modules/`
-- `servers/.venv/`
-- `servers/.venv-legacy/`
-- `.work/`
-- `bench/.tmp/`
-- `servers/servers.local.json` (host-specific, contains fake local credentials)
+```powershell
+npx mcp-probe list-probes
+```
 
-Upload `reports/real8/`, `reports/corpus/`, `bench/results/` and `docs/` so the report and triage are visible. A zip with the upload set is at `D:\dsh-workspace\mcp-probe-release.zip`.
+## 第 5 步：发布后自检
 
-## 4. Verify CI
+- [ ] GitHub 首页 README 渲染正常，导航能进 `docs/`、`fixtures/`、`src/`
+- [ ] Actions 页 `mcp-probe` 工作流无红色失败
+- [ ] `reports/real8/report.html` 能在仓库里直接点开（GitHub 不渲染 HTML，需 Raw 下载；无所谓）
+- [ ] npm 页面版本 `0.1.0`，`repository` 链接指回 GitHub
+- [ ] 把两个链接发给 Harness 核对线上/本地一致性
 
-- Actions tab: `https://github.com/<your-user>/mcp-probe/actions`
-- `selftest` runs `node scripts/run-tests.mjs tests/unit tests/integration` and `node bin/mcp-probe.mjs bench` on Ubuntu and Windows.
-- `dogfood` runs the composite action against `fixtures/scan.config.json` and uploads an HTML report.
-- Code scanning: **Settings → Code security → Code scanning** shows the SARIF upload from the dogfood job.
+## 备选：push 不通时用网页上传
 
-If SARIF upload fails on a fork, it is `continue-on-error` in the action.
-
-## 5. Optional: publish to npm
-
-The package is publishable (`bin`, `files`, zero dependencies, `mcp-probe` name is unused on npm as of 2026-12-10), but this project does not publish automatically.
-
-1. Create an npm token: <https://www.npmjs.com/settings/<your-user>/tokens> (Automation token).
-2. On a machine with npm: `npm login`, then `npm publish --access public`.
-3. Users can then run `npx mcp-probe scan --config servers.json`.
-
-## 6. Optional: real-server matrix
-
-The `real-servers` workflow is manual (`workflow_dispatch`) because it installs third-party packages. It scans `servers/servers.example.json` (official servers) and uploads `reports/real`.
-
-## Links
-
-- New repository: <https://github.com/new>
-- Create a push token: <https://github.com/settings/tokens/new?scopes=repo&description=mcp-probe>
-- Upload page (fallback): `https://github.com/<your-user>/mcp-probe/upload/main`
-- Actions: `https://github.com/<your-user>/mcp-probe/actions`
-- Code scanning settings: `https://github.com/<your-user>/mcp-probe/settings/security_analysis`
-- npm tokens: <https://www.npmjs.com/settings/<your-user>/tokens>
+1. 解压 `D:\dsh-workspace\mcp-probe-release.zip`（94 个文件）
+2. 打开 <https://github.com/ananke2077/mcp-probe/upload/main>
+3. 把解压后的**内容**（不是外层文件夹）全选拖进去，Commit message 填 `release: mcp-probe v0.1.0`
