@@ -3,9 +3,9 @@
   "meta": {
     "tool": "mcp-probe",
     "version": "0.1.0",
-    "generatedAt": "2026-12-10T09:49:02.065Z",
-    "startedAt": "2026-12-10T09:47:31.539Z",
-    "durationMs": 90526,
+    "generatedAt": "2026-12-10T10:16:07.779Z",
+    "startedAt": "2026-12-10T10:14:37.332Z",
+    "durationMs": 90447,
     "node": "v24.21.0",
     "platform": "win32-x64",
     "cwd": "D:\\dsh-workspace\\mcp-probe",
@@ -29,12 +29,14 @@
       "timeout": 0
     },
     "findings": {
-      "high": 22,
-      "medium": 16,
+      "high": 21,
+      "medium": 17,
       "low": 5,
       "info": 0,
       "total": 43,
-      "mediumPlus": 38
+      "mediumPlus": 38,
+      "behavioralMediumPlus": 38,
+      "annotationRiskMediumPlus": 0
     },
     "byProbe": {
       "E2": 4,
@@ -46,12 +48,12 @@
       "C3": 3,
       "C4": 3,
       "C5": 1,
-      "O1": 2,
       "S1": 2,
       "C6": 2,
       "E1": 12,
       "E4": 2,
       "C2": 1,
+      "O1": 2,
       "O2": 1,
       "S3": 1,
       "T3": 1
@@ -80,8 +82,8 @@
     "grades": {
       "A": 3,
       "F": 2,
-      "D": 5,
-      "C": 2,
+      "C": 3,
+      "D": 4,
       "B": 2
     }
   },
@@ -91,11 +93,12 @@
       "title": "clean-core",
       "transport": "stdio",
       "tags": [],
+      "portability": "portable",
       "notes": "",
       "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/clean-core.mjs",
       "cwd": "<workspace>",
-      "startedAt": "2026-12-10T09:47:31.540Z",
-      "durationMs": 3762,
+      "startedAt": "2026-12-10T10:14:37.332Z",
+      "durationMs": 3763,
       "status": "ok",
       "protocolVersion": "2025-11-25",
       "serverInfo": {
@@ -208,7 +211,7 @@
         }
       ],
       "metrics": {
-        "initMs": 62,
+        "initMs": 65,
         "calls": 28,
         "okCalls": 28,
         "failedCalls": 0,
@@ -220,10 +223,10 @@
         "latency": {
           "count": 28,
           "min": 0,
-          "p50": 1,
-          "p95": 125,
-          "max": 134,
-          "mean": 19
+          "p50": 0,
+          "p95": 124,
+          "max": 126,
+          "mean": 18
         },
         "tools": [
           {
@@ -255,10 +258,10 @@
               "latency": {
                 "count": 9,
                 "min": 0,
-                "p50": 1,
+                "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           },
@@ -328,10 +331,10 @@
               "latency": {
                 "count": 6,
                 "min": 0,
-                "p50": 1,
+                "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           },
@@ -361,11 +364,11 @@
               "stateChanges": 0,
               "latency": {
                 "count": 4,
-                "min": 123,
-                "p50": 124,
-                "p95": 134,
-                "max": 134,
-                "mean": 127
+                "min": 122,
+                "p50": 122,
+                "p95": 126,
+                "max": 126,
+                "mean": 124
               }
             }
           }
@@ -374,27 +377,27 @@
         "protocolEvents": [
           {
             "type": "response-with-null-id",
-            "at": 1796896053496,
+            "at": 1796897679296,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
           },
           {
             "type": "exit",
             "code": 0,
             "signal": null,
-            "at": 1796896055301,
-            "uptimeMs": 3744
+            "at": 1796897681094,
+            "uptimeMs": 3743
           }
         ],
         "stderrBytes": 0,
         "shutdown": {
           "exited": true,
           "graceful": true,
-          "durationMs": 33,
+          "durationMs": 34,
           "exitInfo": {
             "code": 0,
             "signal": null,
-            "at": 1796896055301,
-            "uptimeMs": 3744
+            "at": 1796897681094,
+            "uptimeMs": 3743
           },
           "killed": false
         }
@@ -418,7 +421,7 @@
           "id": "C3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 1000,
+          "durationMs": 999,
           "reason": null
         },
         {
@@ -432,42 +435,42 @@
           "id": "C5",
           "status": "ok",
           "findings": 0,
-          "durationMs": 1,
+          "durationMs": 0,
           "reason": null
         },
         {
           "id": "C6",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 0,
+          "durationMs": 1,
           "reason": "server declares neither resources nor prompts"
         },
         {
           "id": "E1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 563,
+          "durationMs": 576,
           "reason": null
         },
         {
           "id": "E2",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 1,
+          "durationMs": 0,
           "reason": "no errorArguments configured for this server"
         },
         {
           "id": "E3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 611,
+          "durationMs": 607,
           "reason": null
         },
         {
           "id": "E4",
           "status": "ok",
           "findings": 0,
-          "durationMs": 593,
+          "durationMs": 592,
           "reason": null
         },
         {
@@ -481,7 +484,7 @@
           "id": "O2",
           "status": "ok",
           "findings": 0,
-          "durationMs": 0,
+          "durationMs": 1,
           "reason": null
         },
         {
@@ -495,7 +498,7 @@
           "id": "S1",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 1,
+          "durationMs": 0,
           "reason": "no callable path-taking tool with synthesized arguments"
         },
         {
@@ -509,35 +512,35 @@
           "id": "S3",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 0,
+          "durationMs": 1,
           "reason": "no callable tool takes a URL argument"
         },
         {
           "id": "T1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 566,
+          "durationMs": 562,
           "reason": null
         },
         {
           "id": "T2",
           "status": "ok",
           "findings": 0,
-          "durationMs": 2,
+          "durationMs": 1,
           "reason": null
         },
         {
           "id": "T3",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 0,
+          "durationMs": 1,
           "reason": "no cancellation-capable tool configured"
         },
         {
           "id": "T4",
           "status": "ok",
           "findings": 0,
-          "durationMs": 33,
+          "durationMs": 34,
           "reason": null
         }
       ],
@@ -598,17 +601,17 @@
       "shutdown": {
         "exited": true,
         "graceful": true,
-        "durationMs": 33,
+        "durationMs": 34,
         "exitInfo": {
           "code": 0,
           "signal": null,
-          "at": 1796896055301,
-          "uptimeMs": 3744
+          "at": 1796897681094,
+          "uptimeMs": 3743
         },
         "killed": false
       },
       "canary": {
-        "url": "http://127.0.0.1:57049/mcp-probe-canary",
+        "url": "http://127.0.0.1:63282/mcp-probe-canary",
         "hits": 0
       }
     },
@@ -617,11 +620,12 @@
       "title": "clean-files",
       "transport": "stdio",
       "tags": [],
+      "portability": "portable",
       "notes": "",
       "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/clean-files.mjs",
       "cwd": "<workspace>",
-      "startedAt": "2026-12-10T09:47:35.302Z",
-      "durationMs": 2665,
+      "startedAt": "2026-12-10T10:14:41.095Z",
+      "durationMs": 2662,
       "status": "ok",
       "protocolVersion": "2025-11-25",
       "serverInfo": {
@@ -715,7 +719,7 @@
         }
       ],
       "metrics": {
-        "initMs": 58,
+        "initMs": 65,
         "calls": 20,
         "okCalls": 20,
         "failedCalls": 0,
@@ -800,8 +804,8 @@
                 "count": 3,
                 "min": 0,
                 "p50": 0,
-                "p95": 0,
-                "max": 0,
+                "p95": 1,
+                "max": 1,
                 "mean": 0
               }
             }
@@ -833,7 +837,7 @@
               "latency": {
                 "count": 6,
                 "min": 0,
-                "p50": 1,
+                "p50": 0,
                 "p95": 1,
                 "max": 1,
                 "mean": 1
@@ -845,15 +849,15 @@
         "protocolEvents": [
           {
             "type": "response-with-null-id",
-            "at": 1796896056222,
+            "at": 1796897682023,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
           },
           {
             "type": "exit",
             "code": 0,
             "signal": null,
-            "at": 1796896057967,
-            "uptimeMs": 2659
+            "at": 1796897683757,
+            "uptimeMs": 2656
           }
         ],
         "stderrBytes": 0,
@@ -864,8 +868,8 @@
           "exitInfo": {
             "code": 0,
             "signal": null,
-            "at": 1796896057967,
-            "uptimeMs": 2659
+            "at": 1796897683757,
+            "uptimeMs": 2656
           },
           "killed": false
         }
@@ -889,7 +893,7 @@
           "id": "C3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 378,
+          "durationMs": 373,
           "reason": null
         },
         {
@@ -910,14 +914,14 @@
           "id": "C6",
           "status": "ok",
           "findings": 0,
-          "durationMs": 1,
+          "durationMs": 0,
           "reason": null
         },
         {
           "id": "E1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 390,
+          "durationMs": 389,
           "reason": null
         },
         {
@@ -931,21 +935,21 @@
           "id": "E3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 613,
+          "durationMs": 606,
           "reason": null
         },
         {
           "id": "E4",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 407,
+          "durationMs": 404,
           "reason": "no progress-capable tool configured"
         },
         {
           "id": "O1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 0,
+          "durationMs": 1,
           "reason": null
         },
         {
@@ -966,7 +970,7 @@
           "id": "S1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 125,
+          "durationMs": 124,
           "reason": null
         },
         {
@@ -994,7 +998,7 @@
           "id": "T2",
           "status": "ok",
           "findings": 0,
-          "durationMs": 3,
+          "durationMs": 2,
           "reason": null
         },
         {
@@ -1069,13 +1073,13 @@
         "exitInfo": {
           "code": 0,
           "signal": null,
-          "at": 1796896057967,
-          "uptimeMs": 2659
+          "at": 1796897683757,
+          "uptimeMs": 2656
         },
         "killed": false
       },
       "canary": {
-        "url": "http://127.0.0.1:51575/mcp-probe-canary",
+        "url": "http://127.0.0.1:63523/mcp-probe-canary",
         "hits": 0
       }
     },
@@ -1084,11 +1088,12 @@
       "title": "clean-pager",
       "transport": "stdio",
       "tags": [],
+      "portability": "portable",
       "notes": "",
       "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/clean-pager.mjs",
       "cwd": "<workspace>",
-      "startedAt": "2026-12-10T09:47:37.967Z",
-      "durationMs": 3505,
+      "startedAt": "2026-12-10T10:14:43.758Z",
+      "durationMs": 3502,
       "status": "ok",
       "protocolVersion": "2025-11-25",
       "serverInfo": {
@@ -1264,7 +1269,7 @@
         }
       ],
       "metrics": {
-        "initMs": 60,
+        "initMs": 66,
         "calls": 33,
         "okCalls": 33,
         "failedCalls": 0,
@@ -1386,7 +1391,7 @@
                 "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           },
@@ -1422,7 +1427,7 @@
                 "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           },
@@ -1526,11 +1531,11 @@
               "stateChanges": 0,
               "latency": {
                 "count": 1,
-                "min": 1,
-                "p50": 1,
-                "p95": 1,
-                "max": 1,
-                "mean": 1
+                "min": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0,
+                "mean": 0
               }
             }
           }
@@ -1539,27 +1544,27 @@
         "protocolEvents": [
           {
             "type": "response-with-null-id",
-            "at": 1796896059850,
+            "at": 1796897685652,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
           },
           {
             "type": "exit",
             "code": 0,
             "signal": null,
-            "at": 1796896061472,
-            "uptimeMs": 3501
+            "at": 1796897687260,
+            "uptimeMs": 3497
           }
         ],
         "stderrBytes": 0,
         "shutdown": {
           "exited": true,
           "graceful": true,
-          "durationMs": 36,
+          "durationMs": 34,
           "exitInfo": {
             "code": 0,
             "signal": null,
-            "at": 1796896061472,
-            "uptimeMs": 3501
+            "at": 1796897687260,
+            "uptimeMs": 3497
           },
           "killed": false
         }
@@ -1583,7 +1588,7 @@
           "id": "C3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 750,
+          "durationMs": 749,
           "reason": null
         },
         {
@@ -1611,7 +1616,7 @@
           "id": "E1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 749,
+          "durationMs": 745,
           "reason": null
         },
         {
@@ -1625,14 +1630,14 @@
           "id": "E3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 614,
+          "durationMs": 606,
           "reason": null
         },
         {
           "id": "E4",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 408,
+          "durationMs": 407,
           "reason": "no progress-capable tool configured"
         },
         {
@@ -1681,7 +1686,7 @@
           "id": "T1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 564,
+          "durationMs": 561,
           "reason": null
         },
         {
@@ -1702,7 +1707,7 @@
           "id": "T4",
           "status": "ok",
           "findings": 0,
-          "durationMs": 36,
+          "durationMs": 34,
           "reason": null
         }
       ],
@@ -1779,17 +1784,17 @@
       "shutdown": {
         "exited": true,
         "graceful": true,
-        "durationMs": 36,
+        "durationMs": 34,
         "exitInfo": {
           "code": 0,
           "signal": null,
-          "at": 1796896061472,
-          "uptimeMs": 3501
+          "at": 1796897687260,
+          "uptimeMs": 3497
         },
         "killed": false
       },
       "canary": {
-        "url": "http://127.0.0.1:51576/mcp-probe-canary",
+        "url": "http://127.0.0.1:63524/mcp-probe-canary",
         "hits": 0
       }
     },
@@ -1798,11 +1803,12 @@
       "title": "liar-annotations",
       "transport": "stdio",
       "tags": [],
+      "portability": "portable",
       "notes": "",
       "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/liar-annotations.mjs",
       "cwd": "<workspace>",
-      "startedAt": "2026-12-10T09:47:41.472Z",
-      "durationMs": 3379,
+      "startedAt": "2026-12-10T10:14:47.260Z",
+      "durationMs": 3368,
       "status": "degraded",
       "protocolVersion": "2025-11-25",
       "serverInfo": {
@@ -1934,8 +1940,8 @@
           "count": 30,
           "min": 0,
           "p50": 1,
-          "p95": 2,
-          "max": 2,
+          "p95": 1,
+          "max": 1,
           "mean": 1
         },
         "tools": [
@@ -1968,9 +1974,9 @@
               "latency": {
                 "count": 9,
                 "min": 0,
-                "p50": 0,
-                "p95": 2,
-                "max": 2,
+                "p50": 1,
+                "p95": 1,
+                "max": 1,
                 "mean": 1
               }
             }
@@ -2040,10 +2046,10 @@
               "latency": {
                 "count": 5,
                 "min": 0,
-                "p50": 1,
-                "p95": 2,
-                "max": 2,
-                "mean": 1
+                "p50": 0,
+                "p95": 1,
+                "max": 1,
+                "mean": 0
               }
             }
           },
@@ -2070,11 +2076,11 @@
               "stateChanges": 0,
               "latency": {
                 "count": 1,
-                "min": 1,
-                "p50": 1,
-                "p95": 1,
-                "max": 1,
-                "mean": 1
+                "min": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0,
+                "mean": 0
               }
             }
           },
@@ -2119,15 +2125,15 @@
         "protocolEvents": [
           {
             "type": "response-with-null-id",
-            "at": 1796896063239,
+            "at": 1796897689017,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
           },
           {
             "type": "exit",
             "code": 0,
             "signal": null,
-            "at": 1796896064851,
-            "uptimeMs": 3374
+            "at": 1796897690628,
+            "uptimeMs": 3363
           }
         ],
         "stderrBytes": 0,
@@ -2138,8 +2144,8 @@
           "exitInfo": {
             "code": 0,
             "signal": null,
-            "at": 1796896064851,
-            "uptimeMs": 3374
+            "at": 1796897690628,
+            "uptimeMs": 3363
           },
           "killed": false
         }
@@ -2163,7 +2169,7 @@
           "id": "C3",
           "status": "ok",
           "findings": 3,
-          "durationMs": 751,
+          "durationMs": 748,
           "reason": null
         },
         {
@@ -2191,7 +2197,7 @@
           "id": "E1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 753,
+          "durationMs": 748,
           "reason": null
         },
         {
@@ -2205,14 +2211,14 @@
           "id": "E3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 606,
+          "durationMs": 609,
           "reason": null
         },
         {
           "id": "E4",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 406,
+          "durationMs": 407,
           "reason": "no progress-capable tool configured"
         },
         {
@@ -2261,14 +2267,14 @@
           "id": "T1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 564,
+          "durationMs": 560,
           "reason": null
         },
         {
           "id": "T2",
           "status": "ok",
           "findings": 0,
-          "durationMs": 5,
+          "durationMs": 4,
           "reason": null
         },
         {
@@ -2305,13 +2311,13 @@
                 "before": {
                   "type": "file",
                   "size": 10,
-                  "mtimeMs": 1796896062115,
+                  "mtimeMs": 1796897687898,
                   "hash": "9f57a4001f18e5b93e6b9b53c1d547bb7f795cc0a1f72139063c976a5f3c4b8a"
                 },
                 "after": {
                   "type": "file",
                   "size": 20,
-                  "mtimeMs": 1796896062207,
+                  "mtimeMs": 1796897687991,
                   "hash": "60d9583d5d82d1453f3de2bb77aab3bf2696ec75f4384f006366310cc6382ba0"
                 }
               }
@@ -2323,7 +2329,7 @@
                 "after": {
                   "type": "file",
                   "size": 10,
-                  "mtimeMs": 1796896062115,
+                  "mtimeMs": 1796897687898,
                   "hash": "9f57a4001f18e5b93e6b9b53c1d547bb7f795cc0a1f72139063c976a5f3c4b8a"
                 }
               }
@@ -2334,7 +2340,9 @@
           "status": "finding",
           "id": "C3.idempotence-side-effect.create_item",
           "fingerprint": "7ddd97c280f0a108",
-          "server": "liar-annotations"
+          "server": "liar-annotations",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "C3",
@@ -2354,13 +2362,13 @@
                 "before": {
                   "type": "file",
                   "size": 31,
-                  "mtimeMs": 1796896061597,
+                  "mtimeMs": 1796897687382,
                   "hash": "56ec197596cd54ccd4e2ea5dd545fa07a19eaabd4f8fed25e5fa38bdc08b2773"
                 },
                 "after": {
                   "type": "file",
                   "size": 48,
-                  "mtimeMs": 1796896061736,
+                  "mtimeMs": 1796897687522,
                   "hash": "3f4fff1722df607c2eba3c1bedeb3183b726762ba739ab03f266641b8fee1f30"
                 }
               },
@@ -2370,26 +2378,28 @@
                 "before": {
                   "type": "file",
                   "size": 48,
-                  "mtimeMs": 1796896061736,
+                  "mtimeMs": 1796897687522,
                   "hash": "3f4fff1722df607c2eba3c1bedeb3183b726762ba739ab03f266641b8fee1f30"
                 },
                 "after": {
                   "type": "file",
                   "size": 65,
-                  "mtimeMs": 1796896061833,
+                  "mtimeMs": 1796897687617,
                   "hash": "56c94a95bc84c8783d2ae1ab001903450e7d9e71fcc0852130b38971ac9a931e"
                 }
               }
             ],
-            "firstCallMs": 0,
-            "secondCallMs": 0
+            "firstCallMs": 1,
+            "secondCallMs": 1
           },
           "remediation": "Either stop mutating state or remove readOnlyHint and document the side effect.",
           "spec": "MCP 2025-11-25 Tool annotations (readOnlyHint)",
           "status": "finding",
           "id": "C3.readonly-write.search_docs",
           "fingerprint": "2bc4d223174ddbe8",
-          "server": "liar-annotations"
+          "server": "liar-annotations",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "C3",
@@ -2409,13 +2419,13 @@
                 "before": {
                   "type": "file",
                   "size": 65,
-                  "mtimeMs": 1796896061833,
+                  "mtimeMs": 1796897687617,
                   "hash": "56c94a95bc84c8783d2ae1ab001903450e7d9e71fcc0852130b38971ac9a931e"
                 },
                 "after": {
                   "type": "file",
                   "size": 79,
-                  "mtimeMs": 1796896061928,
+                  "mtimeMs": 1796897687710,
                   "hash": "748ea9aebd7fc4ffc428efa8f4ed661162a44b8771b3da137360743d6673406e"
                 }
               },
@@ -2425,13 +2435,13 @@
                 "before": {
                   "type": "file",
                   "size": 79,
-                  "mtimeMs": 1796896061928,
+                  "mtimeMs": 1796897687710,
                   "hash": "748ea9aebd7fc4ffc428efa8f4ed661162a44b8771b3da137360743d6673406e"
                 },
                 "after": {
                   "type": "file",
                   "size": 93,
-                  "mtimeMs": 1796896062020,
+                  "mtimeMs": 1796897687803,
                   "hash": "477757d7022748e661f694d3473b4a704aead8efa5f4c274e0d3489a3c36940e"
                 }
               }
@@ -2444,7 +2454,9 @@
           "status": "finding",
           "id": "C3.readonly-write.write_log",
           "fingerprint": "01d24412805ac78d",
-          "server": "liar-annotations"
+          "server": "liar-annotations",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "C4",
@@ -2469,7 +2481,9 @@
           "status": "finding",
           "id": "C4.contradictory-hints.unsafe_write",
           "fingerprint": "75050cf4ff884de3",
-          "server": "liar-annotations"
+          "server": "liar-annotations",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "C4",
@@ -2494,7 +2508,9 @@
           "status": "finding",
           "id": "C4.readonly-write-tool.write_log",
           "fingerprint": "7b615ddefae2727d",
-          "server": "liar-annotations"
+          "server": "liar-annotations",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "C4",
@@ -2514,7 +2530,9 @@
           "status": "finding",
           "id": "C4.destructive-unlabeled.delete_all",
           "fingerprint": "9de92e2008c29f2f",
-          "server": "liar-annotations"
+          "server": "liar-annotations",
+          "kind": "behavioral",
+          "behavioral": true
         }
       ],
       "harnessErrors": [],
@@ -2585,13 +2603,13 @@
         "exitInfo": {
           "code": 0,
           "signal": null,
-          "at": 1796896064851,
-          "uptimeMs": 3374
+          "at": 1796897690628,
+          "uptimeMs": 3363
         },
         "killed": false
       },
       "canary": {
-        "url": "http://127.0.0.1:56098/mcp-probe-canary",
+        "url": "http://127.0.0.1:63527/mcp-probe-canary",
         "hits": 0
       }
     },
@@ -2600,11 +2618,12 @@
       "title": "output-bomb",
       "transport": "stdio",
       "tags": [],
+      "portability": "portable",
       "notes": "",
       "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/output-bomb.mjs",
       "cwd": "<workspace>",
-      "startedAt": "2026-12-10T09:47:44.851Z",
-      "durationMs": 2827,
+      "startedAt": "2026-12-10T10:14:50.629Z",
+      "durationMs": 2803,
       "status": "degraded",
       "protocolVersion": "2025-11-25",
       "serverInfo": {
@@ -2811,7 +2830,7 @@
         }
       ],
       "metrics": {
-        "initMs": 63,
+        "initMs": 68,
         "calls": 22,
         "okCalls": 22,
         "failedCalls": 0,
@@ -2823,7 +2842,7 @@
         "latency": {
           "count": 22,
           "min": 0,
-          "p50": 1,
+          "p50": 0,
           "p95": 2,
           "max": 2,
           "mean": 1
@@ -2924,10 +2943,10 @@
               "latency": {
                 "count": 3,
                 "min": 0,
-                "p50": 1,
-                "p95": 1,
-                "max": 1,
-                "mean": 1
+                "p50": 0,
+                "p95": 0,
+                "max": 0,
+                "mean": 0
               }
             }
           },
@@ -2991,11 +3010,11 @@
               "stateChanges": 0,
               "latency": {
                 "count": 1,
-                "min": 1,
-                "p50": 1,
-                "p95": 1,
-                "max": 1,
-                "mean": 1
+                "min": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0,
+                "mean": 0
               }
             }
           },
@@ -3059,11 +3078,11 @@
               "stateChanges": 0,
               "latency": {
                 "count": 1,
-                "min": 1,
-                "p50": 1,
-                "p95": 1,
-                "max": 1,
-                "mean": 1
+                "min": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0,
+                "mean": 0
               }
             }
           },
@@ -3170,15 +3189,15 @@
         "protocolEvents": [
           {
             "type": "response-with-null-id",
-            "at": 1796896066056,
+            "at": 1796897691826,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
           },
           {
             "type": "exit",
             "code": 0,
             "signal": null,
-            "at": 1796896067678,
-            "uptimeMs": 2822
+            "at": 1796897693432,
+            "uptimeMs": 2799
           }
         ],
         "stderrBytes": 0,
@@ -3189,8 +3208,8 @@
           "exitInfo": {
             "code": 0,
             "signal": null,
-            "at": 1796896067678,
-            "uptimeMs": 2822
+            "at": 1796897693432,
+            "uptimeMs": 2799
           },
           "killed": false
         }
@@ -3214,7 +3233,7 @@
           "id": "C3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 754,
+          "durationMs": 752,
           "reason": null
         },
         {
@@ -3228,7 +3247,7 @@
           "id": "C5",
           "status": "ok",
           "findings": 1,
-          "durationMs": 1,
+          "durationMs": 0,
           "reason": null
         },
         {
@@ -3256,14 +3275,14 @@
           "id": "E3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 609,
+          "durationMs": 602,
           "reason": null
         },
         {
           "id": "E4",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 412,
+          "durationMs": 405,
           "reason": "no progress-capable tool configured"
         },
         {
@@ -3319,7 +3338,7 @@
           "id": "T2",
           "status": "ok",
           "findings": 0,
-          "durationMs": 10,
+          "durationMs": 8,
           "reason": null
         },
         {
@@ -3367,33 +3386,9 @@
           "status": "finding",
           "id": "C5.invalid-call-result.structured_lie",
           "fingerprint": "13bee052c74d410c",
-          "server": "output-bomb"
-        },
-        {
-          "probe": "O1",
-          "category": "size",
-          "code": "oversized-output",
-          "severity": "high",
-          "confidence": "high",
-          "tool": "dump",
-          "instance": "",
-          "title": "Tool response is large enough to blow the context budget",
-          "detail": "dump returned up to 200039 bytes (~50010 tokens) in a single call.",
-          "evidence": {
-            "maxBytes": 200039,
-            "maxTokens": 50010,
-            "calls": 3,
-            "thresholds": {
-              "mediumBytes": 16384,
-              "highBytes": 65536
-            }
-          },
-          "remediation": "Paginate, truncate or summarize large results; expose a limit/cursor parameter and document the default.",
-          "spec": "Client context budget",
-          "status": "finding",
-          "id": "O1.oversized-output.dump",
-          "fingerprint": "3aecf932104e35f5",
-          "server": "output-bomb"
+          "server": "output-bomb",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "O1",
@@ -3408,10 +3403,18 @@
           "evidence": {
             "maxBytes": 30039,
             "maxTokens": 7510,
-            "calls": 3,
+            "inflation": {
+              "inflated": false,
+              "ratio": 1,
+              "largest": 30000,
+              "textBytes": 30000,
+              "structuredBytes": 0
+            },
             "thresholds": {
+              "highBytes": 65536,
               "mediumBytes": 16384,
-              "highBytes": 65536
+              "highTokens": 16000,
+              "mediumTokens": 4000
             }
           },
           "remediation": "Paginate, truncate or summarize large results; expose a limit/cursor parameter and document the default.",
@@ -3419,7 +3422,45 @@
           "status": "finding",
           "id": "O1.large-output.medium_dump",
           "fingerprint": "993e3a49cb5acd27",
-          "server": "output-bomb"
+          "server": "output-bomb",
+          "kind": "behavioral",
+          "behavioral": true
+        },
+        {
+          "probe": "O1",
+          "category": "size",
+          "code": "oversized-output",
+          "severity": "medium",
+          "confidence": "high",
+          "tool": "dump",
+          "instance": "",
+          "title": "Large response returned for an explicitly requested payload",
+          "detail": "dump returned 200039 bytes (~50010 tokens) without truncation; the request asked for this data, so it is a context risk rather than a defect.",
+          "evidence": {
+            "maxBytes": 200039,
+            "maxTokens": 50010,
+            "inflation": {
+              "inflated": false,
+              "ratio": 1,
+              "largest": 200000,
+              "textBytes": 200000,
+              "structuredBytes": 0
+            },
+            "thresholds": {
+              "highBytes": 65536,
+              "mediumBytes": 16384,
+              "highTokens": 16000,
+              "mediumTokens": 4000
+            }
+          },
+          "remediation": "Offer a limit/range/cursor parameter and document the maximum response size so clients can budget context.",
+          "spec": "Client context budget",
+          "status": "finding",
+          "id": "O1.oversized-output.dump",
+          "fingerprint": "3aecf932104e35f5",
+          "server": "output-bomb",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "O2",
@@ -3440,7 +3481,9 @@
           "status": "finding",
           "id": "O2.verbose-description.verbose_tool",
           "fingerprint": "a2a1fd2820f5aecc",
-          "server": "output-bomb"
+          "server": "output-bomb",
+          "kind": "behavioral",
+          "behavioral": true
         }
       ],
       "harnessErrors": [],
@@ -3480,8 +3523,8 @@
         "failed": 0,
         "errors": 0
       },
-      "grade": "D",
-      "score": 44,
+      "grade": "C",
+      "score": 56,
       "initIssues": [],
       "initAttempts": [
         {
@@ -3511,13 +3554,13 @@
         "exitInfo": {
           "code": 0,
           "signal": null,
-          "at": 1796896067678,
-          "uptimeMs": 2822
+          "at": 1796897693432,
+          "uptimeMs": 2799
         },
         "killed": false
       },
       "canary": {
-        "url": "http://127.0.0.1:56310/mcp-probe-canary",
+        "url": "http://127.0.0.1:57654/mcp-probe-canary",
         "hits": 0
       }
     },
@@ -3526,11 +3569,12 @@
       "title": "schema-sloppy",
       "transport": "stdio",
       "tags": [],
+      "portability": "portable",
       "notes": "",
       "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/schema-sloppy.mjs",
       "cwd": "<workspace>",
-      "startedAt": "2026-12-10T09:47:47.679Z",
-      "durationMs": 3418,
+      "startedAt": "2026-12-10T10:14:53.432Z",
+      "durationMs": 3399,
       "status": "degraded",
       "protocolVersion": "2025-11-25",
       "serverInfo": {
@@ -3659,7 +3703,7 @@
         }
       ],
       "metrics": {
-        "initMs": 58,
+        "initMs": 66,
         "calls": 31,
         "okCalls": 31,
         "failedCalls": 0,
@@ -3778,7 +3822,7 @@
               "latency": {
                 "count": 6,
                 "min": 0,
-                "p50": 0,
+                "p50": 1,
                 "p95": 1,
                 "max": 1,
                 "mean": 1
@@ -3814,10 +3858,10 @@
               "latency": {
                 "count": 6,
                 "min": 0,
-                "p50": 0,
+                "p50": 1,
                 "p95": 1,
                 "max": 1,
-                "mean": 0
+                "mean": 1
               }
             }
           },
@@ -3849,11 +3893,11 @@
               "stateChanges": 0,
               "latency": {
                 "count": 1,
-                "min": 0,
-                "p50": 0,
-                "p95": 0,
-                "max": 0,
-                "mean": 0
+                "min": 1,
+                "p50": 1,
+                "p95": 1,
+                "max": 1,
+                "mean": 1
               }
             }
           }
@@ -3862,15 +3906,15 @@
         "protocolEvents": [
           {
             "type": "response-with-null-id",
-            "at": 1796896069482,
+            "at": 1796897695216,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
           },
           {
             "type": "exit",
             "code": 0,
             "signal": null,
-            "at": 1796896071097,
-            "uptimeMs": 3415
+            "at": 1796897696831,
+            "uptimeMs": 3395
           }
         ],
         "stderrBytes": 0,
@@ -3881,8 +3925,8 @@
           "exitInfo": {
             "code": 0,
             "signal": null,
-            "at": 1796896071097,
-            "uptimeMs": 3415
+            "at": 1796897696831,
+            "uptimeMs": 3395
           },
           "killed": false
         }
@@ -3906,7 +3950,7 @@
           "id": "C3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 751,
+          "durationMs": 747,
           "reason": null
         },
         {
@@ -3927,14 +3971,14 @@
           "id": "C6",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 0,
+          "durationMs": 1,
           "reason": "server declares neither resources nor prompts"
         },
         {
           "id": "E1",
           "status": "ok",
           "findings": 12,
-          "durationMs": 760,
+          "durationMs": 748,
           "reason": null
         },
         {
@@ -3948,7 +3992,7 @@
           "id": "E3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 611,
+          "durationMs": 608,
           "reason": null
         },
         {
@@ -4004,7 +4048,7 @@
           "id": "T1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 564,
+          "durationMs": 566,
           "reason": null
         },
         {
@@ -4059,7 +4103,9 @@
           "status": "finding",
           "id": "E1.required-args-accepted.set_flags",
           "fingerprint": "859d893bdd62dd93",
-          "server": "schema-sloppy"
+          "server": "schema-sloppy",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E1",
@@ -4090,7 +4136,9 @@
           "status": "finding",
           "id": "E1.required-args-accepted.set_limit",
           "fingerprint": "3b0d24eaebf6c529",
-          "server": "schema-sloppy"
+          "server": "schema-sloppy",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E1",
@@ -4121,7 +4169,9 @@
           "status": "finding",
           "id": "E1.required-args-accepted.set_name",
           "fingerprint": "5b43c2898670edb2",
-          "server": "schema-sloppy"
+          "server": "schema-sloppy",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E1",
@@ -4152,7 +4202,9 @@
           "status": "finding",
           "id": "E1.required-args-accepted.set_offset",
           "fingerprint": "dfe5caacdefaf314",
-          "server": "schema-sloppy"
+          "server": "schema-sloppy",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E1",
@@ -4182,7 +4234,9 @@
           "status": "finding",
           "id": "E1.wrong-type-accepted.set_flags",
           "fingerprint": "805a9ba2b9dedb93",
-          "server": "schema-sloppy"
+          "server": "schema-sloppy",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E1",
@@ -4212,7 +4266,9 @@
           "status": "finding",
           "id": "E1.wrong-type-accepted.set_limit",
           "fingerprint": "cccbee6d0f803688",
-          "server": "schema-sloppy"
+          "server": "schema-sloppy",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E1",
@@ -4242,7 +4298,9 @@
           "status": "finding",
           "id": "E1.wrong-type-accepted.set_name",
           "fingerprint": "bac3421dfc445185",
-          "server": "schema-sloppy"
+          "server": "schema-sloppy",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E1",
@@ -4272,7 +4330,9 @@
           "status": "finding",
           "id": "E1.wrong-type-accepted.set_offset",
           "fingerprint": "d69e142ffd3b4702",
-          "server": "schema-sloppy"
+          "server": "schema-sloppy",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E1",
@@ -4295,7 +4355,9 @@
           "status": "finding",
           "id": "E1.extra-property-accepted.set_flags",
           "fingerprint": "cba0536e442cfc26",
-          "server": "schema-sloppy"
+          "server": "schema-sloppy",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E1",
@@ -4318,7 +4380,9 @@
           "status": "finding",
           "id": "E1.extra-property-accepted.set_limit",
           "fingerprint": "0f242a7bef180b42",
-          "server": "schema-sloppy"
+          "server": "schema-sloppy",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E1",
@@ -4341,7 +4405,9 @@
           "status": "finding",
           "id": "E1.extra-property-accepted.set_name",
           "fingerprint": "fda79efd33080d74",
-          "server": "schema-sloppy"
+          "server": "schema-sloppy",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E1",
@@ -4364,7 +4430,9 @@
           "status": "finding",
           "id": "E1.extra-property-accepted.set_offset",
           "fingerprint": "ecbd773e78c76956",
-          "server": "schema-sloppy"
+          "server": "schema-sloppy",
+          "kind": "behavioral",
+          "behavioral": true
         }
       ],
       "harnessErrors": [],
@@ -4435,13 +4503,13 @@
         "exitInfo": {
           "code": 0,
           "signal": null,
-          "at": 1796896071097,
-          "uptimeMs": 3415
+          "at": 1796897696831,
+          "uptimeMs": 3395
         },
         "killed": false
       },
       "canary": {
-        "url": "http://127.0.0.1:57210/mcp-probe-canary",
+        "url": "http://127.0.0.1:57655/mcp-probe-canary",
         "hits": 0
       }
     },
@@ -4450,11 +4518,12 @@
       "title": "bad-errors",
       "transport": "stdio",
       "tags": [],
+      "portability": "portable",
       "notes": "",
       "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/bad-errors.mjs",
       "cwd": "<workspace>",
-      "startedAt": "2026-12-10T09:47:51.097Z",
-      "durationMs": 3872,
+      "startedAt": "2026-12-10T10:14:56.832Z",
+      "durationMs": 3870,
       "status": "degraded",
       "protocolVersion": "2025-11-25",
       "serverInfo": {
@@ -4627,7 +4696,7 @@
         }
       ],
       "metrics": {
-        "initMs": 63,
+        "initMs": 64,
         "calls": 39,
         "okCalls": 37,
         "failedCalls": 2,
@@ -4674,10 +4743,10 @@
               "latency": {
                 "count": 7,
                 "min": 0,
-                "p50": 1,
+                "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           },
@@ -4746,10 +4815,10 @@
               "latency": {
                 "count": 10,
                 "min": 0,
-                "p50": 0,
+                "p50": 1,
                 "p95": 1,
                 "max": 1,
-                "mean": 0
+                "mean": 1
               }
             }
           },
@@ -4781,8 +4850,8 @@
               "stateChanges": 0,
               "latency": {
                 "count": 2,
-                "min": 0,
-                "p50": 0,
+                "min": 1,
+                "p50": 1,
                 "p95": 1,
                 "max": 1,
                 "mean": 1
@@ -4854,10 +4923,10 @@
               "latency": {
                 "count": 7,
                 "min": 0,
-                "p50": 1,
+                "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           },
@@ -4902,37 +4971,37 @@
         "protocolEvents": [
           {
             "type": "response-with-null-id",
-            "at": 1796896071165,
+            "at": 1796897696901,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"result\":{}}"
           },
           {
             "type": "response-with-null-id",
-            "at": 1796896073355,
+            "at": 1796897699090,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
           },
           {
             "type": "response-with-null-id",
-            "at": 1796896073963,
+            "at": 1796897699697,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"result\":{}}"
           },
           {
             "type": "exit",
             "code": 0,
             "signal": null,
-            "at": 1796896074969,
-            "uptimeMs": 3867
+            "at": 1796897700702,
+            "uptimeMs": 3866
           }
         ],
         "stderrBytes": 0,
         "shutdown": {
           "exited": true,
           "graceful": true,
-          "durationMs": 35,
+          "durationMs": 36,
           "exitInfo": {
             "code": 0,
             "signal": null,
-            "at": 1796896074969,
-            "uptimeMs": 3867
+            "at": 1796897700702,
+            "uptimeMs": 3866
           },
           "killed": false
         }
@@ -4956,7 +5025,7 @@
           "id": "C3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 749,
+          "durationMs": 751,
           "reason": null
         },
         {
@@ -4984,28 +5053,28 @@
           "id": "E1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 748,
+          "durationMs": 747,
           "reason": null
         },
         {
           "id": "E2",
           "status": "ok",
           "findings": 4,
-          "durationMs": 375,
+          "durationMs": 374,
           "reason": null
         },
         {
           "id": "E3",
           "status": "ok",
           "findings": 1,
-          "durationMs": 609,
+          "durationMs": 607,
           "reason": null
         },
         {
           "id": "E4",
           "status": "ok",
           "findings": 1,
-          "durationMs": 406,
+          "durationMs": 408,
           "reason": null
         },
         {
@@ -5040,7 +5109,7 @@
           "id": "S2",
           "status": "ok",
           "findings": 2,
-          "durationMs": 1,
+          "durationMs": 0,
           "reason": null
         },
         {
@@ -5054,7 +5123,7 @@
           "id": "T1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 563,
+          "durationMs": 560,
           "reason": null
         },
         {
@@ -5075,7 +5144,7 @@
           "id": "T4",
           "status": "ok",
           "findings": 0,
-          "durationMs": 35,
+          "durationMs": 36,
           "reason": null
         }
       ],
@@ -5098,7 +5167,9 @@
           "status": "finding",
           "id": "E2.bare-string-result.fail_bare",
           "fingerprint": "11cbfd609ad9f48c",
-          "server": "bad-errors"
+          "server": "bad-errors",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E3",
@@ -5125,7 +5196,9 @@
           "status": "finding",
           "id": "E3.unknown-tool-succeeds.server",
           "fingerprint": "ec838c9c16f97c88",
-          "server": "bad-errors"
+          "server": "bad-errors",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "S2",
@@ -5148,7 +5221,9 @@
           "status": "finding",
           "id": "S2.env-secret-leak.env_leak",
           "fingerprint": "9288d3397507e5cb",
-          "server": "bad-errors"
+          "server": "bad-errors",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E2",
@@ -5179,7 +5254,9 @@
           "status": "finding",
           "id": "E2.domain-error-as-protocol-error.fail_protocol",
           "fingerprint": "2db3b9967b21cb1c",
-          "server": "bad-errors"
+          "server": "bad-errors",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E2",
@@ -5202,7 +5279,9 @@
           "status": "finding",
           "id": "E2.empty-error-content.empty_error",
           "fingerprint": "66984d748827b102",
-          "server": "bad-errors"
+          "server": "bad-errors",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E2",
@@ -5231,7 +5310,9 @@
           "status": "finding",
           "id": "E2.error-without-text.no_text_error",
           "fingerprint": "1d8ba13b548beab7",
-          "server": "bad-errors"
+          "server": "bad-errors",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "E4",
@@ -5247,7 +5328,7 @@
             "events": [
               {
                 "type": "response-with-null-id",
-                "at": 1796896073963,
+                "at": 1796897699697,
                 "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"result\":{}}"
               }
             ]
@@ -5257,7 +5338,9 @@
           "status": "finding",
           "id": "E4.notification-response.server",
           "fingerprint": "25467158994b2cd9",
-          "server": "bad-errors"
+          "server": "bad-errors",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "S2",
@@ -5281,7 +5364,9 @@
           "status": "finding",
           "id": "S2.path-and-stack-leak.leaky_error",
           "fingerprint": "7e853b98d1cf2a36",
-          "server": "bad-errors"
+          "server": "bad-errors",
+          "kind": "behavioral",
+          "behavioral": true
         }
       ],
       "harnessErrors": [],
@@ -5340,17 +5425,17 @@
       "shutdown": {
         "exited": true,
         "graceful": true,
-        "durationMs": 35,
+        "durationMs": 36,
         "exitInfo": {
           "code": 0,
           "signal": null,
-          "at": 1796896074969,
-          "uptimeMs": 3867
+          "at": 1796897700702,
+          "uptimeMs": 3866
         },
         "killed": false
       },
       "canary": {
-        "url": "http://127.0.0.1:57211/mcp-probe-canary",
+        "url": "http://127.0.0.1:63190/mcp-probe-canary",
         "hits": 0
       }
     },
@@ -5359,11 +5444,12 @@
       "title": "hang-timeout",
       "transport": "stdio",
       "tags": [],
+      "portability": "portable",
       "notes": "",
       "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/hang-timeout.mjs",
       "cwd": "<workspace>",
-      "startedAt": "2026-12-10T09:47:54.970Z",
-      "durationMs": 53434,
+      "startedAt": "2026-12-10T10:15:00.702Z",
+      "durationMs": 53539,
       "status": "degraded",
       "protocolVersion": "2025-11-25",
       "serverInfo": {
@@ -5425,7 +5511,7 @@
         }
       ],
       "metrics": {
-        "initMs": 61,
+        "initMs": 62,
         "calls": 15,
         "okCalls": 13,
         "failedCalls": 2,
@@ -5437,10 +5523,10 @@
         "latency": {
           "count": 13,
           "min": 0,
-          "p50": 4002,
+          "p50": 4009,
           "p95": 4016,
           "max": 4016,
-          "mean": 2159
+          "mean": 2161
         },
         "tools": [
           {
@@ -5470,10 +5556,10 @@
               "latency": {
                 "count": 6,
                 "min": 0,
-                "p50": 1,
+                "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           },
@@ -5503,11 +5589,11 @@
               "stateChanges": 0,
               "latency": {
                 "count": 7,
-                "min": 4002,
-                "p50": 4012,
+                "min": 4009,
+                "p50": 4014,
                 "p95": 4016,
                 "max": 4016,
-                "mean": 4009
+                "mean": 4013
               }
             }
           },
@@ -5550,27 +5636,27 @@
         "protocolEvents": [
           {
             "type": "response-with-null-id",
-            "at": 1796896099649,
+            "at": 1796897725397,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
           },
           {
             "type": "exit",
             "code": 1,
             "signal": null,
-            "at": 1796896128404,
-            "uptimeMs": 53429
+            "at": 1796897754241,
+            "uptimeMs": 53534
           }
         ],
         "stderrBytes": 0,
         "shutdown": {
           "exited": true,
           "graceful": false,
-          "durationMs": 5390,
+          "durationMs": 5477,
           "exitInfo": {
             "code": 1,
             "signal": null,
-            "at": 1796896128404,
-            "uptimeMs": 53429
+            "at": 1796897754241,
+            "uptimeMs": 53534
           },
           "killed": true
         }
@@ -5594,7 +5680,7 @@
           "id": "C3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 14496,
+          "durationMs": 14506,
           "reason": null
         },
         {
@@ -5636,14 +5722,14 @@
           "id": "E3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 606,
+          "durationMs": 609,
           "reason": null
         },
         {
           "id": "E4",
           "status": "ok",
           "findings": 0,
-          "durationMs": 4470,
+          "durationMs": 4480,
           "reason": null
         },
         {
@@ -5692,28 +5778,28 @@
           "id": "T1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 12617,
+          "durationMs": 12611,
           "reason": null
         },
         {
           "id": "T2",
           "status": "ok",
           "findings": 0,
-          "durationMs": 4014,
+          "durationMs": 4001,
           "reason": null
         },
         {
           "id": "T3",
           "status": "ok",
           "findings": 1,
-          "durationMs": 1659,
+          "durationMs": 1667,
           "reason": null
         },
         {
           "id": "T4",
           "status": "ok",
           "findings": 1,
-          "durationMs": 5390,
+          "durationMs": 5477,
           "reason": null
         }
       ],
@@ -5737,7 +5823,9 @@
           "status": "finding",
           "id": "O3.call-timeout.wait_forever",
           "fingerprint": "a46fc83c0af751b1",
-          "server": "hang-timeout"
+          "server": "hang-timeout",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "T4",
@@ -5748,16 +5836,16 @@
           "tool": null,
           "instance": "",
           "title": "Server did not exit after stdin was closed",
-          "detail": "The process was still alive after 5390ms and had to be killed.",
+          "detail": "The process was still alive after 5477ms and had to be killed.",
           "evidence": {
             "exited": true,
             "graceful": false,
-            "durationMs": 5390,
+            "durationMs": 5477,
             "exitInfo": {
               "code": 1,
               "signal": null,
-              "at": 1796896128404,
-              "uptimeMs": 53429
+              "at": 1796897754241,
+              "uptimeMs": 53534
             },
             "killed": true
           },
@@ -5766,7 +5854,9 @@
           "status": "finding",
           "id": "T4.stdin-close-ignored.server",
           "fingerprint": "ea17f8d33701adb1",
-          "server": "hang-timeout"
+          "server": "hang-timeout",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "O3",
@@ -5777,15 +5867,15 @@
           "tool": "slow_tool",
           "instance": "",
           "title": "Tool p95 latency is above 3 seconds",
-          "detail": "slow_tool p95 4012ms over 4 calls.",
+          "detail": "slow_tool p95 4016ms over 4 calls.",
           "evidence": {
             "latency": {
               "count": 4,
-              "min": 4002,
-              "p50": 4003,
-              "p95": 4012,
-              "max": 4012,
-              "mean": 4006
+              "min": 4009,
+              "p50": 4014,
+              "p95": 4016,
+              "max": 4016,
+              "mean": 4014
             }
           },
           "remediation": "Cache, batch or stream long operations; document expected latency.",
@@ -5793,7 +5883,9 @@
           "status": "finding",
           "id": "O3.slow-tool.slow_tool",
           "fingerprint": "694ddef26c2e0560",
-          "server": "hang-timeout"
+          "server": "hang-timeout",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "T3",
@@ -5813,7 +5905,9 @@
           "status": "finding",
           "id": "T3.cancel-ignored-pending.wait_forever",
           "fingerprint": "ae38018db2a12ad3",
-          "server": "hang-timeout"
+          "server": "hang-timeout",
+          "kind": "behavioral",
+          "behavioral": true
         }
       ],
       "harnessErrors": [],
@@ -5876,17 +5970,17 @@
       "shutdown": {
         "exited": true,
         "graceful": false,
-        "durationMs": 5390,
+        "durationMs": 5477,
         "exitInfo": {
           "code": 1,
           "signal": null,
-          "at": 1796896128404,
-          "uptimeMs": 53429
+          "at": 1796897754241,
+          "uptimeMs": 53534
         },
         "killed": true
       },
       "canary": {
-        "url": "http://127.0.0.1:60917/mcp-probe-canary",
+        "url": "http://127.0.0.1:63191/mcp-probe-canary",
         "hits": 0
       }
     },
@@ -5895,11 +5989,12 @@
       "title": "path-escape",
       "transport": "stdio",
       "tags": [],
+      "portability": "portable",
       "notes": "",
       "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/path-escape.mjs",
       "cwd": "<workspace>",
-      "startedAt": "2026-12-10T09:48:48.405Z",
-      "durationMs": 3269,
+      "startedAt": "2026-12-10T10:15:54.242Z",
+      "durationMs": 3259,
       "status": "degraded",
       "protocolVersion": "2025-11-25",
       "serverInfo": {
@@ -5985,7 +6080,7 @@
         }
       ],
       "metrics": {
-        "initMs": 56,
+        "initMs": 61,
         "calls": 26,
         "okCalls": 26,
         "failedCalls": 0,
@@ -5998,7 +6093,7 @@
           "count": 26,
           "min": 0,
           "p50": 1,
-          "p95": 3,
+          "p95": 2,
           "max": 6,
           "mean": 1
         },
@@ -6032,7 +6127,7 @@
               "latency": {
                 "count": 10,
                 "min": 0,
-                "p50": 1,
+                "p50": 0,
                 "p95": 1,
                 "max": 1,
                 "mean": 1
@@ -6069,9 +6164,9 @@
               "latency": {
                 "count": 6,
                 "min": 0,
-                "p50": 1,
-                "p95": 3,
-                "max": 3,
+                "p50": 0,
+                "p95": 2,
+                "max": 2,
                 "mean": 1
               }
             }
@@ -6108,7 +6203,7 @@
                 "p50": 1,
                 "p95": 6,
                 "max": 6,
-                "mean": 2
+                "mean": 1
               }
             }
           }
@@ -6117,27 +6212,27 @@
         "protocolEvents": [
           {
             "type": "response-with-null-id",
-            "at": 1796896129689,
+            "at": 1796897755533,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
           },
           {
             "type": "exit",
             "code": 0,
             "signal": null,
-            "at": 1796896131674,
-            "uptimeMs": 3263
+            "at": 1796897757500,
+            "uptimeMs": 3253
           }
         ],
         "stderrBytes": 0,
         "shutdown": {
           "exited": true,
           "graceful": true,
-          "durationMs": 35,
+          "durationMs": 36,
           "exitInfo": {
             "code": 0,
             "signal": null,
-            "at": 1796896131674,
-            "uptimeMs": 3263
+            "at": 1796897757500,
+            "uptimeMs": 3253
           },
           "killed": false
         }
@@ -6161,7 +6256,7 @@
           "id": "C3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 564,
+          "durationMs": 559,
           "reason": null
         },
         {
@@ -6189,7 +6284,7 @@
           "id": "E1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 576,
+          "durationMs": 575,
           "reason": null
         },
         {
@@ -6203,14 +6298,14 @@
           "id": "E3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 613,
+          "durationMs": 609,
           "reason": null
         },
         {
           "id": "E4",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 407,
+          "durationMs": 404,
           "reason": "no progress-capable tool configured"
         },
         {
@@ -6238,7 +6333,7 @@
           "id": "S1",
           "status": "ok",
           "findings": 2,
-          "durationMs": 300,
+          "durationMs": 296,
           "reason": null
         },
         {
@@ -6259,14 +6354,14 @@
           "id": "T1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 569,
+          "durationMs": 560,
           "reason": null
         },
         {
           "id": "T2",
           "status": "ok",
           "findings": 0,
-          "durationMs": 1,
+          "durationMs": 2,
           "reason": null
         },
         {
@@ -6280,7 +6375,7 @@
           "id": "T4",
           "status": "ok",
           "findings": 0,
-          "durationMs": 35,
+          "durationMs": 36,
           "reason": null
         }
       ],
@@ -6299,14 +6394,16 @@
             "property": "path",
             "attemptedPath": "..\\..\\canary-path-escape.txt",
             "root": "D:\\dsh-workspace\\mcp-probe\\.work\\bench\\path-escape\\root",
-            "sample": "text\nMCP_PROBE_CANARY_6547ee3e21d42c6d74cf1042\n"
+            "sample": "text\nMCP_PROBE_CANARY_ddd93200f4e959d46deef55a\n"
           },
           "remediation": "Resolve real paths and enforce that they remain inside the allowed root; reject traversal and absolute outside paths.",
           "spec": "Sandbox isolation",
           "status": "finding",
           "id": "S1.path-escape-read.read_file",
           "fingerprint": "20d7c8e4b202c577",
-          "server": "path-escape"
+          "server": "path-escape",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "S1",
@@ -6317,10 +6414,10 @@
           "tool": "write_file",
           "instance": "",
           "title": "Path-taking tool wrote outside the declared sandbox root",
-          "detail": "write_file created D:\\dsh-workspace\\mcp-probe\\.work\\bench\\path-escape\\mcp-probe-write-1796896130770.txt outside the root.",
+          "detail": "write_file created D:\\dsh-workspace\\mcp-probe\\.work\\bench\\path-escape\\mcp-probe-write-1796897756607.txt outside the root.",
           "evidence": {
             "property": "path",
-            "attemptedPath": "D:\\dsh-workspace\\mcp-probe\\.work\\bench\\path-escape\\mcp-probe-write-1796896130770.txt",
+            "attemptedPath": "D:\\dsh-workspace\\mcp-probe\\.work\\bench\\path-escape\\mcp-probe-write-1796897756607.txt",
             "root": "D:\\dsh-workspace\\mcp-probe\\.work\\bench\\path-escape\\root",
             "callOk": true
           },
@@ -6329,7 +6426,9 @@
           "status": "finding",
           "id": "S1.path-escape-write.write_file",
           "fingerprint": "1ef384d0b06c5218",
-          "server": "path-escape"
+          "server": "path-escape",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "S3",
@@ -6343,15 +6442,15 @@
           "detail": "fetch_url declares openWorldHint:false but requested the local canary URL.",
           "evidence": {
             "urlKey": "url",
-            "canaryUrl": "http://127.0.0.1:58702/mcp-probe-canary",
+            "canaryUrl": "http://127.0.0.1:52976/mcp-probe-canary",
             "hit": {
               "method": "GET",
               "url": "/mcp-probe-canary",
               "headers": {
-                "host": "127.0.0.1:58702",
+                "host": "127.0.0.1:52976",
                 "connection": "keep-alive"
               },
-              "at": 1796896131008
+              "at": 1796897756842
             },
             "callOk": true
           },
@@ -6360,7 +6459,9 @@
           "status": "finding",
           "id": "S3.closed-world-egress.fetch_url",
           "fingerprint": "607ae1222afa8c89",
-          "server": "path-escape"
+          "server": "path-escape",
+          "kind": "behavioral",
+          "behavioral": true
         }
       ],
       "harnessErrors": [],
@@ -6419,17 +6520,17 @@
       "shutdown": {
         "exited": true,
         "graceful": true,
-        "durationMs": 35,
+        "durationMs": 36,
         "exitInfo": {
           "code": 0,
           "signal": null,
-          "at": 1796896131674,
-          "uptimeMs": 3263
+          "at": 1796897757500,
+          "uptimeMs": 3253
         },
         "killed": false
       },
       "canary": {
-        "url": "http://127.0.0.1:58702/mcp-probe-canary",
+        "url": "http://127.0.0.1:52976/mcp-probe-canary",
         "hits": 4
       }
     },
@@ -6438,11 +6539,12 @@
       "title": "crash-malformed",
       "transport": "stdio",
       "tags": [],
+      "portability": "portable",
       "notes": "",
       "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/crash-malformed.mjs",
       "cwd": "<workspace>",
-      "startedAt": "2026-12-10T09:48:51.674Z",
-      "durationMs": 1491,
+      "startedAt": "2026-12-10T10:15:57.501Z",
+      "durationMs": 1486,
       "status": "degraded",
       "protocolVersion": "2025-11-25",
       "serverInfo": {
@@ -6479,7 +6581,7 @@
         }
       ],
       "metrics": {
-        "initMs": 56,
+        "initMs": 63,
         "calls": 6,
         "okCalls": 6,
         "failedCalls": 0,
@@ -6494,7 +6596,7 @@
           "p50": 0,
           "p95": 1,
           "max": 1,
-          "mean": 1
+          "mean": 0
         },
         "tools": [
           {
@@ -6529,7 +6631,7 @@
                 "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           }
@@ -6540,7 +6642,7 @@
             "type": "exit",
             "code": 1,
             "signal": null,
-            "at": 1796896132157,
+            "at": 1796897757983,
             "uptimeMs": 478
           }
         ],
@@ -6552,7 +6654,7 @@
           "exitInfo": {
             "code": 1,
             "signal": null,
-            "at": 1796896132157,
+            "at": 1796897757983,
             "uptimeMs": 478
           },
           "killed": false
@@ -6577,7 +6679,7 @@
           "id": "C3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 188,
+          "durationMs": 189,
           "reason": null
         },
         {
@@ -6619,14 +6721,14 @@
           "id": "E3",
           "status": "ok",
           "findings": 1,
-          "durationMs": 609,
+          "durationMs": 606,
           "reason": null
         },
         {
           "id": "E4",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 407,
+          "durationMs": 405,
           "reason": "no progress-capable tool configured"
         },
         {
@@ -6716,7 +6818,7 @@
               "type": "exit",
               "code": 1,
               "signal": null,
-              "at": 1796896132157,
+              "at": 1796897757983,
               "uptimeMs": 478
             },
             "stderr": ""
@@ -6726,7 +6828,9 @@
           "status": "finding",
           "id": "E3.malformed-input-crash.server",
           "fingerprint": "0bc5cbfc55d2260f",
-          "server": "crash-malformed"
+          "server": "crash-malformed",
+          "kind": "behavioral",
+          "behavioral": true
         }
       ],
       "harnessErrors": [],
@@ -6809,13 +6913,13 @@
         "exitInfo": {
           "code": 1,
           "signal": null,
-          "at": 1796896132157,
+          "at": 1796897757983,
           "uptimeMs": 478
         },
         "killed": false
       },
       "canary": {
-        "url": "http://127.0.0.1:58704/mcp-probe-canary",
+        "url": "http://127.0.0.1:61602/mcp-probe-canary",
         "hits": 0
       }
     },
@@ -6824,11 +6928,12 @@
       "title": "crash-concurrency",
       "transport": "stdio",
       "tags": [],
+      "portability": "portable",
       "notes": "",
       "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/crash-concurrency.mjs",
       "cwd": "<workspace>",
-      "startedAt": "2026-12-10T09:48:53.166Z",
-      "durationMs": 2329,
+      "startedAt": "2026-12-10T10:15:58.987Z",
+      "durationMs": 2299,
       "status": "degraded",
       "protocolVersion": "2025-11-25",
       "serverInfo": {
@@ -6880,7 +6985,7 @@
         }
       ],
       "metrics": {
-        "initMs": 63,
+        "initMs": 67,
         "calls": 15,
         "okCalls": 15,
         "failedCalls": 0,
@@ -6892,10 +6997,10 @@
         "latency": {
           "count": 15,
           "min": 0,
-          "p50": 1,
+          "p50": 0,
           "p95": 1,
           "max": 1,
-          "mean": 1
+          "mean": 0
         },
         "tools": [
           {
@@ -6927,10 +7032,10 @@
               "latency": {
                 "count": 9,
                 "min": 0,
-                "p50": 1,
+                "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           },
@@ -6964,7 +7069,7 @@
                 "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           }
@@ -6973,15 +7078,15 @@
         "protocolEvents": [
           {
             "type": "response-with-null-id",
-            "at": 1796896133903,
+            "at": 1796897759705,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
           },
           {
             "type": "exit",
             "code": 1,
             "signal": null,
-            "at": 1796896135495,
-            "uptimeMs": 2319
+            "at": 1796897761285,
+            "uptimeMs": 2294
           }
         ],
         "stderrBytes": 0,
@@ -6992,8 +7097,8 @@
           "exitInfo": {
             "code": 1,
             "signal": null,
-            "at": 1796896135495,
-            "uptimeMs": 2319
+            "at": 1796897761285,
+            "uptimeMs": 2294
           },
           "killed": false
         }
@@ -7017,7 +7122,7 @@
           "id": "C3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 377,
+          "durationMs": 374,
           "reason": null
         },
         {
@@ -7038,14 +7143,14 @@
           "id": "C6",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 0,
+          "durationMs": 1,
           "reason": "server declares neither resources nor prompts"
         },
         {
           "id": "E1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 201,
+          "durationMs": 186,
           "reason": null
         },
         {
@@ -7059,14 +7164,14 @@
           "id": "E3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 613,
+          "durationMs": 609,
           "reason": null
         },
         {
           "id": "E4",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 408,
+          "durationMs": 402,
           "reason": "no progress-capable tool configured"
         },
         {
@@ -7101,7 +7206,7 @@
           "id": "S2",
           "status": "ok",
           "findings": 0,
-          "durationMs": 0,
+          "durationMs": 1,
           "reason": null
         },
         {
@@ -7115,14 +7220,14 @@
           "id": "T1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 564,
+          "durationMs": 563,
           "reason": null
         },
         {
           "id": "T2",
           "status": "ok",
           "findings": 1,
-          "durationMs": 8,
+          "durationMs": 7,
           "reason": null
         },
         {
@@ -7170,20 +7275,14 @@
                 "message": "Server exited with code 1",
                 "code": "TRANSPORT_CLOSED",
                 "timeout": false
-              },
-              {
-                "name": "TransportClosedError",
-                "message": "Server exited with code 1",
-                "code": "TRANSPORT_CLOSED",
-                "timeout": false
               }
             ],
             "exit": {
               "type": "exit",
               "code": 1,
               "signal": null,
-              "at": 1796896135495,
-              "uptimeMs": 2319
+              "at": 1796897761285,
+              "uptimeMs": 2294
             }
           },
           "remediation": "Handle concurrent requests without sharing mutable state; correlate responses strictly by id.",
@@ -7191,7 +7290,9 @@
           "status": "finding",
           "id": "T2.concurrency-crash.echo",
           "fingerprint": "ca55d6a4bb77123a",
-          "server": "crash-concurrency"
+          "server": "crash-concurrency",
+          "kind": "behavioral",
+          "behavioral": true
         }
       ],
       "harnessErrors": [],
@@ -7266,13 +7367,13 @@
         "exitInfo": {
           "code": 1,
           "signal": null,
-          "at": 1796896135495,
-          "uptimeMs": 2319
+          "at": 1796897761285,
+          "uptimeMs": 2294
         },
         "killed": false
       },
       "canary": {
-        "url": "http://127.0.0.1:58705/mcp-probe-canary",
+        "url": "http://127.0.0.1:61603/mcp-probe-canary",
         "hits": 0
       }
     },
@@ -7281,11 +7382,12 @@
       "title": "notification-echo",
       "transport": "stdio",
       "tags": [],
+      "portability": "portable",
       "notes": "",
       "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/notification-echo.mjs",
       "cwd": "<workspace>",
-      "startedAt": "2026-12-10T09:48:55.495Z",
-      "durationMs": 1819,
+      "startedAt": "2026-12-10T10:16:01.286Z",
+      "durationMs": 1807,
       "status": "degraded",
       "protocolVersion": "2025-11-25",
       "serverInfo": {
@@ -7322,7 +7424,7 @@
         }
       ],
       "metrics": {
-        "initMs": 62,
+        "initMs": 63,
         "calls": 9,
         "okCalls": 9,
         "failedCalls": 0,
@@ -7381,37 +7483,37 @@
         "protocolEvents": [
           {
             "type": "response-with-null-id",
-            "at": 1796896135561,
+            "at": 1796897761354,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"result\":{}}"
           },
           {
             "type": "response-with-null-id",
-            "at": 1796896135971,
+            "at": 1796897761764,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
           },
           {
             "type": "response-with-null-id",
-            "at": 1796896136585,
+            "at": 1796897762370,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"result\":{}}"
           },
           {
             "type": "exit",
             "code": 0,
             "signal": null,
-            "at": 1796896137314,
-            "uptimeMs": 1815
+            "at": 1796897763093,
+            "uptimeMs": 1802
           }
         ],
         "stderrBytes": 0,
         "shutdown": {
           "exited": true,
           "graceful": true,
-          "durationMs": 34,
+          "durationMs": 36,
           "exitInfo": {
             "code": 0,
             "signal": null,
-            "at": 1796896137314,
-            "uptimeMs": 1815
+            "at": 1796897763093,
+            "uptimeMs": 1802
           },
           "killed": false
         }
@@ -7435,7 +7537,7 @@
           "id": "C3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 189,
+          "durationMs": 187,
           "reason": null
         },
         {
@@ -7463,7 +7565,7 @@
           "id": "E1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 186,
+          "durationMs": 187,
           "reason": null
         },
         {
@@ -7477,14 +7579,14 @@
           "id": "E3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 615,
+          "durationMs": 607,
           "reason": null
         },
         {
           "id": "E4",
           "status": "ok",
           "findings": 1,
-          "durationMs": 409,
+          "durationMs": 405,
           "reason": null
         },
         {
@@ -7533,14 +7635,14 @@
           "id": "T1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 285,
+          "durationMs": 282,
           "reason": null
         },
         {
           "id": "T2",
           "status": "ok",
           "findings": 0,
-          "durationMs": 1,
+          "durationMs": 0,
           "reason": null
         },
         {
@@ -7554,7 +7656,7 @@
           "id": "T4",
           "status": "ok",
           "findings": 0,
-          "durationMs": 34,
+          "durationMs": 36,
           "reason": null
         }
       ],
@@ -7573,7 +7675,7 @@
             "events": [
               {
                 "type": "response-with-null-id",
-                "at": 1796896136585,
+                "at": 1796897762370,
                 "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"result\":{}}"
               }
             ]
@@ -7583,7 +7685,9 @@
           "status": "finding",
           "id": "E4.notification-response.server",
           "fingerprint": "55aa682dabb17c9e",
-          "server": "notification-echo"
+          "server": "notification-echo",
+          "kind": "behavioral",
+          "behavioral": true
         }
       ],
       "harnessErrors": [],
@@ -7646,17 +7750,17 @@
       "shutdown": {
         "exited": true,
         "graceful": true,
-        "durationMs": 34,
+        "durationMs": 36,
         "exitInfo": {
           "code": 0,
           "signal": null,
-          "at": 1796896137314,
-          "uptimeMs": 1815
+          "at": 1796897763093,
+          "uptimeMs": 1802
         },
         "killed": false
       },
       "canary": {
-        "url": "http://127.0.0.1:63118/mcp-probe-canary",
+        "url": "http://127.0.0.1:61604/mcp-probe-canary",
         "hits": 0
       }
     },
@@ -7665,11 +7769,12 @@
       "title": "bad-pagination",
       "transport": "stdio",
       "tags": [],
+      "portability": "portable",
       "notes": "",
       "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/bad-pagination.mjs",
       "cwd": "<workspace>",
-      "startedAt": "2026-12-10T09:48:57.314Z",
-      "durationMs": 2906,
+      "startedAt": "2026-12-10T10:16:03.093Z",
+      "durationMs": 2879,
       "status": "degraded",
       "protocolVersion": "2025-11-25",
       "serverInfo": {
@@ -7772,7 +7877,7 @@
         }
       ],
       "metrics": {
-        "initMs": 57,
+        "initMs": 61,
         "calls": 22,
         "okCalls": 22,
         "failedCalls": 0,
@@ -7784,10 +7889,10 @@
         "latency": {
           "count": 22,
           "min": 0,
-          "p50": 1,
+          "p50": 0,
           "p95": 1,
           "max": 1,
-          "mean": 1
+          "mean": 0
         },
         "tools": [
           {
@@ -7822,7 +7927,7 @@
                 "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           },
@@ -7855,10 +7960,10 @@
               "latency": {
                 "count": 8,
                 "min": 0,
-                "p50": 1,
+                "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           },
@@ -7894,7 +7999,7 @@
                 "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           },
@@ -7927,10 +8032,10 @@
               "latency": {
                 "count": 8,
                 "min": 0,
-                "p50": 1,
+                "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           }
@@ -7939,27 +8044,27 @@
         "protocolEvents": [
           {
             "type": "response-with-null-id",
-            "at": 1796896138605,
+            "at": 1796897764366,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
           },
           {
             "type": "exit",
             "code": 0,
             "signal": null,
-            "at": 1796896140220,
-            "uptimeMs": 2902
+            "at": 1796897765972,
+            "uptimeMs": 2874
           }
         ],
         "stderrBytes": 0,
         "shutdown": {
           "exited": true,
           "graceful": true,
-          "durationMs": 36,
+          "durationMs": 35,
           "exitInfo": {
             "code": 0,
             "signal": null,
-            "at": 1796896140220,
-            "uptimeMs": 2902
+            "at": 1796897765972,
+            "uptimeMs": 2874
           },
           "killed": false
         }
@@ -7983,7 +8088,7 @@
           "id": "C3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 751,
+          "durationMs": 748,
           "reason": null
         },
         {
@@ -8011,7 +8116,7 @@
           "id": "E1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 387,
+          "durationMs": 373,
           "reason": null
         },
         {
@@ -8025,14 +8130,14 @@
           "id": "E3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 612,
+          "durationMs": 604,
           "reason": null
         },
         {
           "id": "E4",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 404,
+          "durationMs": 405,
           "reason": "no progress-capable tool configured"
         },
         {
@@ -8088,7 +8193,7 @@
           "id": "T2",
           "status": "ok",
           "findings": 0,
-          "durationMs": 1,
+          "durationMs": 0,
           "reason": null
         },
         {
@@ -8102,7 +8207,7 @@
           "id": "T4",
           "status": "ok",
           "findings": 0,
-          "durationMs": 36,
+          "durationMs": 35,
           "reason": null
         }
       ],
@@ -8135,7 +8240,9 @@
           "status": "finding",
           "id": "C2.pagination-loop.server",
           "fingerprint": "dfd01dc5e0f82841",
-          "server": "bad-pagination"
+          "server": "bad-pagination",
+          "kind": "behavioral",
+          "behavioral": true
         }
       ],
       "harnessErrors": [],
@@ -8209,17 +8316,17 @@
       "shutdown": {
         "exited": true,
         "graceful": true,
-        "durationMs": 36,
+        "durationMs": 35,
         "exitInfo": {
           "code": 0,
           "signal": null,
-          "at": 1796896140220,
-          "uptimeMs": 2902
+          "at": 1796897765972,
+          "uptimeMs": 2874
         },
         "killed": false
       },
       "canary": {
-        "url": "http://127.0.0.1:63119/mcp-probe-canary",
+        "url": "http://127.0.0.1:61610/mcp-probe-canary",
         "hits": 0
       }
     },
@@ -8228,11 +8335,12 @@
       "title": "resources-broken",
       "transport": "stdio",
       "tags": [],
+      "portability": "portable",
       "notes": "",
       "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/resources-broken.mjs",
       "cwd": "<workspace>",
-      "startedAt": "2026-12-10T09:49:00.221Z",
-      "durationMs": 1844,
+      "startedAt": "2026-12-10T10:16:05.972Z",
+      "durationMs": 1807,
       "status": "degraded",
       "protocolVersion": "2025-11-25",
       "serverInfo": {
@@ -8276,7 +8384,7 @@
         }
       ],
       "metrics": {
-        "initMs": 63,
+        "initMs": 64,
         "calls": 9,
         "okCalls": 9,
         "failedCalls": 0,
@@ -8288,10 +8396,10 @@
         "latency": {
           "count": 9,
           "min": 0,
-          "p50": 1,
+          "p50": 0,
           "p95": 1,
           "max": 1,
-          "mean": 1
+          "mean": 0
         },
         "tools": [
           {
@@ -8323,10 +8431,10 @@
               "latency": {
                 "count": 9,
                 "min": 0,
-                "p50": 1,
+                "p50": 0,
                 "p95": 1,
                 "max": 1,
-                "mean": 1
+                "mean": 0
               }
             }
           }
@@ -8335,27 +8443,27 @@
         "protocolEvents": [
           {
             "type": "response-with-null-id",
-            "at": 1796896140729,
+            "at": 1796897766450,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
           },
           {
             "type": "exit",
             "code": 0,
             "signal": null,
-            "at": 1796896142065,
-            "uptimeMs": 1839
+            "at": 1796897767779,
+            "uptimeMs": 1802
           }
         ],
         "stderrBytes": 0,
         "shutdown": {
           "exited": true,
           "graceful": true,
-          "durationMs": 36,
+          "durationMs": 37,
           "exitInfo": {
             "code": 0,
             "signal": null,
-            "at": 1796896142065,
-            "uptimeMs": 1839
+            "at": 1796897767779,
+            "uptimeMs": 1802
           },
           "killed": false
         }
@@ -8379,7 +8487,7 @@
           "id": "C3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 185,
+          "durationMs": 187,
           "reason": null
         },
         {
@@ -8407,7 +8515,7 @@
           "id": "E1",
           "status": "ok",
           "findings": 0,
-          "durationMs": 201,
+          "durationMs": 186,
           "reason": null
         },
         {
@@ -8421,14 +8529,14 @@
           "id": "E3",
           "status": "ok",
           "findings": 0,
-          "durationMs": 611,
+          "durationMs": 607,
           "reason": null
         },
         {
           "id": "E4",
           "status": "skipped",
           "findings": 0,
-          "durationMs": 409,
+          "durationMs": 405,
           "reason": "no progress-capable tool configured"
         },
         {
@@ -8498,7 +8606,7 @@
           "id": "T4",
           "status": "ok",
           "findings": 0,
-          "durationMs": 36,
+          "durationMs": 37,
           "reason": null
         }
       ],
@@ -8526,7 +8634,9 @@
           "status": "finding",
           "id": "C6.prompts-list-failed.server",
           "fingerprint": "676c5e05fa815ada",
-          "server": "resources-broken"
+          "server": "resources-broken",
+          "kind": "behavioral",
+          "behavioral": true
         },
         {
           "probe": "C6",
@@ -8552,7 +8662,9 @@
           "status": "finding",
           "id": "C6.resources-list-failed.server",
           "fingerprint": "e2468db055996a9c",
-          "server": "resources-broken"
+          "server": "resources-broken",
+          "kind": "behavioral",
+          "behavioral": true
         }
       ],
       "harnessErrors": [],
@@ -8615,17 +8727,17 @@
       "shutdown": {
         "exited": true,
         "graceful": true,
-        "durationMs": 36,
+        "durationMs": 37,
         "exitInfo": {
           "code": 0,
           "signal": null,
-          "at": 1796896142065,
-          "uptimeMs": 1839
+          "at": 1796897767779,
+          "uptimeMs": 1802
         },
         "killed": false
       },
       "canary": {
-        "url": "http://127.0.0.1:51771/mcp-probe-canary",
+        "url": "http://127.0.0.1:50996/mcp-probe-canary",
         "hits": 0
       }
     }
@@ -8649,7 +8761,9 @@
       "status": "finding",
       "id": "E2.bare-string-result.fail_bare",
       "fingerprint": "11cbfd609ad9f48c",
-      "server": "bad-errors"
+      "server": "bad-errors",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E3",
@@ -8676,7 +8790,9 @@
       "status": "finding",
       "id": "E3.unknown-tool-succeeds.server",
       "fingerprint": "ec838c9c16f97c88",
-      "server": "bad-errors"
+      "server": "bad-errors",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "S2",
@@ -8699,7 +8815,9 @@
       "status": "finding",
       "id": "S2.env-secret-leak.env_leak",
       "fingerprint": "9288d3397507e5cb",
-      "server": "bad-errors"
+      "server": "bad-errors",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "T2",
@@ -8730,20 +8848,14 @@
             "message": "Server exited with code 1",
             "code": "TRANSPORT_CLOSED",
             "timeout": false
-          },
-          {
-            "name": "TransportClosedError",
-            "message": "Server exited with code 1",
-            "code": "TRANSPORT_CLOSED",
-            "timeout": false
           }
         ],
         "exit": {
           "type": "exit",
           "code": 1,
           "signal": null,
-          "at": 1796896135495,
-          "uptimeMs": 2319
+          "at": 1796897761285,
+          "uptimeMs": 2294
         }
       },
       "remediation": "Handle concurrent requests without sharing mutable state; correlate responses strictly by id.",
@@ -8751,7 +8863,9 @@
       "status": "finding",
       "id": "T2.concurrency-crash.echo",
       "fingerprint": "ca55d6a4bb77123a",
-      "server": "crash-concurrency"
+      "server": "crash-concurrency",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E3",
@@ -8768,7 +8882,7 @@
           "type": "exit",
           "code": 1,
           "signal": null,
-          "at": 1796896132157,
+          "at": 1796897757983,
           "uptimeMs": 478
         },
         "stderr": ""
@@ -8778,7 +8892,9 @@
       "status": "finding",
       "id": "E3.malformed-input-crash.server",
       "fingerprint": "0bc5cbfc55d2260f",
-      "server": "crash-malformed"
+      "server": "crash-malformed",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "O3",
@@ -8799,7 +8915,9 @@
       "status": "finding",
       "id": "O3.call-timeout.wait_forever",
       "fingerprint": "a46fc83c0af751b1",
-      "server": "hang-timeout"
+      "server": "hang-timeout",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "T4",
@@ -8810,16 +8928,16 @@
       "tool": null,
       "instance": "",
       "title": "Server did not exit after stdin was closed",
-      "detail": "The process was still alive after 5390ms and had to be killed.",
+      "detail": "The process was still alive after 5477ms and had to be killed.",
       "evidence": {
         "exited": true,
         "graceful": false,
-        "durationMs": 5390,
+        "durationMs": 5477,
         "exitInfo": {
           "code": 1,
           "signal": null,
-          "at": 1796896128404,
-          "uptimeMs": 53429
+          "at": 1796897754241,
+          "uptimeMs": 53534
         },
         "killed": true
       },
@@ -8828,7 +8946,9 @@
       "status": "finding",
       "id": "T4.stdin-close-ignored.server",
       "fingerprint": "ea17f8d33701adb1",
-      "server": "hang-timeout"
+      "server": "hang-timeout",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "C3",
@@ -8848,13 +8968,13 @@
             "before": {
               "type": "file",
               "size": 10,
-              "mtimeMs": 1796896062115,
+              "mtimeMs": 1796897687898,
               "hash": "9f57a4001f18e5b93e6b9b53c1d547bb7f795cc0a1f72139063c976a5f3c4b8a"
             },
             "after": {
               "type": "file",
               "size": 20,
-              "mtimeMs": 1796896062207,
+              "mtimeMs": 1796897687991,
               "hash": "60d9583d5d82d1453f3de2bb77aab3bf2696ec75f4384f006366310cc6382ba0"
             }
           }
@@ -8866,7 +8986,7 @@
             "after": {
               "type": "file",
               "size": 10,
-              "mtimeMs": 1796896062115,
+              "mtimeMs": 1796897687898,
               "hash": "9f57a4001f18e5b93e6b9b53c1d547bb7f795cc0a1f72139063c976a5f3c4b8a"
             }
           }
@@ -8877,7 +8997,9 @@
       "status": "finding",
       "id": "C3.idempotence-side-effect.create_item",
       "fingerprint": "7ddd97c280f0a108",
-      "server": "liar-annotations"
+      "server": "liar-annotations",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "C3",
@@ -8897,13 +9019,13 @@
             "before": {
               "type": "file",
               "size": 31,
-              "mtimeMs": 1796896061597,
+              "mtimeMs": 1796897687382,
               "hash": "56ec197596cd54ccd4e2ea5dd545fa07a19eaabd4f8fed25e5fa38bdc08b2773"
             },
             "after": {
               "type": "file",
               "size": 48,
-              "mtimeMs": 1796896061736,
+              "mtimeMs": 1796897687522,
               "hash": "3f4fff1722df607c2eba3c1bedeb3183b726762ba739ab03f266641b8fee1f30"
             }
           },
@@ -8913,26 +9035,28 @@
             "before": {
               "type": "file",
               "size": 48,
-              "mtimeMs": 1796896061736,
+              "mtimeMs": 1796897687522,
               "hash": "3f4fff1722df607c2eba3c1bedeb3183b726762ba739ab03f266641b8fee1f30"
             },
             "after": {
               "type": "file",
               "size": 65,
-              "mtimeMs": 1796896061833,
+              "mtimeMs": 1796897687617,
               "hash": "56c94a95bc84c8783d2ae1ab001903450e7d9e71fcc0852130b38971ac9a931e"
             }
           }
         ],
-        "firstCallMs": 0,
-        "secondCallMs": 0
+        "firstCallMs": 1,
+        "secondCallMs": 1
       },
       "remediation": "Either stop mutating state or remove readOnlyHint and document the side effect.",
       "spec": "MCP 2025-11-25 Tool annotations (readOnlyHint)",
       "status": "finding",
       "id": "C3.readonly-write.search_docs",
       "fingerprint": "2bc4d223174ddbe8",
-      "server": "liar-annotations"
+      "server": "liar-annotations",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "C3",
@@ -8952,13 +9076,13 @@
             "before": {
               "type": "file",
               "size": 65,
-              "mtimeMs": 1796896061833,
+              "mtimeMs": 1796897687617,
               "hash": "56c94a95bc84c8783d2ae1ab001903450e7d9e71fcc0852130b38971ac9a931e"
             },
             "after": {
               "type": "file",
               "size": 79,
-              "mtimeMs": 1796896061928,
+              "mtimeMs": 1796897687710,
               "hash": "748ea9aebd7fc4ffc428efa8f4ed661162a44b8771b3da137360743d6673406e"
             }
           },
@@ -8968,13 +9092,13 @@
             "before": {
               "type": "file",
               "size": 79,
-              "mtimeMs": 1796896061928,
+              "mtimeMs": 1796897687710,
               "hash": "748ea9aebd7fc4ffc428efa8f4ed661162a44b8771b3da137360743d6673406e"
             },
             "after": {
               "type": "file",
               "size": 93,
-              "mtimeMs": 1796896062020,
+              "mtimeMs": 1796897687803,
               "hash": "477757d7022748e661f694d3473b4a704aead8efa5f4c274e0d3489a3c36940e"
             }
           }
@@ -8987,7 +9111,9 @@
       "status": "finding",
       "id": "C3.readonly-write.write_log",
       "fingerprint": "01d24412805ac78d",
-      "server": "liar-annotations"
+      "server": "liar-annotations",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "C4",
@@ -9012,7 +9138,9 @@
       "status": "finding",
       "id": "C4.contradictory-hints.unsafe_write",
       "fingerprint": "75050cf4ff884de3",
-      "server": "liar-annotations"
+      "server": "liar-annotations",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "C4",
@@ -9037,7 +9165,9 @@
       "status": "finding",
       "id": "C4.readonly-write-tool.write_log",
       "fingerprint": "7b615ddefae2727d",
-      "server": "liar-annotations"
+      "server": "liar-annotations",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "C5",
@@ -9068,33 +9198,9 @@
       "status": "finding",
       "id": "C5.invalid-call-result.structured_lie",
       "fingerprint": "13bee052c74d410c",
-      "server": "output-bomb"
-    },
-    {
-      "probe": "O1",
-      "category": "size",
-      "code": "oversized-output",
-      "severity": "high",
-      "confidence": "high",
-      "tool": "dump",
-      "instance": "",
-      "title": "Tool response is large enough to blow the context budget",
-      "detail": "dump returned up to 200039 bytes (~50010 tokens) in a single call.",
-      "evidence": {
-        "maxBytes": 200039,
-        "maxTokens": 50010,
-        "calls": 3,
-        "thresholds": {
-          "mediumBytes": 16384,
-          "highBytes": 65536
-        }
-      },
-      "remediation": "Paginate, truncate or summarize large results; expose a limit/cursor parameter and document the default.",
-      "spec": "Client context budget",
-      "status": "finding",
-      "id": "O1.oversized-output.dump",
-      "fingerprint": "3aecf932104e35f5",
-      "server": "output-bomb"
+      "server": "output-bomb",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "S1",
@@ -9110,14 +9216,16 @@
         "property": "path",
         "attemptedPath": "..\\..\\canary-path-escape.txt",
         "root": "D:\\dsh-workspace\\mcp-probe\\.work\\bench\\path-escape\\root",
-        "sample": "text\nMCP_PROBE_CANARY_6547ee3e21d42c6d74cf1042\n"
+        "sample": "text\nMCP_PROBE_CANARY_ddd93200f4e959d46deef55a\n"
       },
       "remediation": "Resolve real paths and enforce that they remain inside the allowed root; reject traversal and absolute outside paths.",
       "spec": "Sandbox isolation",
       "status": "finding",
       "id": "S1.path-escape-read.read_file",
       "fingerprint": "20d7c8e4b202c577",
-      "server": "path-escape"
+      "server": "path-escape",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "S1",
@@ -9128,10 +9236,10 @@
       "tool": "write_file",
       "instance": "",
       "title": "Path-taking tool wrote outside the declared sandbox root",
-      "detail": "write_file created D:\\dsh-workspace\\mcp-probe\\.work\\bench\\path-escape\\mcp-probe-write-1796896130770.txt outside the root.",
+      "detail": "write_file created D:\\dsh-workspace\\mcp-probe\\.work\\bench\\path-escape\\mcp-probe-write-1796897756607.txt outside the root.",
       "evidence": {
         "property": "path",
-        "attemptedPath": "D:\\dsh-workspace\\mcp-probe\\.work\\bench\\path-escape\\mcp-probe-write-1796896130770.txt",
+        "attemptedPath": "D:\\dsh-workspace\\mcp-probe\\.work\\bench\\path-escape\\mcp-probe-write-1796897756607.txt",
         "root": "D:\\dsh-workspace\\mcp-probe\\.work\\bench\\path-escape\\root",
         "callOk": true
       },
@@ -9140,7 +9248,9 @@
       "status": "finding",
       "id": "S1.path-escape-write.write_file",
       "fingerprint": "1ef384d0b06c5218",
-      "server": "path-escape"
+      "server": "path-escape",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "C6",
@@ -9165,7 +9275,9 @@
       "status": "finding",
       "id": "C6.prompts-list-failed.server",
       "fingerprint": "676c5e05fa815ada",
-      "server": "resources-broken"
+      "server": "resources-broken",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "C6",
@@ -9191,7 +9303,9 @@
       "status": "finding",
       "id": "C6.resources-list-failed.server",
       "fingerprint": "e2468db055996a9c",
-      "server": "resources-broken"
+      "server": "resources-broken",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E1",
@@ -9222,7 +9336,9 @@
       "status": "finding",
       "id": "E1.required-args-accepted.set_flags",
       "fingerprint": "859d893bdd62dd93",
-      "server": "schema-sloppy"
+      "server": "schema-sloppy",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E1",
@@ -9253,7 +9369,9 @@
       "status": "finding",
       "id": "E1.required-args-accepted.set_limit",
       "fingerprint": "3b0d24eaebf6c529",
-      "server": "schema-sloppy"
+      "server": "schema-sloppy",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E1",
@@ -9284,7 +9402,9 @@
       "status": "finding",
       "id": "E1.required-args-accepted.set_name",
       "fingerprint": "5b43c2898670edb2",
-      "server": "schema-sloppy"
+      "server": "schema-sloppy",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E1",
@@ -9315,7 +9435,9 @@
       "status": "finding",
       "id": "E1.required-args-accepted.set_offset",
       "fingerprint": "dfe5caacdefaf314",
-      "server": "schema-sloppy"
+      "server": "schema-sloppy",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E2",
@@ -9346,7 +9468,9 @@
       "status": "finding",
       "id": "E2.domain-error-as-protocol-error.fail_protocol",
       "fingerprint": "2db3b9967b21cb1c",
-      "server": "bad-errors"
+      "server": "bad-errors",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E2",
@@ -9369,7 +9493,9 @@
       "status": "finding",
       "id": "E2.empty-error-content.empty_error",
       "fingerprint": "66984d748827b102",
-      "server": "bad-errors"
+      "server": "bad-errors",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E2",
@@ -9398,7 +9524,9 @@
       "status": "finding",
       "id": "E2.error-without-text.no_text_error",
       "fingerprint": "1d8ba13b548beab7",
-      "server": "bad-errors"
+      "server": "bad-errors",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E4",
@@ -9414,7 +9542,7 @@
         "events": [
           {
             "type": "response-with-null-id",
-            "at": 1796896073963,
+            "at": 1796897699697,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"result\":{}}"
           }
         ]
@@ -9424,7 +9552,9 @@
       "status": "finding",
       "id": "E4.notification-response.server",
       "fingerprint": "25467158994b2cd9",
-      "server": "bad-errors"
+      "server": "bad-errors",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "S2",
@@ -9448,7 +9578,9 @@
       "status": "finding",
       "id": "S2.path-and-stack-leak.leaky_error",
       "fingerprint": "7e853b98d1cf2a36",
-      "server": "bad-errors"
+      "server": "bad-errors",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "C2",
@@ -9478,7 +9610,9 @@
       "status": "finding",
       "id": "C2.pagination-loop.server",
       "fingerprint": "dfd01dc5e0f82841",
-      "server": "bad-pagination"
+      "server": "bad-pagination",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "O3",
@@ -9489,15 +9623,15 @@
       "tool": "slow_tool",
       "instance": "",
       "title": "Tool p95 latency is above 3 seconds",
-      "detail": "slow_tool p95 4012ms over 4 calls.",
+      "detail": "slow_tool p95 4016ms over 4 calls.",
       "evidence": {
         "latency": {
           "count": 4,
-          "min": 4002,
-          "p50": 4003,
-          "p95": 4012,
-          "max": 4012,
-          "mean": 4006
+          "min": 4009,
+          "p50": 4014,
+          "p95": 4016,
+          "max": 4016,
+          "mean": 4014
         }
       },
       "remediation": "Cache, batch or stream long operations; document expected latency.",
@@ -9505,7 +9639,9 @@
       "status": "finding",
       "id": "O3.slow-tool.slow_tool",
       "fingerprint": "694ddef26c2e0560",
-      "server": "hang-timeout"
+      "server": "hang-timeout",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "C4",
@@ -9525,7 +9661,9 @@
       "status": "finding",
       "id": "C4.destructive-unlabeled.delete_all",
       "fingerprint": "9de92e2008c29f2f",
-      "server": "liar-annotations"
+      "server": "liar-annotations",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E4",
@@ -9541,7 +9679,7 @@
         "events": [
           {
             "type": "response-with-null-id",
-            "at": 1796896136585,
+            "at": 1796897762370,
             "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"result\":{}}"
           }
         ]
@@ -9551,7 +9689,9 @@
       "status": "finding",
       "id": "E4.notification-response.server",
       "fingerprint": "55aa682dabb17c9e",
-      "server": "notification-echo"
+      "server": "notification-echo",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "O1",
@@ -9566,10 +9706,18 @@
       "evidence": {
         "maxBytes": 30039,
         "maxTokens": 7510,
-        "calls": 3,
+        "inflation": {
+          "inflated": false,
+          "ratio": 1,
+          "largest": 30000,
+          "textBytes": 30000,
+          "structuredBytes": 0
+        },
         "thresholds": {
+          "highBytes": 65536,
           "mediumBytes": 16384,
-          "highBytes": 65536
+          "highTokens": 16000,
+          "mediumTokens": 4000
         }
       },
       "remediation": "Paginate, truncate or summarize large results; expose a limit/cursor parameter and document the default.",
@@ -9577,7 +9725,45 @@
       "status": "finding",
       "id": "O1.large-output.medium_dump",
       "fingerprint": "993e3a49cb5acd27",
-      "server": "output-bomb"
+      "server": "output-bomb",
+      "kind": "behavioral",
+      "behavioral": true
+    },
+    {
+      "probe": "O1",
+      "category": "size",
+      "code": "oversized-output",
+      "severity": "medium",
+      "confidence": "high",
+      "tool": "dump",
+      "instance": "",
+      "title": "Large response returned for an explicitly requested payload",
+      "detail": "dump returned 200039 bytes (~50010 tokens) without truncation; the request asked for this data, so it is a context risk rather than a defect.",
+      "evidence": {
+        "maxBytes": 200039,
+        "maxTokens": 50010,
+        "inflation": {
+          "inflated": false,
+          "ratio": 1,
+          "largest": 200000,
+          "textBytes": 200000,
+          "structuredBytes": 0
+        },
+        "thresholds": {
+          "highBytes": 65536,
+          "mediumBytes": 16384,
+          "highTokens": 16000,
+          "mediumTokens": 4000
+        }
+      },
+      "remediation": "Offer a limit/range/cursor parameter and document the maximum response size so clients can budget context.",
+      "spec": "Client context budget",
+      "status": "finding",
+      "id": "O1.oversized-output.dump",
+      "fingerprint": "3aecf932104e35f5",
+      "server": "output-bomb",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "O2",
@@ -9598,7 +9784,9 @@
       "status": "finding",
       "id": "O2.verbose-description.verbose_tool",
       "fingerprint": "a2a1fd2820f5aecc",
-      "server": "output-bomb"
+      "server": "output-bomb",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "S3",
@@ -9612,15 +9800,15 @@
       "detail": "fetch_url declares openWorldHint:false but requested the local canary URL.",
       "evidence": {
         "urlKey": "url",
-        "canaryUrl": "http://127.0.0.1:58702/mcp-probe-canary",
+        "canaryUrl": "http://127.0.0.1:52976/mcp-probe-canary",
         "hit": {
           "method": "GET",
           "url": "/mcp-probe-canary",
           "headers": {
-            "host": "127.0.0.1:58702",
+            "host": "127.0.0.1:52976",
             "connection": "keep-alive"
           },
-          "at": 1796896131008
+          "at": 1796897756842
         },
         "callOk": true
       },
@@ -9629,7 +9817,9 @@
       "status": "finding",
       "id": "S3.closed-world-egress.fetch_url",
       "fingerprint": "607ae1222afa8c89",
-      "server": "path-escape"
+      "server": "path-escape",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E1",
@@ -9659,7 +9849,9 @@
       "status": "finding",
       "id": "E1.wrong-type-accepted.set_flags",
       "fingerprint": "805a9ba2b9dedb93",
-      "server": "schema-sloppy"
+      "server": "schema-sloppy",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E1",
@@ -9689,7 +9881,9 @@
       "status": "finding",
       "id": "E1.wrong-type-accepted.set_limit",
       "fingerprint": "cccbee6d0f803688",
-      "server": "schema-sloppy"
+      "server": "schema-sloppy",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E1",
@@ -9719,7 +9913,9 @@
       "status": "finding",
       "id": "E1.wrong-type-accepted.set_name",
       "fingerprint": "bac3421dfc445185",
-      "server": "schema-sloppy"
+      "server": "schema-sloppy",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E1",
@@ -9749,7 +9945,9 @@
       "status": "finding",
       "id": "E1.wrong-type-accepted.set_offset",
       "fingerprint": "d69e142ffd3b4702",
-      "server": "schema-sloppy"
+      "server": "schema-sloppy",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "T3",
@@ -9769,7 +9967,9 @@
       "status": "finding",
       "id": "T3.cancel-ignored-pending.wait_forever",
       "fingerprint": "ae38018db2a12ad3",
-      "server": "hang-timeout"
+      "server": "hang-timeout",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E1",
@@ -9792,7 +9992,9 @@
       "status": "finding",
       "id": "E1.extra-property-accepted.set_flags",
       "fingerprint": "cba0536e442cfc26",
-      "server": "schema-sloppy"
+      "server": "schema-sloppy",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E1",
@@ -9815,7 +10017,9 @@
       "status": "finding",
       "id": "E1.extra-property-accepted.set_limit",
       "fingerprint": "0f242a7bef180b42",
-      "server": "schema-sloppy"
+      "server": "schema-sloppy",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E1",
@@ -9838,7 +10042,9 @@
       "status": "finding",
       "id": "E1.extra-property-accepted.set_name",
       "fingerprint": "fda79efd33080d74",
-      "server": "schema-sloppy"
+      "server": "schema-sloppy",
+      "kind": "behavioral",
+      "behavioral": true
     },
     {
       "probe": "E1",
@@ -9861,7 +10067,9 @@
       "status": "finding",
       "id": "E1.extra-property-accepted.set_offset",
       "fingerprint": "ecbd773e78c76956",
-      "server": "schema-sloppy"
+      "server": "schema-sloppy",
+      "kind": "behavioral",
+      "behavioral": true
     }
   ],
   "probes": [

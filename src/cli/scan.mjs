@@ -77,7 +77,7 @@ export async function runScan(flags, { logger = defaultLogger, cwd = process.cwd
     const report = await scanServer(server, config, { probes, parallel, logger, failOn }, logger);
     const counts = countFindings(report.findings);
     logger.info(
-      `[${position}/${servers.length}] ${server.id} ${report.status} grade=${report.grade} ` +
+      `[${position}/${servers.length}] ${server.id} ${report.status} grade=${report.grade || '-'} ` +
       `high=${counts.high} medium=${counts.medium} low=${counts.low} ${formatDuration(report.durationMs)}`,
     );
     return report;

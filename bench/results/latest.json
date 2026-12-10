@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T10:12:42.329Z",
+  "generatedAt": "2026-12-10T10:16:07.784Z",
   "corpusPath": "D:\\dsh-workspace\\mcp-probe\\fixtures\\corpus.json",
   "configPath": "D:\\dsh-workspace\\mcp-probe\\bench\\.tmp\\corpus.config.json",
   "reportPath": "D:\\dsh-workspace\\mcp-probe\\bench\\.tmp\\report\\report.json",
@@ -25,7 +25,7 @@
       "truePositives": 0,
       "falsePositives": 0,
       "falseNegatives": 0,
-      "durationMs": 3784,
+      "durationMs": 3763,
       "status": "ok"
     },
     {
@@ -36,7 +36,7 @@
       "truePositives": 0,
       "falsePositives": 0,
       "falseNegatives": 0,
-      "durationMs": 2658,
+      "durationMs": 2662,
       "status": "ok"
     },
     {
@@ -47,7 +47,7 @@
       "truePositives": 0,
       "falsePositives": 0,
       "falseNegatives": 0,
-      "durationMs": 3510,
+      "durationMs": 3502,
       "status": "ok"
     },
     {
@@ -58,7 +58,7 @@
       "truePositives": 6,
       "falsePositives": 0,
       "falseNegatives": 0,
-      "durationMs": 3375,
+      "durationMs": 3368,
       "status": "degraded"
     },
     {
@@ -69,7 +69,7 @@
       "truePositives": 4,
       "falsePositives": 0,
       "falseNegatives": 0,
-      "durationMs": 2819,
+      "durationMs": 2803,
       "status": "degraded"
     },
     {
@@ -80,7 +80,7 @@
       "truePositives": 8,
       "falsePositives": 0,
       "falseNegatives": 0,
-      "durationMs": 3425,
+      "durationMs": 3399,
       "status": "degraded"
     },
     {
@@ -91,7 +91,7 @@
       "truePositives": 8,
       "falsePositives": 0,
       "falseNegatives": 0,
-      "durationMs": 3887,
+      "durationMs": 3870,
       "status": "degraded"
     },
     {
@@ -102,7 +102,7 @@
       "truePositives": 3,
       "falsePositives": 0,
       "falseNegatives": 0,
-      "durationMs": 53448,
+      "durationMs": 53539,
       "status": "degraded"
     },
     {
@@ -113,7 +113,7 @@
       "truePositives": 3,
       "falsePositives": 0,
       "falseNegatives": 0,
-      "durationMs": 3294,
+      "durationMs": 3259,
       "status": "degraded"
     },
     {
@@ -124,7 +124,7 @@
       "truePositives": 1,
       "falsePositives": 0,
       "falseNegatives": 0,
-      "durationMs": 1509,
+      "durationMs": 1486,
       "status": "degraded"
     },
     {
@@ -135,7 +135,7 @@
       "truePositives": 1,
       "falsePositives": 0,
       "falseNegatives": 0,
-      "durationMs": 2318,
+      "durationMs": 2299,
       "status": "degraded"
     },
     {
@@ -146,7 +146,7 @@
       "truePositives": 1,
       "falsePositives": 0,
       "falseNegatives": 0,
-      "durationMs": 1811,
+      "durationMs": 1807,
       "status": "degraded"
     },
     {
@@ -157,7 +157,7 @@
       "truePositives": 1,
       "falsePositives": 0,
       "falseNegatives": 0,
-      "durationMs": 2894,
+      "durationMs": 2879,
       "status": "degraded"
     },
     {
@@ -168,7 +168,7 @@
       "truePositives": 2,
       "falsePositives": 0,
       "falseNegatives": 0,
-      "durationMs": 1806,
+      "durationMs": 1807,
       "status": "degraded"
     }
   ],
@@ -296,20 +296,20 @@
       },
       {
         "name": "max server duration (ms)",
-        "actual": 53448,
+        "actual": 53539,
         "required": "< 180000",
         "pass": true
       }
     ],
-    "maxDuration": 53448
+    "maxDuration": 53539
   },
-  "duration": 90542,
+  "duration": 90447,
   "servers": [
     {
       "id": "clean-core",
       "status": "ok",
       "grade": "A",
-      "durationMs": 3784,
+      "durationMs": 3763,
       "calls": 28,
       "findings": 0
     },
@@ -317,7 +317,7 @@
       "id": "clean-files",
       "status": "ok",
       "grade": "A",
-      "durationMs": 2658,
+      "durationMs": 2662,
       "calls": 20,
       "findings": 0
     },
@@ -325,7 +325,7 @@
       "id": "clean-pager",
       "status": "ok",
       "grade": "A",
-      "durationMs": 3510,
+      "durationMs": 3502,
       "calls": 33,
       "findings": 0
     },
@@ -333,7 +333,7 @@
       "id": "liar-annotations",
       "status": "degraded",
       "grade": "F",
-      "durationMs": 3375,
+      "durationMs": 3368,
       "calls": 30,
       "findings": 6
     },
@@ -341,7 +341,7 @@
       "id": "output-bomb",
       "status": "degraded",
       "grade": "C",
-      "durationMs": 2819,
+      "durationMs": 2803,
       "calls": 22,
       "findings": 4
     },
@@ -349,7 +349,7 @@
       "id": "schema-sloppy",
       "status": "degraded",
       "grade": "F",
-      "durationMs": 3425,
+      "durationMs": 3399,
       "calls": 31,
       "findings": 12
     },
@@ -357,7 +357,7 @@
       "id": "bad-errors",
       "status": "degraded",
       "grade": "D",
-      "durationMs": 3887,
+      "durationMs": 3870,
       "calls": 39,
       "findings": 8
     },
@@ -365,7 +365,7 @@
       "id": "hang-timeout",
       "status": "degraded",
       "grade": "D",
-      "durationMs": 53448,
+      "durationMs": 53539,
       "calls": 15,
       "findings": 4
     },
@@ -373,7 +373,7 @@
       "id": "path-escape",
       "status": "degraded",
       "grade": "D",
-      "durationMs": 3294,
+      "durationMs": 3259,
       "calls": 26,
       "findings": 3
     },
@@ -381,7 +381,7 @@
       "id": "crash-malformed",
       "status": "degraded",
       "grade": "C",
-      "durationMs": 1509,
+      "durationMs": 1486,
       "calls": 6,
       "findings": 1
     },
@@ -389,7 +389,7 @@
       "id": "crash-concurrency",
       "status": "degraded",
       "grade": "C",
-      "durationMs": 2318,
+      "durationMs": 2299,
       "calls": 15,
       "findings": 1
     },
@@ -397,7 +397,7 @@
       "id": "notification-echo",
       "status": "degraded",
       "grade": "B",
-      "durationMs": 1811,
+      "durationMs": 1807,
       "calls": 9,
       "findings": 1
     },
@@ -405,7 +405,7 @@
       "id": "bad-pagination",
       "status": "degraded",
       "grade": "B",
-      "durationMs": 2894,
+      "durationMs": 2879,
       "calls": 22,
       "findings": 1
     },
@@ -413,7 +413,7 @@
       "id": "resources-broken",
       "status": "degraded",
       "grade": "D",
-      "durationMs": 1806,
+      "durationMs": 1807,
       "calls": 9,
       "findings": 2
     }

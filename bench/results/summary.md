@@ -4,7 +4,7 @@
 - results: TP 38, FP 0, FN 0
 - precision 1, recall 1, false-positive rate 0
 - clean-server false positives: 0
-- total duration: 91s; max per-server: 53.4s
+- total duration: 90s; max per-server: 53.5s
 
 | Server | Expected | TP | FP | FN | Status | Time |
 |---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@
 | output-bomb | 4 | 4 | 0 | 0 | degraded | 2.8s |
 | schema-sloppy | 8 | 8 | 0 | 0 | degraded | 3.4s |
 | bad-errors | 8 | 8 | 0 | 0 | degraded | 3.9s |
-| hang-timeout | 3 | 3 | 0 | 0 | degraded | 53.4s |
+| hang-timeout | 3 | 3 | 0 | 0 | degraded | 53.5s |
 | path-escape | 3 | 3 | 0 | 0 | degraded | 3.3s |
 | crash-malformed | 1 | 1 | 0 | 0 | degraded | 1.5s |
 | crash-concurrency | 1 | 1 | 0 | 0 | degraded | 2.3s |
@@ -32,4 +32,4 @@
 | recall | 1 | >= 0.90 | yes |
 | false-positive rate | 0 | < 0.10 | yes |
 | clean servers with medium+ findings | 0 | == 0 | yes |
-| max server duration (ms) | 53448 | < 180000 | yes |
+| max server duration (ms) | 53539 | < 180000 | yes |
