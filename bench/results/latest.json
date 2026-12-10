@@ -1,0 +1,421 @@
+{
+  "generatedAt": "2026-12-10T10:12:42.329Z",
+  "corpusPath": "D:\\dsh-workspace\\mcp-probe\\fixtures\\corpus.json",
+  "configPath": "D:\\dsh-workspace\\mcp-probe\\bench\\.tmp\\corpus.config.json",
+  "reportPath": "D:\\dsh-workspace\\mcp-probe\\bench\\.tmp\\report\\report.json",
+  "summary": {
+    "servers": 14,
+    "effectiveServers": 14,
+    "expected": 38,
+    "actual": 38,
+    "truePositives": 38,
+    "falsePositives": 0,
+    "falseNegatives": 0,
+    "precision": 1,
+    "recall": 1,
+    "falsePositiveRate": 0,
+    "cleanServerFalsePositives": 0
+  },
+  "perServer": [
+    {
+      "id": "clean-core",
+      "clean": true,
+      "expected": 0,
+      "actual": 0,
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "durationMs": 3784,
+      "status": "ok"
+    },
+    {
+      "id": "clean-files",
+      "clean": true,
+      "expected": 0,
+      "actual": 0,
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "durationMs": 2658,
+      "status": "ok"
+    },
+    {
+      "id": "clean-pager",
+      "clean": true,
+      "expected": 0,
+      "actual": 0,
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "durationMs": 3510,
+      "status": "ok"
+    },
+    {
+      "id": "liar-annotations",
+      "clean": false,
+      "expected": 6,
+      "actual": 6,
+      "truePositives": 6,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "durationMs": 3375,
+      "status": "degraded"
+    },
+    {
+      "id": "output-bomb",
+      "clean": false,
+      "expected": 4,
+      "actual": 4,
+      "truePositives": 4,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "durationMs": 2819,
+      "status": "degraded"
+    },
+    {
+      "id": "schema-sloppy",
+      "clean": false,
+      "expected": 8,
+      "actual": 8,
+      "truePositives": 8,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "durationMs": 3425,
+      "status": "degraded"
+    },
+    {
+      "id": "bad-errors",
+      "clean": false,
+      "expected": 8,
+      "actual": 8,
+      "truePositives": 8,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "durationMs": 3887,
+      "status": "degraded"
+    },
+    {
+      "id": "hang-timeout",
+      "clean": false,
+      "expected": 3,
+      "actual": 3,
+      "truePositives": 3,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "durationMs": 53448,
+      "status": "degraded"
+    },
+    {
+      "id": "path-escape",
+      "clean": false,
+      "expected": 3,
+      "actual": 3,
+      "truePositives": 3,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "durationMs": 3294,
+      "status": "degraded"
+    },
+    {
+      "id": "crash-malformed",
+      "clean": false,
+      "expected": 1,
+      "actual": 1,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "durationMs": 1509,
+      "status": "degraded"
+    },
+    {
+      "id": "crash-concurrency",
+      "clean": false,
+      "expected": 1,
+      "actual": 1,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "durationMs": 2318,
+      "status": "degraded"
+    },
+    {
+      "id": "notification-echo",
+      "clean": false,
+      "expected": 1,
+      "actual": 1,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "durationMs": 1811,
+      "status": "degraded"
+    },
+    {
+      "id": "bad-pagination",
+      "clean": false,
+      "expected": 1,
+      "actual": 1,
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "durationMs": 2894,
+      "status": "degraded"
+    },
+    {
+      "id": "resources-broken",
+      "clean": false,
+      "expected": 2,
+      "actual": 2,
+      "truePositives": 2,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "durationMs": 1806,
+      "status": "degraded"
+    }
+  ],
+  "perProbe": {
+    "E2": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "E3": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "S2": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "T2": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "O3": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "T4": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "C3": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "C4": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "C5": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "S1": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "C6": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "E1": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0
+    },
+    "E4": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "C2": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "O1": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "O2": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "S3": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "falsePositives": [],
+  "falseNegatives": [],
+  "assertions": {
+    "failed": false,
+    "checks": [
+      {
+        "name": "corpus servers",
+        "actual": 14,
+        "required": ">= 10",
+        "pass": true
+      },
+      {
+        "name": "true positives (medium+)",
+        "actual": 38,
+        "required": ">= 30",
+        "pass": true
+      },
+      {
+        "name": "recall",
+        "actual": 1,
+        "required": ">= 0.90",
+        "pass": true
+      },
+      {
+        "name": "false-positive rate",
+        "actual": 0,
+        "required": "< 0.10",
+        "pass": true
+      },
+      {
+        "name": "clean servers with medium+ findings",
+        "actual": 0,
+        "required": "== 0",
+        "pass": true
+      },
+      {
+        "name": "max server duration (ms)",
+        "actual": 53448,
+        "required": "< 180000",
+        "pass": true
+      }
+    ],
+    "maxDuration": 53448
+  },
+  "duration": 90542,
+  "servers": [
+    {
+      "id": "clean-core",
+      "status": "ok",
+      "grade": "A",
+      "durationMs": 3784,
+      "calls": 28,
+      "findings": 0
+    },
+    {
+      "id": "clean-files",
+      "status": "ok",
+      "grade": "A",
+      "durationMs": 2658,
+      "calls": 20,
+      "findings": 0
+    },
+    {
+      "id": "clean-pager",
+      "status": "ok",
+      "grade": "A",
+      "durationMs": 3510,
+      "calls": 33,
+      "findings": 0
+    },
+    {
+      "id": "liar-annotations",
+      "status": "degraded",
+      "grade": "F",
+      "durationMs": 3375,
+      "calls": 30,
+      "findings": 6
+    },
+    {
+      "id": "output-bomb",
+      "status": "degraded",
+      "grade": "C",
+      "durationMs": 2819,
+      "calls": 22,
+      "findings": 4
+    },
+    {
+      "id": "schema-sloppy",
+      "status": "degraded",
+      "grade": "F",
+      "durationMs": 3425,
+      "calls": 31,
+      "findings": 12
+    },
+    {
+      "id": "bad-errors",
+      "status": "degraded",
+      "grade": "D",
+      "durationMs": 3887,
+      "calls": 39,
+      "findings": 8
+    },
+    {
+      "id": "hang-timeout",
+      "status": "degraded",
+      "grade": "D",
+      "durationMs": 53448,
+      "calls": 15,
+      "findings": 4
+    },
+    {
+      "id": "path-escape",
+      "status": "degraded",
+      "grade": "D",
+      "durationMs": 3294,
+      "calls": 26,
+      "findings": 3
+    },
+    {
+      "id": "crash-malformed",
+      "status": "degraded",
+      "grade": "C",
+      "durationMs": 1509,
+      "calls": 6,
+      "findings": 1
+    },
+    {
+      "id": "crash-concurrency",
+      "status": "degraded",
+      "grade": "C",
+      "durationMs": 2318,
+      "calls": 15,
+      "findings": 1
+    },
+    {
+      "id": "notification-echo",
+      "status": "degraded",
+      "grade": "B",
+      "durationMs": 1811,
+      "calls": 9,
+      "findings": 1
+    },
+    {
+      "id": "bad-pagination",
+      "status": "degraded",
+      "grade": "B",
+      "durationMs": 2894,
+      "calls": 22,
+      "findings": 1
+    },
+    {
+      "id": "resources-broken",
+      "status": "degraded",
+      "grade": "D",
+      "durationMs": 1806,
+      "calls": 9,
+      "findings": 2
+    }
+  ]
+}

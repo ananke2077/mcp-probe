@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-10T09:45:31.868Z",
+  "tool": "mcp-probe",
+  "servers": [
+    {
+      "id": "clean-core",
+      "findings": []
+    }
+  ]
+}

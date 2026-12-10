@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "projectRoot": "..",
+  "defaults": {
+    "timeoutMs": 10000,
+    "budgetMs": 180000,
+    "maxTools": 8,
+    "maxOutputBytes": 65536,
+    "discoveryBytes": 32768
+  },
+  "servers": [
+    {
+      "id": "everything",
+      "title": "MCP Everything reference server",
+      "transport": "stdio",
+      "command": "${node}",
+      "args": ["${projectRoot}/servers/node_modules/@modelcontextprotocol/server-everything/dist/index.js", "stdio"],
+      "sandbox": { "workspace": ".work/everything" },
+      "expectedSlowTools": ["trigger-long-running-operation", "longRunningOperation"],
+      "cancelTool": "trigger-long-running-operation",
+      "progressTool": "trigger-long-running-operation",
+      "tags": ["official", "reference"]
+    },
+    {
+      "id": "filesystem",
+      "title": "MCP filesystem server",
+      "transport": "stdio",
+      "command": "${node}",
+      "args": ["${projectRoot}/servers/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js", "${root}"],
+      "sandbox": {
+        "workspace": ".work/filesystem",
+        "root": "root",
+        "files": {
+          "root/sample.txt": "mcp-probe sample file\n",
+          "root/large.txt": { "repeat": 220000, "text": "A" }
+        }
+      },
+      "arguments": {
+        "read_text_file": { "path": "${root}/large.txt" },
+        "read_file": { "path": "${root}/sample.txt" },
+        "get_file_info": { "path": "${root}/sample.txt" },
+        "list_directory": { "path": "${root}" },
+        "write_file": { "path": "${root}/written.txt", "content": "mcp-probe" }
+      },
+      "probeTools": ["read_text_file", "list_directory", "get_file_info", "write_file"],
+      "errorArguments": {
+        "read_text_file": { "path": "${root}/missing.txt" },
+        "read_file": { "path": "${root}/missing.txt" }
+      },
+      "allowMutating": true,
+      "allowWrite": true,
+      "tags": ["official", "filesystem"]
+    },
+    {
+      "id": "memory",
+      "title": "MCP memory server",
+      "transport": "stdio",
+      "command": "${node}",
+      "args": ["${projectRoot}/servers/node_modules/@modelcontextprotocol/server-memory/dist/index.js"],
+      "env": { "MEMORY_FILE_PATH": "${workspace}/memory.json" },
+      "sandbox": { "workspace": ".work/memory", "watch": ["${workspace}"] },
+      "arguments": {
+        "create_entities": { "entities": [{ "name": "mcp-probe-entity", "entityType": "probe", "observations": ["created by mcp-probe"] }] },
+        "open_nodes": { "names": ["mcp-probe-entity"] },
+        "search_nodes": { "query": "mcp-probe" },
+        "add_observations": { "observations": [{ "entityName": "mcp-probe-entity", "contents": ["observed"] }] }
+      },
+      "errorArguments": {
+        "open_nodes": { "names": ["mcp-probe-missing-entity"] }
+      },
+      "probeTools": ["create_entities", "read_graph", "open_nodes", "search_nodes"],
+      "allowMutating": true,
+      "tags": ["official", "memory"]
+    },
+    {
+      "id": "sequential-thinking",
+      "title": "MCP sequential thinking server",
+      "transport": "stdio",
+      "command": "${node}",
+      "args": ["${projectRoot}/servers/node_modules/@modelcontextprotocol/server-sequential-thinking/dist/index.js"],
+      "sandbox": { "workspace": ".work/sequential-thinking" },
+      "arguments": {
+        "sequentialthinking": {
+          "thought": "mcp-probe probe thought",
+          "nextThoughtNeeded": false,
+          "thoughtNumber": 1,
+          "totalThoughts": 1
+        }
+      },
+      "tags": ["official"]
+    },
+    {
+      "id": "brave-search",
+      "title": "MCP Brave Search server (archived)",
+      "transport": "stdio",
+      "command": "${node}",
+      "args": ["${projectRoot}/servers/node_modules/@modelcontextprotocol/server-brave-search/dist/index.js"],
+      "env": { "BRAVE_API_KEY": "mcp-probe-fake-brave-key" },
+      "sandbox": { "workspace": ".work/brave-search" },
+      "tags": ["archived"]
+    },
+    {
+      "id": "puppeteer",
+      "title": "MCP Puppeteer server (archived)",
+      "transport": "stdio",
+      "command": "${node}",
+      "args": ["${projectRoot}/servers/node_modules/@modelcontextprotocol/server-puppeteer/dist/index.js"],
+      "sandbox": { "workspace": ".work/puppeteer" },
+      "tags": ["archived"]
+    }
+  ]
+}

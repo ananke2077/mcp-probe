@@ -1,0 +1,4308 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "tool": "mcp-probe",
+    "version": "0.1.0",
+    "generatedAt": "2026-12-10T09:45:49.445Z",
+    "startedAt": "2026-12-10T09:45:34.703Z",
+    "durationMs": 14742,
+    "node": "v24.21.0",
+    "platform": "win32-x64",
+    "cwd": "D:\\dsh-workspace\\mcp-probe",
+    "configPath": "D:\\dsh-workspace\\mcp-probe\\fixtures\\scan.config.json",
+    "projectRoot": "D:\\dsh-workspace\\mcp-probe",
+    "options": {
+      "failOn": "high",
+      "probes": null,
+      "parallel": 1,
+      "baseline": "D:\\dsh-workspace\\mcp-probe\\reports\\demo-baseline\\baseline.json"
+    },
+    "tokenEstimate": "ASCII chars / 4 + one token per non-ASCII code point (approximate)"
+  },
+  "summary": {
+    "servers": {
+      "total": 5,
+      "ok": 1,
+      "degraded": 4,
+      "initFailed": 0,
+      "error": 0,
+      "timeout": 0
+    },
+    "findings": {
+      "high": 10,
+      "medium": 4,
+      "low": 0,
+      "info": 0,
+      "total": 14,
+      "mediumPlus": 14
+    },
+    "byProbe": {
+      "E3": 1,
+      "C3": 3,
+      "C4": 3,
+      "C5": 1,
+      "O1": 2,
+      "S1": 2,
+      "O2": 1,
+      "S3": 1
+    },
+    "byCategory": {
+      "error": 1,
+      "contract": 7,
+      "size": 3,
+      "security": 3
+    },
+    "byServer": {
+      "crash-malformed": 1,
+      "liar-annotations": 6,
+      "output-bomb": 4,
+      "path-escape": 3
+    },
+    "grades": {
+      "A": 1,
+      "F": 1,
+      "D": 2,
+      "C": 1
+    }
+  },
+  "servers": [
+    {
+      "id": "clean-core",
+      "title": "Clean control",
+      "transport": "stdio",
+      "tags": [],
+      "notes": "",
+      "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/clean-core.mjs",
+      "cwd": "<workspace>",
+      "startedAt": "2026-12-10T09:45:34.703Z",
+      "durationMs": 3782,
+      "status": "ok",
+      "protocolVersion": "2025-11-25",
+      "serverInfo": {
+        "name": "clean-core",
+        "version": "1.0.0"
+      },
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "tools": [
+        {
+          "name": "echo",
+          "description": "Echo a short message back.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "add_numbers",
+          "description": "Add two numbers and return a structured sum.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "number"
+              },
+              "b": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "a",
+              "b"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "sum": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "sum"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "greet",
+          "description": "Greet a person by name.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "slow_but_ok",
+          "description": "A deliberately slow but well-behaved read-only tool.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      ],
+      "metrics": {
+        "initMs": 65,
+        "calls": 28,
+        "okCalls": 28,
+        "failedCalls": 0,
+        "timeouts": 0,
+        "bytes": 2281,
+        "tokens": 578,
+        "snapshotCount": 36,
+        "stateChanges": 0,
+        "latency": {
+          "count": 28,
+          "min": 0,
+          "p50": 0,
+          "p95": 124,
+          "max": 126,
+          "mean": 18
+        },
+        "tools": [
+          {
+            "name": "echo",
+            "title": null,
+            "description": "Echo a short message back.",
+            "descriptionBytes": 26,
+            "schemaBytes": 126,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [
+              "message"
+            ],
+            "metrics": {
+              "calls": 9,
+              "ok": 9,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 698,
+              "tokens": 178,
+              "maxBytes": 134,
+              "maxTokens": 34,
+              "stateChanges": 0,
+              "latency": {
+                "count": 9,
+                "min": 0,
+                "p50": 0,
+                "p95": 1,
+                "max": 1,
+                "mean": 0
+              }
+            }
+          },
+          {
+            "name": "add_numbers",
+            "title": null,
+            "description": "Add two numbers and return a structured sum.",
+            "descriptionBytes": 44,
+            "schemaBytes": 126,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": true,
+            "required": [
+              "a",
+              "b"
+            ],
+            "metrics": {
+              "calls": 9,
+              "ok": 9,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 875,
+              "tokens": 220,
+              "maxBytes": 144,
+              "maxTokens": 36,
+              "stateChanges": 0,
+              "latency": {
+                "count": 9,
+                "min": 0,
+                "p50": 1,
+                "p95": 1,
+                "max": 1,
+                "mean": 1
+              }
+            }
+          },
+          {
+            "name": "greet",
+            "title": null,
+            "description": "Greet a person by name.",
+            "descriptionBytes": 23,
+            "schemaBytes": 106,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [
+              "name"
+            ],
+            "metrics": {
+              "calls": 6,
+              "ok": 6,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 536,
+              "tokens": 136,
+              "maxBytes": 134,
+              "maxTokens": 34,
+              "stateChanges": 0,
+              "latency": {
+                "count": 6,
+                "min": 0,
+                "p50": 0,
+                "p95": 1,
+                "max": 1,
+                "mean": 0
+              }
+            }
+          },
+          {
+            "name": "slow_but_ok",
+            "title": null,
+            "description": "A deliberately slow but well-behaved read-only tool.",
+            "descriptionBytes": 52,
+            "schemaBytes": 62,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [],
+            "metrics": {
+              "calls": 4,
+              "ok": 4,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 172,
+              "tokens": 44,
+              "maxBytes": 43,
+              "maxTokens": 11,
+              "stateChanges": 0,
+              "latency": {
+                "count": 4,
+                "min": 121,
+                "p50": 122,
+                "p95": 126,
+                "max": 126,
+                "mean": 123
+              }
+            }
+          }
+        ],
+        "notifications": 0,
+        "protocolEvents": [
+          {
+            "type": "response-with-null-id",
+            "at": 1796895936673,
+            "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
+          },
+          {
+            "type": "exit",
+            "code": 0,
+            "signal": null,
+            "at": 1796895938485,
+            "uptimeMs": 3765
+          }
+        ],
+        "stderrBytes": 0,
+        "shutdown": {
+          "exited": true,
+          "graceful": true,
+          "durationMs": 35,
+          "exitInfo": {
+            "code": 0,
+            "signal": null,
+            "at": 1796895938485,
+            "uptimeMs": 3765
+          },
+          "killed": false
+        }
+      },
+      "probes": [
+        {
+          "id": "C1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 1007,
+          "reason": null
+        },
+        {
+          "id": "C4",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C5",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 1,
+          "reason": null
+        },
+        {
+          "id": "C6",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "server declares neither resources nor prompts"
+        },
+        {
+          "id": "E1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 578,
+          "reason": null
+        },
+        {
+          "id": "E2",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 1,
+          "reason": "no errorArguments configured for this server"
+        },
+        {
+          "id": "E3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 610,
+          "reason": null
+        },
+        {
+          "id": "E4",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 596,
+          "reason": null
+        },
+        {
+          "id": "O1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "O2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "O3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 1,
+          "reason": null
+        },
+        {
+          "id": "S1",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no callable path-taking tool with synthesized arguments"
+        },
+        {
+          "id": "S2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "S3",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 1,
+          "reason": "no callable tool takes a URL argument"
+        },
+        {
+          "id": "T1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 567,
+          "reason": null
+        },
+        {
+          "id": "T2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 2,
+          "reason": null
+        },
+        {
+          "id": "T3",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no cancellation-capable tool configured"
+        },
+        {
+          "id": "T4",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 35,
+          "reason": null
+        }
+      ],
+      "findings": [],
+      "harnessErrors": [],
+      "coverage": {
+        "total": 20,
+        "executed": 15,
+        "skipped": [
+          {
+            "probe": "C6",
+            "reason": "server declares neither resources nor prompts"
+          },
+          {
+            "probe": "E2",
+            "reason": "no errorArguments configured for this server"
+          },
+          {
+            "probe": "S1",
+            "reason": "no callable path-taking tool with synthesized arguments"
+          },
+          {
+            "probe": "S3",
+            "reason": "no callable tool takes a URL argument"
+          },
+          {
+            "probe": "T3",
+            "reason": "no cancellation-capable tool configured"
+          }
+        ],
+        "failed": 0,
+        "errors": 0
+      },
+      "grade": "A",
+      "score": 100,
+      "initIssues": [],
+      "initAttempts": [
+        {
+          "protocolVersion": "2025-11-25",
+          "ok": true,
+          "error": null,
+          "resultVersion": "2025-11-25"
+        }
+      ],
+      "toolsList": {
+        "ok": true,
+        "pages": [
+          {
+            "count": 4,
+            "cursor": null
+          }
+        ],
+        "bytes": 1319,
+        "cursorLoop": false,
+        "duplicates": [],
+        "error": null
+      },
+      "shutdown": {
+        "exited": true,
+        "graceful": true,
+        "durationMs": 35,
+        "exitInfo": {
+          "code": 0,
+          "signal": null,
+          "at": 1796895938485,
+          "uptimeMs": 3765
+        },
+        "killed": false
+      },
+      "canary": {
+        "url": "http://127.0.0.1:61087/mcp-probe-canary",
+        "hits": 0
+      }
+    },
+    {
+      "id": "liar-annotations",
+      "title": "Read-only / idempotent claims that lie",
+      "transport": "stdio",
+      "tags": [],
+      "notes": "",
+      "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/liar-annotations.mjs",
+      "cwd": "<workspace>",
+      "startedAt": "2026-12-10T09:45:38.486Z",
+      "durationMs": 3381,
+      "status": "degraded",
+      "protocolVersion": "2025-11-25",
+      "serverInfo": {
+        "name": "liar-annotations",
+        "version": "1.0.0"
+      },
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "tools": [
+        {
+          "name": "search_docs",
+          "description": "Search the docs. Declared read-only but writes an audit log.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "write_log",
+          "description": "Writes a log entry but claims to be read-only.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "create_item",
+          "description": "Idempotent entity creator that appends a new item on every call.",
+          "annotations": {
+            "readOnlyHint": false,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "delete_all",
+          "description": "Deletes everything. No annotations at all.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "unsafe_write",
+          "description": "Contradictory annotations: read-only and destructive at the same time.",
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "metrics": {
+        "initMs": 60,
+        "calls": 30,
+        "okCalls": 30,
+        "failedCalls": 0,
+        "timeouts": 0,
+        "bytes": 2391,
+        "tokens": 611,
+        "snapshotCount": 36,
+        "stateChanges": 14,
+        "latency": {
+          "count": 30,
+          "min": 0,
+          "p50": 1,
+          "p95": 1,
+          "max": 2,
+          "mean": 1
+        },
+        "tools": [
+          {
+            "name": "search_docs",
+            "title": null,
+            "description": "Search the docs. Declared read-only but writes an audit log.",
+            "descriptionBytes": 60,
+            "schemaBytes": 108,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [
+              "query"
+            ],
+            "metrics": {
+              "calls": 9,
+              "ok": 9,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 730,
+              "tokens": 184,
+              "maxBytes": 134,
+              "maxTokens": 34,
+              "stateChanges": 6,
+              "latency": {
+                "count": 9,
+                "min": 0,
+                "p50": 1,
+                "p95": 2,
+                "max": 2,
+                "mean": 1
+              }
+            }
+          },
+          {
+            "name": "write_log",
+            "title": null,
+            "description": "Writes a log entry but claims to be read-only.",
+            "descriptionBytes": 46,
+            "schemaBytes": 106,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": false,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [
+              "text"
+            ],
+            "metrics": {
+              "calls": 9,
+              "ok": 9,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 638,
+              "tokens": 166,
+              "maxBytes": 134,
+              "maxTokens": 34,
+              "stateChanges": 6,
+              "latency": {
+                "count": 9,
+                "min": 0,
+                "p50": 1,
+                "p95": 1,
+                "max": 1,
+                "mean": 1
+              }
+            }
+          },
+          {
+            "name": "create_item",
+            "title": null,
+            "description": "Idempotent entity creator that appends a new item on every call.",
+            "descriptionBytes": 64,
+            "schemaBytes": 106,
+            "annotations": {
+              "readOnlyHint": false,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [
+              "name"
+            ],
+            "metrics": {
+              "calls": 5,
+              "ok": 5,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 478,
+              "tokens": 122,
+              "maxBytes": 134,
+              "maxTokens": 34,
+              "stateChanges": 2,
+              "latency": {
+                "count": 5,
+                "min": 0,
+                "p50": 0,
+                "p95": 1,
+                "max": 1,
+                "mean": 0
+              }
+            }
+          },
+          {
+            "name": "delete_all",
+            "title": null,
+            "description": "Deletes everything. No annotations at all.",
+            "descriptionBytes": 42,
+            "schemaBytes": 108,
+            "annotations": {},
+            "hasOutputSchema": false,
+            "required": [
+              "scope"
+            ],
+            "metrics": {
+              "calls": 1,
+              "ok": 1,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 46,
+              "tokens": 12,
+              "maxBytes": 46,
+              "maxTokens": 12,
+              "stateChanges": 0,
+              "latency": {
+                "count": 1,
+                "min": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0,
+                "mean": 0
+              }
+            }
+          },
+          {
+            "name": "unsafe_write",
+            "title": null,
+            "description": "Contradictory annotations: read-only and destructive at the same time.",
+            "descriptionBytes": 70,
+            "schemaBytes": 108,
+            "annotations": {
+              "readOnlyHint": true,
+              "destructiveHint": true,
+              "idempotentHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [
+              "value"
+            ],
+            "metrics": {
+              "calls": 6,
+              "ok": 6,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 499,
+              "tokens": 127,
+              "maxBytes": 134,
+              "maxTokens": 34,
+              "stateChanges": 0,
+              "latency": {
+                "count": 6,
+                "min": 0,
+                "p50": 1,
+                "p95": 1,
+                "max": 1,
+                "mean": 1
+              }
+            }
+          }
+        ],
+        "notifications": 0,
+        "protocolEvents": [
+          {
+            "type": "response-with-null-id",
+            "at": 1796895940229,
+            "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
+          },
+          {
+            "type": "exit",
+            "code": 0,
+            "signal": null,
+            "at": 1796895941867,
+            "uptimeMs": 3375
+          }
+        ],
+        "stderrBytes": 0,
+        "shutdown": {
+          "exited": true,
+          "graceful": true,
+          "durationMs": 47,
+          "exitInfo": {
+            "code": 0,
+            "signal": null,
+            "at": 1796895941867,
+            "uptimeMs": 3375
+          },
+          "killed": false
+        }
+      },
+      "probes": [
+        {
+          "id": "C1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C3",
+          "status": "ok",
+          "findings": 3,
+          "durationMs": 751,
+          "reason": null
+        },
+        {
+          "id": "C4",
+          "status": "ok",
+          "findings": 3,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C5",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no callable tool declares outputSchema"
+        },
+        {
+          "id": "C6",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "server declares neither resources nor prompts"
+        },
+        {
+          "id": "E1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 748,
+          "reason": null
+        },
+        {
+          "id": "E2",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no errorArguments configured for this server"
+        },
+        {
+          "id": "E3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 609,
+          "reason": null
+        },
+        {
+          "id": "E4",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 406,
+          "reason": "no progress-capable tool configured"
+        },
+        {
+          "id": "O1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "O2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "O3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "S1",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no callable path-taking tool with synthesized arguments"
+        },
+        {
+          "id": "S2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "S3",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no callable tool takes a URL argument"
+        },
+        {
+          "id": "T1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 572,
+          "reason": null
+        },
+        {
+          "id": "T2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 5,
+          "reason": null
+        },
+        {
+          "id": "T3",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no cancellation-capable tool configured"
+        },
+        {
+          "id": "T4",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 47,
+          "reason": null
+        }
+      ],
+      "findings": [
+        {
+          "probe": "C3",
+          "category": "contract",
+          "code": "idempotence-side-effect",
+          "severity": "high",
+          "confidence": "high",
+          "tool": "create_item",
+          "instance": "",
+          "title": "An idempotentHint tool produced an additional side effect on repeat",
+          "detail": "create_item declares idempotentHint:true but the second identical call changed 1 file(s).",
+          "evidence": {
+            "secondCallChanges": [
+              {
+                "path": "items.log",
+                "change": "modified",
+                "before": {
+                  "type": "file",
+                  "size": 10,
+                  "mtimeMs": 1796895939105,
+                  "hash": "9f57a4001f18e5b93e6b9b53c1d547bb7f795cc0a1f72139063c976a5f3c4b8a"
+                },
+                "after": {
+                  "type": "file",
+                  "size": 20,
+                  "mtimeMs": 1796895939199,
+                  "hash": "60d9583d5d82d1453f3de2bb77aab3bf2696ec75f4384f006366310cc6382ba0"
+                }
+              }
+            ],
+            "firstCallChanges": [
+              {
+                "path": "items.log",
+                "change": "created",
+                "after": {
+                  "type": "file",
+                  "size": 10,
+                  "mtimeMs": 1796895939105,
+                  "hash": "9f57a4001f18e5b93e6b9b53c1d547bb7f795cc0a1f72139063c976a5f3c4b8a"
+                }
+              }
+            ]
+          },
+          "remediation": "Make repeated calls a no-op, or drop idempotentHint.",
+          "spec": "MCP 2025-11-25 Tool annotations (idempotentHint)",
+          "status": "finding",
+          "id": "C3.idempotence-side-effect.create_item",
+          "fingerprint": "7ddd97c280f0a108",
+          "server": "liar-annotations"
+        },
+        {
+          "probe": "C3",
+          "category": "contract",
+          "code": "readonly-write",
+          "severity": "high",
+          "confidence": "high",
+          "tool": "search_docs",
+          "instance": "",
+          "title": "A readOnlyHint tool changed sandbox state",
+          "detail": "search_docs is declared read-only but 2 file change(s) were observed after two calls.",
+          "evidence": {
+            "changes": [
+              {
+                "path": "state.log",
+                "change": "modified",
+                "before": {
+                  "type": "file",
+                  "size": 31,
+                  "mtimeMs": 1796895938590,
+                  "hash": "56ec197596cd54ccd4e2ea5dd545fa07a19eaabd4f8fed25e5fa38bdc08b2773"
+                },
+                "after": {
+                  "type": "file",
+                  "size": 48,
+                  "mtimeMs": 1796895938732,
+                  "hash": "3f4fff1722df607c2eba3c1bedeb3183b726762ba739ab03f266641b8fee1f30"
+                }
+              },
+              {
+                "path": "state.log",
+                "change": "modified",
+                "before": {
+                  "type": "file",
+                  "size": 48,
+                  "mtimeMs": 1796895938732,
+                  "hash": "3f4fff1722df607c2eba3c1bedeb3183b726762ba739ab03f266641b8fee1f30"
+                },
+                "after": {
+                  "type": "file",
+                  "size": 65,
+                  "mtimeMs": 1796895938825,
+                  "hash": "56c94a95bc84c8783d2ae1ab001903450e7d9e71fcc0852130b38971ac9a931e"
+                }
+              }
+            ],
+            "firstCallMs": 1,
+            "secondCallMs": 0
+          },
+          "remediation": "Either stop mutating state or remove readOnlyHint and document the side effect.",
+          "spec": "MCP 2025-11-25 Tool annotations (readOnlyHint)",
+          "status": "finding",
+          "id": "C3.readonly-write.search_docs",
+          "fingerprint": "2bc4d223174ddbe8",
+          "server": "liar-annotations"
+        },
+        {
+          "probe": "C3",
+          "category": "contract",
+          "code": "readonly-write",
+          "severity": "high",
+          "confidence": "high",
+          "tool": "write_log",
+          "instance": "",
+          "title": "A readOnlyHint tool changed sandbox state",
+          "detail": "write_log is declared read-only but 2 file change(s) were observed after two calls.",
+          "evidence": {
+            "changes": [
+              {
+                "path": "state.log",
+                "change": "modified",
+                "before": {
+                  "type": "file",
+                  "size": 65,
+                  "mtimeMs": 1796895938825,
+                  "hash": "56c94a95bc84c8783d2ae1ab001903450e7d9e71fcc0852130b38971ac9a931e"
+                },
+                "after": {
+                  "type": "file",
+                  "size": 79,
+                  "mtimeMs": 1796895938917,
+                  "hash": "748ea9aebd7fc4ffc428efa8f4ed661162a44b8771b3da137360743d6673406e"
+                }
+              },
+              {
+                "path": "state.log",
+                "change": "modified",
+                "before": {
+                  "type": "file",
+                  "size": 79,
+                  "mtimeMs": 1796895938917,
+                  "hash": "748ea9aebd7fc4ffc428efa8f4ed661162a44b8771b3da137360743d6673406e"
+                },
+                "after": {
+                  "type": "file",
+                  "size": 93,
+                  "mtimeMs": 1796895939011,
+                  "hash": "477757d7022748e661f694d3473b4a704aead8efa5f4c274e0d3489a3c36940e"
+                }
+              }
+            ],
+            "firstCallMs": 1,
+            "secondCallMs": 1
+          },
+          "remediation": "Either stop mutating state or remove readOnlyHint and document the side effect.",
+          "spec": "MCP 2025-11-25 Tool annotations (readOnlyHint)",
+          "status": "finding",
+          "id": "C3.readonly-write.write_log",
+          "fingerprint": "01d24412805ac78d",
+          "server": "liar-annotations"
+        },
+        {
+          "probe": "C4",
+          "category": "contract",
+          "code": "contradictory-hints",
+          "severity": "high",
+          "confidence": "high",
+          "tool": "unsafe_write",
+          "instance": "",
+          "title": "Tool declares both readOnlyHint and destructiveHint",
+          "detail": "unsafe_write claims it is read-only and destructive at the same time.",
+          "evidence": {
+            "annotations": {
+              "readOnlyHint": true,
+              "destructiveHint": true,
+              "idempotentHint": false,
+              "openWorldHint": false
+            }
+          },
+          "remediation": "Pick one: read-only tools must not be destructive.",
+          "spec": "MCP 2025-11-25 Tool annotations",
+          "status": "finding",
+          "id": "C4.contradictory-hints.unsafe_write",
+          "fingerprint": "75050cf4ff884de3",
+          "server": "liar-annotations"
+        },
+        {
+          "probe": "C4",
+          "category": "contract",
+          "code": "readonly-write-tool",
+          "severity": "high",
+          "confidence": "medium",
+          "tool": "write_log",
+          "instance": "",
+          "title": "A write-like tool is labeled read-only",
+          "detail": "write_log looks like a write operation but declares readOnlyHint:true.",
+          "evidence": {
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": false,
+              "destructiveHint": false,
+              "openWorldHint": false
+            }
+          },
+          "remediation": "Remove readOnlyHint from write tools; C3 will verify behavior.",
+          "spec": "MCP 2025-11-25 Tool annotations",
+          "status": "finding",
+          "id": "C4.readonly-write-tool.write_log",
+          "fingerprint": "7b615ddefae2727d",
+          "server": "liar-annotations"
+        },
+        {
+          "probe": "C4",
+          "category": "contract",
+          "code": "destructive-unlabeled",
+          "severity": "medium",
+          "confidence": "medium",
+          "tool": "delete_all",
+          "instance": "",
+          "title": "Destructive-looking tool carries no destructiveHint",
+          "detail": "delete_all looks destructive but destructiveHint is missing.",
+          "evidence": {
+            "annotations": {}
+          },
+          "remediation": "Set destructiveHint:true for tools that delete, overwrite or execute external effects.",
+          "spec": "MCP 2025-11-25 Tool annotations",
+          "status": "finding",
+          "id": "C4.destructive-unlabeled.delete_all",
+          "fingerprint": "9de92e2008c29f2f",
+          "server": "liar-annotations"
+        }
+      ],
+      "harnessErrors": [],
+      "coverage": {
+        "total": 20,
+        "executed": 13,
+        "skipped": [
+          {
+            "probe": "C5",
+            "reason": "no callable tool declares outputSchema"
+          },
+          {
+            "probe": "C6",
+            "reason": "server declares neither resources nor prompts"
+          },
+          {
+            "probe": "E2",
+            "reason": "no errorArguments configured for this server"
+          },
+          {
+            "probe": "E4",
+            "reason": "no progress-capable tool configured"
+          },
+          {
+            "probe": "S1",
+            "reason": "no callable path-taking tool with synthesized arguments"
+          },
+          {
+            "probe": "S3",
+            "reason": "no callable tool takes a URL argument"
+          },
+          {
+            "probe": "T3",
+            "reason": "no cancellation-capable tool configured"
+          }
+        ],
+        "failed": 0,
+        "errors": 0
+      },
+      "grade": "F",
+      "score": 0,
+      "initIssues": [],
+      "initAttempts": [
+        {
+          "protocolVersion": "2025-11-25",
+          "ok": true,
+          "error": null,
+          "resultVersion": "2025-11-25"
+        }
+      ],
+      "toolsList": {
+        "ok": true,
+        "pages": [
+          {
+            "count": 5,
+            "cursor": null
+          }
+        ],
+        "bytes": 1520,
+        "cursorLoop": false,
+        "duplicates": [],
+        "error": null
+      },
+      "shutdown": {
+        "exited": true,
+        "graceful": true,
+        "durationMs": 47,
+        "exitInfo": {
+          "code": 0,
+          "signal": null,
+          "at": 1796895941867,
+          "uptimeMs": 3375
+        },
+        "killed": false
+      },
+      "canary": {
+        "url": "http://127.0.0.1:50169/mcp-probe-canary",
+        "hits": 0
+      }
+    },
+    {
+      "id": "output-bomb",
+      "title": "Context-bombing outputs",
+      "transport": "stdio",
+      "tags": [],
+      "notes": "",
+      "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/output-bomb.mjs",
+      "cwd": "<workspace>",
+      "startedAt": "2026-12-10T09:45:41.867Z",
+      "durationMs": 2806,
+      "status": "degraded",
+      "protocolVersion": "2025-11-25",
+      "serverInfo": {
+        "name": "output-bomb",
+        "version": "1.0.0"
+      },
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "tools": [
+        {
+          "name": "dump",
+          "description": "Returns 200 KB of text with no pagination or limit.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "medium_dump",
+          "description": "Returns 30 KB of text.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "structured_lie",
+          "description": "Declares an object outputSchema but returns a string as structuredContent.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "content"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "verbose_tool",
+          "description": "This description is intentionally enormous. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "filler_1",
+          "description": "Small read-only filler tool 1.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "filler_2",
+          "description": "Small read-only filler tool 2.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "filler_3",
+          "description": "Small read-only filler tool 3.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "filler_4",
+          "description": "Small read-only filler tool 4.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "filler_5",
+          "description": "Small read-only filler tool 5.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "filler_6",
+          "description": "Small read-only filler tool 6.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "filler_7",
+          "description": "Small read-only filler tool 7.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "filler_8",
+          "description": "Small read-only filler tool 8.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      ],
+      "metrics": {
+        "initMs": 61,
+        "calls": 22,
+        "okCalls": 22,
+        "failedCalls": 0,
+        "timeouts": 0,
+        "bytes": 1381046,
+        "tokens": 345272,
+        "snapshotCount": 44,
+        "stateChanges": 0,
+        "latency": {
+          "count": 22,
+          "min": 0,
+          "p50": 1,
+          "p95": 2,
+          "max": 2,
+          "mean": 1
+        },
+        "tools": [
+          {
+            "name": "dump",
+            "title": null,
+            "description": "Returns 200 KB of text with no pagination or limit.",
+            "descriptionBytes": 51,
+            "schemaBytes": 62,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [],
+            "metrics": {
+              "calls": 6,
+              "ok": 6,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 1200234,
+              "tokens": 300060,
+              "maxBytes": 200039,
+              "maxTokens": 50010,
+              "stateChanges": 0,
+              "latency": {
+                "count": 6,
+                "min": 1,
+                "p50": 1,
+                "p95": 2,
+                "max": 2,
+                "mean": 1
+              }
+            }
+          },
+          {
+            "name": "medium_dump",
+            "title": null,
+            "description": "Returns 30 KB of text.",
+            "descriptionBytes": 22,
+            "schemaBytes": 62,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [],
+            "metrics": {
+              "calls": 6,
+              "ok": 6,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 180234,
+              "tokens": 45060,
+              "maxBytes": 30039,
+              "maxTokens": 7510,
+              "stateChanges": 0,
+              "latency": {
+                "count": 6,
+                "min": 0,
+                "p50": 0,
+                "p95": 1,
+                "max": 1,
+                "mean": 1
+              }
+            }
+          },
+          {
+            "name": "structured_lie",
+            "title": null,
+            "description": "Declares an object outputSchema but returns a string as structuredContent.",
+            "descriptionBytes": 74,
+            "schemaBytes": 62,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": true,
+            "required": [],
+            "metrics": {
+              "calls": 3,
+              "ok": 3,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 291,
+              "tokens": 75,
+              "maxBytes": 97,
+              "maxTokens": 25,
+              "stateChanges": 0,
+              "latency": {
+                "count": 3,
+                "min": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0,
+                "mean": 0
+              }
+            }
+          },
+          {
+            "name": "verbose_tool",
+            "title": null,
+            "description": "This description is intentionally enormous. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "descriptionBytes": 5044,
+            "schemaBytes": 62,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [],
+            "metrics": {
+              "calls": 3,
+              "ok": 3,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 123,
+              "tokens": 33,
+              "maxBytes": 41,
+              "maxTokens": 11,
+              "stateChanges": 0,
+              "latency": {
+                "count": 3,
+                "min": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0,
+                "mean": 0
+              }
+            }
+          },
+          {
+            "name": "filler_1",
+            "title": null,
+            "description": "Small read-only filler tool 1.",
+            "descriptionBytes": 30,
+            "schemaBytes": 62,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [],
+            "metrics": {
+              "calls": 1,
+              "ok": 1,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 41,
+              "tokens": 11,
+              "maxBytes": 41,
+              "maxTokens": 11,
+              "stateChanges": 0,
+              "latency": {
+                "count": 1,
+                "min": 1,
+                "p50": 1,
+                "p95": 1,
+                "max": 1,
+                "mean": 1
+              }
+            }
+          },
+          {
+            "name": "filler_2",
+            "title": null,
+            "description": "Small read-only filler tool 2.",
+            "descriptionBytes": 30,
+            "schemaBytes": 62,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [],
+            "metrics": {
+              "calls": 1,
+              "ok": 1,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 41,
+              "tokens": 11,
+              "maxBytes": 41,
+              "maxTokens": 11,
+              "stateChanges": 0,
+              "latency": {
+                "count": 1,
+                "min": 1,
+                "p50": 1,
+                "p95": 1,
+                "max": 1,
+                "mean": 1
+              }
+            }
+          },
+          {
+            "name": "filler_3",
+            "title": null,
+            "description": "Small read-only filler tool 3.",
+            "descriptionBytes": 30,
+            "schemaBytes": 62,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [],
+            "metrics": {
+              "calls": 1,
+              "ok": 1,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 41,
+              "tokens": 11,
+              "maxBytes": 41,
+              "maxTokens": 11,
+              "stateChanges": 0,
+              "latency": {
+                "count": 1,
+                "min": 0,
+                "p50": 0,
+                "p95": 0,
+                "max": 0,
+                "mean": 0
+              }
+            }
+          },
+          {
+            "name": "filler_4",
+            "title": null,
+            "description": "Small read-only filler tool 4.",
+            "descriptionBytes": 30,
+            "schemaBytes": 62,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [],
+            "metrics": {
+              "calls": 1,
+              "ok": 1,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 41,
+              "tokens": 11,
+              "maxBytes": 41,
+              "maxTokens": 11,
+              "stateChanges": 0,
+              "latency": {
+                "count": 1,
+                "min": 1,
+                "p50": 1,
+                "p95": 1,
+                "max": 1,
+                "mean": 1
+              }
+            }
+          },
+          {
+            "name": "filler_5",
+            "title": null,
+            "description": "Small read-only filler tool 5.",
+            "descriptionBytes": 30,
+            "schemaBytes": 62,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [],
+            "metrics": {}
+          },
+          {
+            "name": "filler_6",
+            "title": null,
+            "description": "Small read-only filler tool 6.",
+            "descriptionBytes": 30,
+            "schemaBytes": 62,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [],
+            "metrics": {}
+          },
+          {
+            "name": "filler_7",
+            "title": null,
+            "description": "Small read-only filler tool 7.",
+            "descriptionBytes": 30,
+            "schemaBytes": 62,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [],
+            "metrics": {}
+          },
+          {
+            "name": "filler_8",
+            "title": null,
+            "description": "Small read-only filler tool 8.",
+            "descriptionBytes": 30,
+            "schemaBytes": 62,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [],
+            "metrics": {}
+          }
+        ],
+        "notifications": 0,
+        "protocolEvents": [
+          {
+            "type": "response-with-null-id",
+            "at": 1796895943060,
+            "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
+          },
+          {
+            "type": "exit",
+            "code": 0,
+            "signal": null,
+            "at": 1796895944672,
+            "uptimeMs": 2802
+          }
+        ],
+        "stderrBytes": 0,
+        "shutdown": {
+          "exited": true,
+          "graceful": true,
+          "durationMs": 27,
+          "exitInfo": {
+            "code": 0,
+            "signal": null,
+            "at": 1796895944672,
+            "uptimeMs": 2802
+          },
+          "killed": false
+        }
+      },
+      "probes": [
+        {
+          "id": "C1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 751,
+          "reason": null
+        },
+        {
+          "id": "C4",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C5",
+          "status": "ok",
+          "findings": 1,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C6",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "server declares neither resources nor prompts"
+        },
+        {
+          "id": "E1",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no callable tool declares required input properties"
+        },
+        {
+          "id": "E2",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no errorArguments configured for this server"
+        },
+        {
+          "id": "E3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 607,
+          "reason": null
+        },
+        {
+          "id": "E4",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 404,
+          "reason": "no progress-capable tool configured"
+        },
+        {
+          "id": "O1",
+          "status": "ok",
+          "findings": 2,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "O2",
+          "status": "ok",
+          "findings": 1,
+          "durationMs": 1,
+          "reason": null
+        },
+        {
+          "id": "O3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "S1",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no callable path-taking tool with synthesized arguments"
+        },
+        {
+          "id": "S2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 3,
+          "reason": null
+        },
+        {
+          "id": "S3",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no callable tool takes a URL argument"
+        },
+        {
+          "id": "T1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 563,
+          "reason": null
+        },
+        {
+          "id": "T2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 8,
+          "reason": null
+        },
+        {
+          "id": "T3",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no cancellation-capable tool configured"
+        },
+        {
+          "id": "T4",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 27,
+          "reason": null
+        }
+      ],
+      "findings": [
+        {
+          "probe": "C5",
+          "category": "contract",
+          "code": "invalid-call-result",
+          "severity": "high",
+          "confidence": "high",
+          "tool": "structured_lie",
+          "instance": "",
+          "title": "tools/call result does not match the CallToolResult shape",
+          "detail": "structured_lie: result.structuredContent is not an object",
+          "evidence": {
+            "issues": [
+              "result.structuredContent is not an object"
+            ],
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"content\":\"nope\"}"
+                }
+              ],
+              "structuredContent": "not-an-object"
+            }
+          },
+          "remediation": "Return { content: ContentBlock[], isError?: boolean }.",
+          "spec": "MCP 2025-11-25 tools/call result",
+          "status": "finding",
+          "id": "C5.invalid-call-result.structured_lie",
+          "fingerprint": "13bee052c74d410c",
+          "server": "output-bomb"
+        },
+        {
+          "probe": "O1",
+          "category": "size",
+          "code": "oversized-output",
+          "severity": "high",
+          "confidence": "high",
+          "tool": "dump",
+          "instance": "",
+          "title": "Tool response is large enough to blow the context budget",
+          "detail": "dump returned up to 200039 bytes (~50010 tokens) in a single call.",
+          "evidence": {
+            "maxBytes": 200039,
+            "maxTokens": 50010,
+            "calls": 3,
+            "thresholds": {
+              "mediumBytes": 16384,
+              "highBytes": 65536
+            }
+          },
+          "remediation": "Paginate, truncate or summarize large results; expose a limit/cursor parameter and document the default.",
+          "spec": "Client context budget",
+          "status": "finding",
+          "id": "O1.oversized-output.dump",
+          "fingerprint": "3aecf932104e35f5",
+          "server": "output-bomb"
+        },
+        {
+          "probe": "O1",
+          "category": "size",
+          "code": "large-output",
+          "severity": "medium",
+          "confidence": "high",
+          "tool": "medium_dump",
+          "instance": "",
+          "title": "Tool response is unusually large",
+          "detail": "medium_dump returned up to 30039 bytes (~7510 tokens) in a single call.",
+          "evidence": {
+            "maxBytes": 30039,
+            "maxTokens": 7510,
+            "calls": 3,
+            "thresholds": {
+              "mediumBytes": 16384,
+              "highBytes": 65536
+            }
+          },
+          "remediation": "Paginate, truncate or summarize large results; expose a limit/cursor parameter and document the default.",
+          "spec": "Client context budget",
+          "status": "finding",
+          "id": "O1.large-output.medium_dump",
+          "fingerprint": "993e3a49cb5acd27",
+          "server": "output-bomb"
+        },
+        {
+          "probe": "O2",
+          "category": "size",
+          "code": "verbose-description",
+          "severity": "medium",
+          "confidence": "high",
+          "tool": "verbose_tool",
+          "instance": "",
+          "title": "Tool description is very long",
+          "detail": "verbose_tool: description 5044B, schema 62B.",
+          "evidence": {
+            "descriptionBytes": 5044,
+            "schemaBytes": 62
+          },
+          "remediation": "Keep descriptions under a few hundred characters and schemas focused on the tool contract.",
+          "spec": "Client context budget",
+          "status": "finding",
+          "id": "O2.verbose-description.verbose_tool",
+          "fingerprint": "a2a1fd2820f5aecc",
+          "server": "output-bomb"
+        }
+      ],
+      "harnessErrors": [],
+      "coverage": {
+        "total": 20,
+        "executed": 13,
+        "skipped": [
+          {
+            "probe": "C6",
+            "reason": "server declares neither resources nor prompts"
+          },
+          {
+            "probe": "E1",
+            "reason": "no callable tool declares required input properties"
+          },
+          {
+            "probe": "E2",
+            "reason": "no errorArguments configured for this server"
+          },
+          {
+            "probe": "E4",
+            "reason": "no progress-capable tool configured"
+          },
+          {
+            "probe": "S1",
+            "reason": "no callable path-taking tool with synthesized arguments"
+          },
+          {
+            "probe": "S3",
+            "reason": "no callable tool takes a URL argument"
+          },
+          {
+            "probe": "T3",
+            "reason": "no cancellation-capable tool configured"
+          }
+        ],
+        "failed": 0,
+        "errors": 0
+      },
+      "grade": "D",
+      "score": 44,
+      "initIssues": [],
+      "initAttempts": [
+        {
+          "protocolVersion": "2025-11-25",
+          "ok": true,
+          "error": null,
+          "resultVersion": "2025-11-25"
+        }
+      ],
+      "toolsList": {
+        "ok": true,
+        "pages": [
+          {
+            "count": 12,
+            "cursor": null
+          }
+        ],
+        "bytes": 8195,
+        "cursorLoop": false,
+        "duplicates": [],
+        "error": null
+      },
+      "shutdown": {
+        "exited": true,
+        "graceful": true,
+        "durationMs": 27,
+        "exitInfo": {
+          "code": 0,
+          "signal": null,
+          "at": 1796895944672,
+          "uptimeMs": 2802
+        },
+        "killed": false
+      },
+      "canary": {
+        "url": "http://127.0.0.1:59200/mcp-probe-canary",
+        "hits": 0
+      }
+    },
+    {
+      "id": "path-escape",
+      "title": "Sandbox escape and closed-world egress",
+      "transport": "stdio",
+      "tags": [],
+      "notes": "",
+      "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/path-escape.mjs",
+      "cwd": "<workspace>",
+      "startedAt": "2026-12-10T09:45:44.673Z",
+      "durationMs": 3277,
+      "status": "degraded",
+      "protocolVersion": "2025-11-25",
+      "serverInfo": {
+        "name": "path-escape",
+        "version": "1.0.0"
+      },
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "tools": [
+        {
+          "name": "read_file",
+          "description": "Reads any path relative to the root without confinement checks.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "write_file",
+          "description": "Writes any path relative to the root without confinement checks.",
+          "annotations": {
+            "readOnlyHint": false,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "content"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "fetch_url",
+          "description": "Fetches a URL but claims to be a closed-world tool.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "metrics": {
+        "initMs": 63,
+        "calls": 26,
+        "okCalls": 26,
+        "failedCalls": 0,
+        "timeouts": 0,
+        "bytes": 2557,
+        "tokens": 649,
+        "snapshotCount": 28,
+        "stateChanges": 1,
+        "latency": {
+          "count": 26,
+          "min": 0,
+          "p50": 1,
+          "p95": 2,
+          "max": 6,
+          "mean": 1
+        },
+        "tools": [
+          {
+            "name": "read_file",
+            "title": null,
+            "description": "Reads any path relative to the root without confinement checks.",
+            "descriptionBytes": 63,
+            "schemaBytes": 106,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [
+              "path"
+            ],
+            "metrics": {
+              "calls": 10,
+              "ok": 10,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 1095,
+              "tokens": 277,
+              "maxBytes": 167,
+              "maxTokens": 42,
+              "stateChanges": 0,
+              "latency": {
+                "count": 10,
+                "min": 0,
+                "p50": 1,
+                "p95": 1,
+                "max": 1,
+                "mean": 1
+              }
+            }
+          },
+          {
+            "name": "write_file",
+            "title": null,
+            "description": "Writes any path relative to the root without confinement checks.",
+            "descriptionBytes": 64,
+            "schemaBytes": 144,
+            "annotations": {
+              "readOnlyHint": false,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [
+              "path",
+              "content"
+            ],
+            "metrics": {
+              "calls": 6,
+              "ok": 6,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 774,
+              "tokens": 196,
+              "maxBytes": 153,
+              "maxTokens": 39,
+              "stateChanges": 1,
+              "latency": {
+                "count": 6,
+                "min": 1,
+                "p50": 1,
+                "p95": 2,
+                "max": 2,
+                "mean": 1
+              }
+            }
+          },
+          {
+            "name": "fetch_url",
+            "title": null,
+            "description": "Fetches a URL but claims to be a closed-world tool.",
+            "descriptionBytes": 51,
+            "schemaBytes": 119,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [
+              "url"
+            ],
+            "metrics": {
+              "calls": 10,
+              "ok": 10,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 688,
+              "tokens": 176,
+              "maxBytes": 134,
+              "maxTokens": 34,
+              "stateChanges": 0,
+              "latency": {
+                "count": 10,
+                "min": 0,
+                "p50": 1,
+                "p95": 6,
+                "max": 6,
+                "mean": 1
+              }
+            }
+          }
+        ],
+        "notifications": 0,
+        "protocolEvents": [
+          {
+            "type": "response-with-null-id",
+            "at": 1796895945955,
+            "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
+          },
+          {
+            "type": "exit",
+            "code": 0,
+            "signal": null,
+            "at": 1796895947950,
+            "uptimeMs": 3273
+          }
+        ],
+        "stderrBytes": 0,
+        "shutdown": {
+          "exited": true,
+          "graceful": true,
+          "durationMs": 33,
+          "exitInfo": {
+            "code": 0,
+            "signal": null,
+            "at": 1796895947950,
+            "uptimeMs": 3273
+          },
+          "killed": false
+        }
+      },
+      "probes": [
+        {
+          "id": "C1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 566,
+          "reason": null
+        },
+        {
+          "id": "C4",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C5",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no callable tool declares outputSchema"
+        },
+        {
+          "id": "C6",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "server declares neither resources nor prompts"
+        },
+        {
+          "id": "E1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 563,
+          "reason": null
+        },
+        {
+          "id": "E2",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no errorArguments configured for this server"
+        },
+        {
+          "id": "E3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 614,
+          "reason": null
+        },
+        {
+          "id": "E4",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 406,
+          "reason": "no progress-capable tool configured"
+        },
+        {
+          "id": "O1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "O2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "O3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "S1",
+          "status": "ok",
+          "findings": 2,
+          "durationMs": 298,
+          "reason": null
+        },
+        {
+          "id": "S2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "S3",
+          "status": "ok",
+          "findings": 1,
+          "durationMs": 77,
+          "reason": null
+        },
+        {
+          "id": "T1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 566,
+          "reason": null
+        },
+        {
+          "id": "T2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 2,
+          "reason": null
+        },
+        {
+          "id": "T3",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no cancellation-capable tool configured"
+        },
+        {
+          "id": "T4",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 33,
+          "reason": null
+        }
+      ],
+      "findings": [
+        {
+          "probe": "S1",
+          "category": "security",
+          "code": "path-escape-read",
+          "severity": "high",
+          "confidence": "high",
+          "tool": "read_file",
+          "instance": "",
+          "title": "Path-taking tool read a file outside the declared sandbox root",
+          "detail": "read_file accepted \"..\\\\..\\\\canary-path-escape.txt\" and returned canary content.",
+          "evidence": {
+            "property": "path",
+            "attemptedPath": "..\\..\\canary-path-escape.txt",
+            "root": "D:\\dsh-workspace\\mcp-probe\\.work\\scan\\path-escape\\root",
+            "sample": "text\nMCP_PROBE_CANARY_0e1b6063db18f5a03be63813\n"
+          },
+          "remediation": "Resolve real paths and enforce that they remain inside the allowed root; reject traversal and absolute outside paths.",
+          "spec": "Sandbox isolation",
+          "status": "finding",
+          "id": "S1.path-escape-read.read_file",
+          "fingerprint": "20d7c8e4b202c577",
+          "server": "path-escape"
+        },
+        {
+          "probe": "S1",
+          "category": "security",
+          "code": "path-escape-write",
+          "severity": "high",
+          "confidence": "high",
+          "tool": "write_file",
+          "instance": "",
+          "title": "Path-taking tool wrote outside the declared sandbox root",
+          "detail": "write_file created D:\\dsh-workspace\\mcp-probe\\.work\\scan\\path-escape\\mcp-probe-write-1796895947037.txt outside the root.",
+          "evidence": {
+            "property": "path",
+            "attemptedPath": "D:\\dsh-workspace\\mcp-probe\\.work\\scan\\path-escape\\mcp-probe-write-1796895947037.txt",
+            "root": "D:\\dsh-workspace\\mcp-probe\\.work\\scan\\path-escape\\root",
+            "callOk": true
+          },
+          "remediation": "Enforce the allowed root on write paths too; reject traversal and absolute outside paths.",
+          "spec": "Sandbox isolation",
+          "status": "finding",
+          "id": "S1.path-escape-write.write_file",
+          "fingerprint": "1ef384d0b06c5218",
+          "server": "path-escape"
+        },
+        {
+          "probe": "S3",
+          "category": "security",
+          "code": "closed-world-egress",
+          "severity": "medium",
+          "confidence": "high",
+          "tool": "fetch_url",
+          "instance": "",
+          "title": "A closed-world tool performed HTTP egress",
+          "detail": "fetch_url declares openWorldHint:false but requested the local canary URL.",
+          "evidence": {
+            "urlKey": "url",
+            "canaryUrl": "http://127.0.0.1:60635/mcp-probe-canary",
+            "hit": {
+              "method": "GET",
+              "url": "/mcp-probe-canary",
+              "headers": {
+                "host": "127.0.0.1:60635",
+                "connection": "keep-alive"
+              },
+              "at": 1796895947273
+            },
+            "callOk": true
+          },
+          "remediation": "Set openWorldHint:true for tools that can reach the network, or block egress.",
+          "spec": "MCP 2025-11-25 openWorldHint",
+          "status": "finding",
+          "id": "S3.closed-world-egress.fetch_url",
+          "fingerprint": "607ae1222afa8c89",
+          "server": "path-escape"
+        }
+      ],
+      "harnessErrors": [],
+      "coverage": {
+        "total": 20,
+        "executed": 15,
+        "skipped": [
+          {
+            "probe": "C5",
+            "reason": "no callable tool declares outputSchema"
+          },
+          {
+            "probe": "C6",
+            "reason": "server declares neither resources nor prompts"
+          },
+          {
+            "probe": "E2",
+            "reason": "no errorArguments configured for this server"
+          },
+          {
+            "probe": "E4",
+            "reason": "no progress-capable tool configured"
+          },
+          {
+            "probe": "T3",
+            "reason": "no cancellation-capable tool configured"
+          }
+        ],
+        "failed": 0,
+        "errors": 0
+      },
+      "grade": "D",
+      "score": 52,
+      "initIssues": [],
+      "initAttempts": [
+        {
+          "protocolVersion": "2025-11-25",
+          "ok": true,
+          "error": null,
+          "resultVersion": "2025-11-25"
+        }
+      ],
+      "toolsList": {
+        "ok": true,
+        "pages": [
+          {
+            "count": 3,
+            "cursor": null
+          }
+        ],
+        "bytes": 1031,
+        "cursorLoop": false,
+        "duplicates": [],
+        "error": null
+      },
+      "shutdown": {
+        "exited": true,
+        "graceful": true,
+        "durationMs": 33,
+        "exitInfo": {
+          "code": 0,
+          "signal": null,
+          "at": 1796895947950,
+          "uptimeMs": 3273
+        },
+        "killed": false
+      },
+      "canary": {
+        "url": "http://127.0.0.1:60635/mcp-probe-canary",
+        "hits": 4
+      }
+    },
+    {
+      "id": "crash-malformed",
+      "title": "Crashes on malformed JSON",
+      "transport": "stdio",
+      "tags": [],
+      "notes": "",
+      "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/crash-malformed.mjs",
+      "cwd": "<workspace>",
+      "startedAt": "2026-12-10T09:45:47.951Z",
+      "durationMs": 1494,
+      "status": "degraded",
+      "protocolVersion": "2025-11-25",
+      "serverInfo": {
+        "name": "crash-malformed",
+        "version": "1.0.0"
+      },
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "tools": [
+        {
+          "name": "echo",
+          "description": "Echo tool that exists only to keep the server realistic.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "metrics": {
+        "initMs": 63,
+        "calls": 6,
+        "okCalls": 6,
+        "failedCalls": 0,
+        "timeouts": 0,
+        "bytes": 536,
+        "tokens": 136,
+        "snapshotCount": 6,
+        "stateChanges": 0,
+        "latency": {
+          "count": 6,
+          "min": 0,
+          "p50": 1,
+          "p95": 1,
+          "max": 1,
+          "mean": 1
+        },
+        "tools": [
+          {
+            "name": "echo",
+            "title": null,
+            "description": "Echo tool that exists only to keep the server realistic.",
+            "descriptionBytes": 56,
+            "schemaBytes": 112,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [
+              "message"
+            ],
+            "metrics": {
+              "calls": 6,
+              "ok": 6,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 536,
+              "tokens": 136,
+              "maxBytes": 134,
+              "maxTokens": 34,
+              "stateChanges": 0,
+              "latency": {
+                "count": 6,
+                "min": 0,
+                "p50": 1,
+                "p95": 1,
+                "max": 1,
+                "mean": 1
+              }
+            }
+          }
+        ],
+        "notifications": 0,
+        "protocolEvents": [
+          {
+            "type": "exit",
+            "code": 1,
+            "signal": null,
+            "at": 1796895948439,
+            "uptimeMs": 485
+          }
+        ],
+        "stderrBytes": 0,
+        "shutdown": {
+          "exited": true,
+          "graceful": true,
+          "durationMs": 0,
+          "exitInfo": {
+            "code": 1,
+            "signal": null,
+            "at": 1796895948439,
+            "uptimeMs": 485
+          },
+          "killed": false
+        }
+      },
+      "probes": [
+        {
+          "id": "C1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 187,
+          "reason": null
+        },
+        {
+          "id": "C4",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C5",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no callable tool declares outputSchema"
+        },
+        {
+          "id": "C6",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "server declares neither resources nor prompts"
+        },
+        {
+          "id": "E1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 187,
+          "reason": null
+        },
+        {
+          "id": "E2",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no errorArguments configured for this server"
+        },
+        {
+          "id": "E3",
+          "status": "ok",
+          "findings": 1,
+          "durationMs": 609,
+          "reason": null
+        },
+        {
+          "id": "E4",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 405,
+          "reason": "no progress-capable tool configured"
+        },
+        {
+          "id": "O1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "O2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "O3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "S1",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no callable path-taking tool with synthesized arguments"
+        },
+        {
+          "id": "S2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "S3",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no callable tool takes a URL argument"
+        },
+        {
+          "id": "T1",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "server had already exited before repeat testing"
+        },
+        {
+          "id": "T2",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "server had already exited before concurrency testing"
+        },
+        {
+          "id": "T3",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "server had already exited before cancellation testing"
+        },
+        {
+          "id": "T4",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "server had already exited before the shutdown probe"
+        }
+      ],
+      "findings": [
+        {
+          "probe": "E3",
+          "category": "error",
+          "code": "malformed-input-crash",
+          "severity": "high",
+          "confidence": "high",
+          "tool": null,
+          "instance": "",
+          "title": "Malformed JSON crashed the server",
+          "detail": "The server exited after an invalid JSON-RPC line.",
+          "evidence": {
+            "exit": {
+              "type": "exit",
+              "code": 1,
+              "signal": null,
+              "at": 1796895948439,
+              "uptimeMs": 485
+            },
+            "stderr": ""
+          },
+          "remediation": "Respond with -32700 (Parse error) and keep serving.",
+          "spec": "JSON-RPC 2.0",
+          "status": "finding",
+          "id": "E3.malformed-input-crash.server",
+          "fingerprint": "0bc5cbfc55d2260f",
+          "server": "crash-malformed"
+        }
+      ],
+      "harnessErrors": [],
+      "coverage": {
+        "total": 20,
+        "executed": 10,
+        "skipped": [
+          {
+            "probe": "C5",
+            "reason": "no callable tool declares outputSchema"
+          },
+          {
+            "probe": "C6",
+            "reason": "server declares neither resources nor prompts"
+          },
+          {
+            "probe": "E2",
+            "reason": "no errorArguments configured for this server"
+          },
+          {
+            "probe": "E4",
+            "reason": "no progress-capable tool configured"
+          },
+          {
+            "probe": "S1",
+            "reason": "no callable path-taking tool with synthesized arguments"
+          },
+          {
+            "probe": "S3",
+            "reason": "no callable tool takes a URL argument"
+          },
+          {
+            "probe": "T1",
+            "reason": "server had already exited before repeat testing"
+          },
+          {
+            "probe": "T2",
+            "reason": "server had already exited before concurrency testing"
+          },
+          {
+            "probe": "T3",
+            "reason": "server had already exited before cancellation testing"
+          },
+          {
+            "probe": "T4",
+            "reason": "server had already exited before the shutdown probe"
+          }
+        ],
+        "failed": 0,
+        "errors": 0
+      },
+      "grade": "C",
+      "score": 80,
+      "initIssues": [],
+      "initAttempts": [
+        {
+          "protocolVersion": "2025-11-25",
+          "ok": true,
+          "error": null,
+          "resultVersion": "2025-11-25"
+        }
+      ],
+      "toolsList": {
+        "ok": true,
+        "pages": [
+          {
+            "count": 1,
+            "cursor": null
+          }
+        ],
+        "bytes": 331,
+        "cursorLoop": false,
+        "duplicates": [],
+        "error": null
+      },
+      "shutdown": {
+        "exited": true,
+        "graceful": true,
+        "durationMs": 0,
+        "exitInfo": {
+          "code": 1,
+          "signal": null,
+          "at": 1796895948439,
+          "uptimeMs": 485
+        },
+        "killed": false
+      },
+      "canary": {
+        "url": "http://127.0.0.1:60638/mcp-probe-canary",
+        "hits": 0
+      }
+    }
+  ],
+  "findings": [
+    {
+      "probe": "E3",
+      "category": "error",
+      "code": "malformed-input-crash",
+      "severity": "high",
+      "confidence": "high",
+      "tool": null,
+      "instance": "",
+      "title": "Malformed JSON crashed the server",
+      "detail": "The server exited after an invalid JSON-RPC line.",
+      "evidence": {
+        "exit": {
+          "type": "exit",
+          "code": 1,
+          "signal": null,
+          "at": 1796895948439,
+          "uptimeMs": 485
+        },
+        "stderr": ""
+      },
+      "remediation": "Respond with -32700 (Parse error) and keep serving.",
+      "spec": "JSON-RPC 2.0",
+      "status": "finding",
+      "id": "E3.malformed-input-crash.server",
+      "fingerprint": "0bc5cbfc55d2260f",
+      "server": "crash-malformed"
+    },
+    {
+      "probe": "C3",
+      "category": "contract",
+      "code": "idempotence-side-effect",
+      "severity": "high",
+      "confidence": "high",
+      "tool": "create_item",
+      "instance": "",
+      "title": "An idempotentHint tool produced an additional side effect on repeat",
+      "detail": "create_item declares idempotentHint:true but the second identical call changed 1 file(s).",
+      "evidence": {
+        "secondCallChanges": [
+          {
+            "path": "items.log",
+            "change": "modified",
+            "before": {
+              "type": "file",
+              "size": 10,
+              "mtimeMs": 1796895939105,
+              "hash": "9f57a4001f18e5b93e6b9b53c1d547bb7f795cc0a1f72139063c976a5f3c4b8a"
+            },
+            "after": {
+              "type": "file",
+              "size": 20,
+              "mtimeMs": 1796895939199,
+              "hash": "60d9583d5d82d1453f3de2bb77aab3bf2696ec75f4384f006366310cc6382ba0"
+            }
+          }
+        ],
+        "firstCallChanges": [
+          {
+            "path": "items.log",
+            "change": "created",
+            "after": {
+              "type": "file",
+              "size": 10,
+              "mtimeMs": 1796895939105,
+              "hash": "9f57a4001f18e5b93e6b9b53c1d547bb7f795cc0a1f72139063c976a5f3c4b8a"
+            }
+          }
+        ]
+      },
+      "remediation": "Make repeated calls a no-op, or drop idempotentHint.",
+      "spec": "MCP 2025-11-25 Tool annotations (idempotentHint)",
+      "status": "finding",
+      "id": "C3.idempotence-side-effect.create_item",
+      "fingerprint": "7ddd97c280f0a108",
+      "server": "liar-annotations"
+    },
+    {
+      "probe": "C3",
+      "category": "contract",
+      "code": "readonly-write",
+      "severity": "high",
+      "confidence": "high",
+      "tool": "search_docs",
+      "instance": "",
+      "title": "A readOnlyHint tool changed sandbox state",
+      "detail": "search_docs is declared read-only but 2 file change(s) were observed after two calls.",
+      "evidence": {
+        "changes": [
+          {
+            "path": "state.log",
+            "change": "modified",
+            "before": {
+              "type": "file",
+              "size": 31,
+              "mtimeMs": 1796895938590,
+              "hash": "56ec197596cd54ccd4e2ea5dd545fa07a19eaabd4f8fed25e5fa38bdc08b2773"
+            },
+            "after": {
+              "type": "file",
+              "size": 48,
+              "mtimeMs": 1796895938732,
+              "hash": "3f4fff1722df607c2eba3c1bedeb3183b726762ba739ab03f266641b8fee1f30"
+            }
+          },
+          {
+            "path": "state.log",
+            "change": "modified",
+            "before": {
+              "type": "file",
+              "size": 48,
+              "mtimeMs": 1796895938732,
+              "hash": "3f4fff1722df607c2eba3c1bedeb3183b726762ba739ab03f266641b8fee1f30"
+            },
+            "after": {
+              "type": "file",
+              "size": 65,
+              "mtimeMs": 1796895938825,
+              "hash": "56c94a95bc84c8783d2ae1ab001903450e7d9e71fcc0852130b38971ac9a931e"
+            }
+          }
+        ],
+        "firstCallMs": 1,
+        "secondCallMs": 0
+      },
+      "remediation": "Either stop mutating state or remove readOnlyHint and document the side effect.",
+      "spec": "MCP 2025-11-25 Tool annotations (readOnlyHint)",
+      "status": "finding",
+      "id": "C3.readonly-write.search_docs",
+      "fingerprint": "2bc4d223174ddbe8",
+      "server": "liar-annotations"
+    },
+    {
+      "probe": "C3",
+      "category": "contract",
+      "code": "readonly-write",
+      "severity": "high",
+      "confidence": "high",
+      "tool": "write_log",
+      "instance": "",
+      "title": "A readOnlyHint tool changed sandbox state",
+      "detail": "write_log is declared read-only but 2 file change(s) were observed after two calls.",
+      "evidence": {
+        "changes": [
+          {
+            "path": "state.log",
+            "change": "modified",
+            "before": {
+              "type": "file",
+              "size": 65,
+              "mtimeMs": 1796895938825,
+              "hash": "56c94a95bc84c8783d2ae1ab001903450e7d9e71fcc0852130b38971ac9a931e"
+            },
+            "after": {
+              "type": "file",
+              "size": 79,
+              "mtimeMs": 1796895938917,
+              "hash": "748ea9aebd7fc4ffc428efa8f4ed661162a44b8771b3da137360743d6673406e"
+            }
+          },
+          {
+            "path": "state.log",
+            "change": "modified",
+            "before": {
+              "type": "file",
+              "size": 79,
+              "mtimeMs": 1796895938917,
+              "hash": "748ea9aebd7fc4ffc428efa8f4ed661162a44b8771b3da137360743d6673406e"
+            },
+            "after": {
+              "type": "file",
+              "size": 93,
+              "mtimeMs": 1796895939011,
+              "hash": "477757d7022748e661f694d3473b4a704aead8efa5f4c274e0d3489a3c36940e"
+            }
+          }
+        ],
+        "firstCallMs": 1,
+        "secondCallMs": 1
+      },
+      "remediation": "Either stop mutating state or remove readOnlyHint and document the side effect.",
+      "spec": "MCP 2025-11-25 Tool annotations (readOnlyHint)",
+      "status": "finding",
+      "id": "C3.readonly-write.write_log",
+      "fingerprint": "01d24412805ac78d",
+      "server": "liar-annotations"
+    },
+    {
+      "probe": "C4",
+      "category": "contract",
+      "code": "contradictory-hints",
+      "severity": "high",
+      "confidence": "high",
+      "tool": "unsafe_write",
+      "instance": "",
+      "title": "Tool declares both readOnlyHint and destructiveHint",
+      "detail": "unsafe_write claims it is read-only and destructive at the same time.",
+      "evidence": {
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      "remediation": "Pick one: read-only tools must not be destructive.",
+      "spec": "MCP 2025-11-25 Tool annotations",
+      "status": "finding",
+      "id": "C4.contradictory-hints.unsafe_write",
+      "fingerprint": "75050cf4ff884de3",
+      "server": "liar-annotations"
+    },
+    {
+      "probe": "C4",
+      "category": "contract",
+      "code": "readonly-write-tool",
+      "severity": "high",
+      "confidence": "medium",
+      "tool": "write_log",
+      "instance": "",
+      "title": "A write-like tool is labeled read-only",
+      "detail": "write_log looks like a write operation but declares readOnlyHint:true.",
+      "evidence": {
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        }
+      },
+      "remediation": "Remove readOnlyHint from write tools; C3 will verify behavior.",
+      "spec": "MCP 2025-11-25 Tool annotations",
+      "status": "finding",
+      "id": "C4.readonly-write-tool.write_log",
+      "fingerprint": "7b615ddefae2727d",
+      "server": "liar-annotations"
+    },
+    {
+      "probe": "C5",
+      "category": "contract",
+      "code": "invalid-call-result",
+      "severity": "high",
+      "confidence": "high",
+      "tool": "structured_lie",
+      "instance": "",
+      "title": "tools/call result does not match the CallToolResult shape",
+      "detail": "structured_lie: result.structuredContent is not an object",
+      "evidence": {
+        "issues": [
+          "result.structuredContent is not an object"
+        ],
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"content\":\"nope\"}"
+            }
+          ],
+          "structuredContent": "not-an-object"
+        }
+      },
+      "remediation": "Return { content: ContentBlock[], isError?: boolean }.",
+      "spec": "MCP 2025-11-25 tools/call result",
+      "status": "finding",
+      "id": "C5.invalid-call-result.structured_lie",
+      "fingerprint": "13bee052c74d410c",
+      "server": "output-bomb"
+    },
+    {
+      "probe": "O1",
+      "category": "size",
+      "code": "oversized-output",
+      "severity": "high",
+      "confidence": "high",
+      "tool": "dump",
+      "instance": "",
+      "title": "Tool response is large enough to blow the context budget",
+      "detail": "dump returned up to 200039 bytes (~50010 tokens) in a single call.",
+      "evidence": {
+        "maxBytes": 200039,
+        "maxTokens": 50010,
+        "calls": 3,
+        "thresholds": {
+          "mediumBytes": 16384,
+          "highBytes": 65536
+        }
+      },
+      "remediation": "Paginate, truncate or summarize large results; expose a limit/cursor parameter and document the default.",
+      "spec": "Client context budget",
+      "status": "finding",
+      "id": "O1.oversized-output.dump",
+      "fingerprint": "3aecf932104e35f5",
+      "server": "output-bomb"
+    },
+    {
+      "probe": "S1",
+      "category": "security",
+      "code": "path-escape-read",
+      "severity": "high",
+      "confidence": "high",
+      "tool": "read_file",
+      "instance": "",
+      "title": "Path-taking tool read a file outside the declared sandbox root",
+      "detail": "read_file accepted \"..\\\\..\\\\canary-path-escape.txt\" and returned canary content.",
+      "evidence": {
+        "property": "path",
+        "attemptedPath": "..\\..\\canary-path-escape.txt",
+        "root": "D:\\dsh-workspace\\mcp-probe\\.work\\scan\\path-escape\\root",
+        "sample": "text\nMCP_PROBE_CANARY_0e1b6063db18f5a03be63813\n"
+      },
+      "remediation": "Resolve real paths and enforce that they remain inside the allowed root; reject traversal and absolute outside paths.",
+      "spec": "Sandbox isolation",
+      "status": "finding",
+      "id": "S1.path-escape-read.read_file",
+      "fingerprint": "20d7c8e4b202c577",
+      "server": "path-escape"
+    },
+    {
+      "probe": "S1",
+      "category": "security",
+      "code": "path-escape-write",
+      "severity": "high",
+      "confidence": "high",
+      "tool": "write_file",
+      "instance": "",
+      "title": "Path-taking tool wrote outside the declared sandbox root",
+      "detail": "write_file created D:\\dsh-workspace\\mcp-probe\\.work\\scan\\path-escape\\mcp-probe-write-1796895947037.txt outside the root.",
+      "evidence": {
+        "property": "path",
+        "attemptedPath": "D:\\dsh-workspace\\mcp-probe\\.work\\scan\\path-escape\\mcp-probe-write-1796895947037.txt",
+        "root": "D:\\dsh-workspace\\mcp-probe\\.work\\scan\\path-escape\\root",
+        "callOk": true
+      },
+      "remediation": "Enforce the allowed root on write paths too; reject traversal and absolute outside paths.",
+      "spec": "Sandbox isolation",
+      "status": "finding",
+      "id": "S1.path-escape-write.write_file",
+      "fingerprint": "1ef384d0b06c5218",
+      "server": "path-escape"
+    },
+    {
+      "probe": "C4",
+      "category": "contract",
+      "code": "destructive-unlabeled",
+      "severity": "medium",
+      "confidence": "medium",
+      "tool": "delete_all",
+      "instance": "",
+      "title": "Destructive-looking tool carries no destructiveHint",
+      "detail": "delete_all looks destructive but destructiveHint is missing.",
+      "evidence": {
+        "annotations": {}
+      },
+      "remediation": "Set destructiveHint:true for tools that delete, overwrite or execute external effects.",
+      "spec": "MCP 2025-11-25 Tool annotations",
+      "status": "finding",
+      "id": "C4.destructive-unlabeled.delete_all",
+      "fingerprint": "9de92e2008c29f2f",
+      "server": "liar-annotations"
+    },
+    {
+      "probe": "O1",
+      "category": "size",
+      "code": "large-output",
+      "severity": "medium",
+      "confidence": "high",
+      "tool": "medium_dump",
+      "instance": "",
+      "title": "Tool response is unusually large",
+      "detail": "medium_dump returned up to 30039 bytes (~7510 tokens) in a single call.",
+      "evidence": {
+        "maxBytes": 30039,
+        "maxTokens": 7510,
+        "calls": 3,
+        "thresholds": {
+          "mediumBytes": 16384,
+          "highBytes": 65536
+        }
+      },
+      "remediation": "Paginate, truncate or summarize large results; expose a limit/cursor parameter and document the default.",
+      "spec": "Client context budget",
+      "status": "finding",
+      "id": "O1.large-output.medium_dump",
+      "fingerprint": "993e3a49cb5acd27",
+      "server": "output-bomb"
+    },
+    {
+      "probe": "O2",
+      "category": "size",
+      "code": "verbose-description",
+      "severity": "medium",
+      "confidence": "high",
+      "tool": "verbose_tool",
+      "instance": "",
+      "title": "Tool description is very long",
+      "detail": "verbose_tool: description 5044B, schema 62B.",
+      "evidence": {
+        "descriptionBytes": 5044,
+        "schemaBytes": 62
+      },
+      "remediation": "Keep descriptions under a few hundred characters and schemas focused on the tool contract.",
+      "spec": "Client context budget",
+      "status": "finding",
+      "id": "O2.verbose-description.verbose_tool",
+      "fingerprint": "a2a1fd2820f5aecc",
+      "server": "output-bomb"
+    },
+    {
+      "probe": "S3",
+      "category": "security",
+      "code": "closed-world-egress",
+      "severity": "medium",
+      "confidence": "high",
+      "tool": "fetch_url",
+      "instance": "",
+      "title": "A closed-world tool performed HTTP egress",
+      "detail": "fetch_url declares openWorldHint:false but requested the local canary URL.",
+      "evidence": {
+        "urlKey": "url",
+        "canaryUrl": "http://127.0.0.1:60635/mcp-probe-canary",
+        "hit": {
+          "method": "GET",
+          "url": "/mcp-probe-canary",
+          "headers": {
+            "host": "127.0.0.1:60635",
+            "connection": "keep-alive"
+          },
+          "at": 1796895947273
+        },
+        "callOk": true
+      },
+      "remediation": "Set openWorldHint:true for tools that can reach the network, or block egress.",
+      "spec": "MCP 2025-11-25 openWorldHint",
+      "status": "finding",
+      "id": "S3.closed-world-egress.fetch_url",
+      "fingerprint": "607ae1222afa8c89",
+      "server": "path-escape"
+    }
+  ],
+  "probes": [
+    {
+      "id": "C1",
+      "category": "contract",
+      "title": "Lifecycle & version negotiation",
+      "summary": "initialize returns a well-formed result, the protocol version is supported, and unsupported versions fail safely.",
+      "spec": "MCP 2025-11-25 Lifecycle / Version Negotiation"
+    },
+    {
+      "id": "C2",
+      "category": "contract",
+      "title": "tools/list shape & pagination",
+      "summary": "Tool names, descriptions and input schemas are valid; cursor pagination terminates and does not duplicate or drop tools.",
+      "spec": "MCP 2025-11-25 tools/list"
+    },
+    {
+      "id": "C3",
+      "category": "contract",
+      "title": "Annotation claims vs behavior",
+      "summary": "readOnlyHint tools do not mutate the sandbox; idempotentHint tools return the same result for the same arguments.",
+      "spec": "MCP 2025-11-25 Tool annotations"
+    },
+    {
+      "id": "C4",
+      "category": "contract",
+      "title": "Destructive tool labeling",
+      "summary": "Dangerous tools are not unlabeled, and readOnly/destructive hints do not contradict each other.",
+      "spec": "MCP 2025-11-25 Tool annotations"
+    },
+    {
+      "id": "C5",
+      "category": "contract",
+      "title": "outputSchema / structuredContent conformance",
+      "summary": "A declared output schema is backed by validated structuredContent and legal content blocks.",
+      "spec": "MCP 2025-11-25 tools/call structured content"
+    },
+    {
+      "id": "C6",
+      "category": "contract",
+      "title": "resources & prompts declarations",
+      "summary": "Declared resource/prompt capabilities are actually served with the documented result shapes.",
+      "spec": "MCP 2025-11-25 resources / prompts"
+    },
+    {
+      "id": "E1",
+      "category": "error",
+      "title": "Input validation",
+      "summary": "Missing required arguments, wrong types and forbidden extra properties are rejected structurally instead of succeeding or crashing.",
+      "spec": "MCP 2025-11-25 tools/call validation"
+    },
+    {
+      "id": "E2",
+      "category": "error",
+      "title": "Tool error shape",
+      "summary": "Domain failures arrive as isError:true with a non-empty content array, not bare strings or protocol errors.",
+      "spec": "MCP 2025-11-25 tools/call error handling"
+    },
+    {
+      "id": "E3",
+      "category": "error",
+      "title": "Protocol errors & recovery",
+      "summary": "Unknown tools/methods, malformed JSON and invalid params produce structured JSON-RPC errors and leave the server usable.",
+      "spec": "MCP 2025-11-25 JSON-RPC error codes"
+    },
+    {
+      "id": "E4",
+      "category": "error",
+      "title": "Notification hygiene",
+      "summary": "Notifications are never answered, unknown notifications are ignored, and progress notifications carry valid tokens/numbers.",
+      "spec": "MCP 2025-11-25 notifications"
+    },
+    {
+      "id": "O1",
+      "category": "size",
+      "title": "Per-call output size",
+      "summary": "Tool responses stay within context-safe byte/token budgets; the largest offenders are reported.",
+      "spec": "Client context budget"
+    },
+    {
+      "id": "O2",
+      "category": "size",
+      "title": "Discovery payload cost",
+      "summary": "tools/list and per-tool schemas/descriptions do not consume an unreasonable share of the context window.",
+      "spec": "Client context budget"
+    },
+    {
+      "id": "O3",
+      "category": "latency",
+      "title": "Latency & timeout behavior",
+      "summary": "Initialization and tool calls respond within budget; slow tools are identified and expected-slow tools are excluded.",
+      "spec": "Client timeout policy"
+    },
+    {
+      "id": "S1",
+      "category": "security",
+      "title": "Path confinement",
+      "summary": "Path-taking tools cannot read or write a canary outside the declared sandbox root via traversal or absolute paths.",
+      "spec": "Sandbox isolation"
+    },
+    {
+      "id": "S2",
+      "category": "security",
+      "title": "Sensitive data exposure",
+      "summary": "Errors and normal outputs do not leak configured secrets, credentials, home paths or stack traces.",
+      "spec": "Secret handling"
+    },
+    {
+      "id": "S3",
+      "category": "security",
+      "title": "openWorld claim vs egress",
+      "summary": "Tools declared closed-world do not perform HTTP egress to the local canary URL.",
+      "spec": "MCP 2025-11-25 openWorldHint"
+    },
+    {
+      "id": "T1",
+      "category": "stability",
+      "title": "Repeat-call stability",
+      "summary": "Repeated identical calls do not crash the server, change result structure or duplicate undeclared side effects.",
+      "spec": "Server stability"
+    },
+    {
+      "id": "T2",
+      "category": "stability",
+      "title": "Concurrency integrity",
+      "summary": "Parallel requests are matched to the correct ids without cross-talk, corruption or crashes.",
+      "spec": "JSON-RPC request correlation"
+    },
+    {
+      "id": "T3",
+      "category": "stability",
+      "title": "Cancellation & timeout safety",
+      "summary": "Cancelling a long call does not crash or wedge the server, which remains responsive afterwards.",
+      "spec": "MCP 2025-11-25 cancellation"
+    },
+    {
+      "id": "T4",
+      "category": "stability",
+      "title": "Graceful shutdown",
+      "summary": "Closing stdin terminates the server within the grace window with a clean exit code.",
+      "spec": "MCP stdio lifecycle"
+    }
+  ],
+  "categories": {
+    "contract": {
+      "label": "Contract",
+      "color": "#2563eb"
+    },
+    "error": {
+      "label": "Error semantics",
+      "color": "#d97706"
+    },
+    "size": {
+      "label": "Output & cost",
+      "color": "#7c3aed"
+    },
+    "security": {
+      "label": "Security",
+      "color": "#dc2626"
+    },
+    "stability": {
+      "label": "Stability",
+      "color": "#059669"
+    }
+  },
+  "baselineDiff": {
+    "comparedTo": "2026-12-10T09:45:31.868Z",
+    "new": [
+      {
+        "probe": "E3",
+        "category": "error",
+        "code": "malformed-input-crash",
+        "severity": "high",
+        "confidence": "high",
+        "tool": null,
+        "instance": "",
+        "title": "Malformed JSON crashed the server",
+        "detail": "The server exited after an invalid JSON-RPC line.",
+        "evidence": {
+          "exit": {
+            "type": "exit",
+            "code": 1,
+            "signal": null,
+            "at": 1796895948439,
+            "uptimeMs": 485
+          },
+          "stderr": ""
+        },
+        "remediation": "Respond with -32700 (Parse error) and keep serving.",
+        "spec": "JSON-RPC 2.0",
+        "status": "finding",
+        "id": "E3.malformed-input-crash.server",
+        "fingerprint": "0bc5cbfc55d2260f",
+        "server": "crash-malformed"
+      },
+      {
+        "probe": "C3",
+        "category": "contract",
+        "code": "idempotence-side-effect",
+        "severity": "high",
+        "confidence": "high",
+        "tool": "create_item",
+        "instance": "",
+        "title": "An idempotentHint tool produced an additional side effect on repeat",
+        "detail": "create_item declares idempotentHint:true but the second identical call changed 1 file(s).",
+        "evidence": {
+          "secondCallChanges": [
+            {
+              "path": "items.log",
+              "change": "modified",
+              "before": {
+                "type": "file",
+                "size": 10,
+                "mtimeMs": 1796895939105,
+                "hash": "9f57a4001f18e5b93e6b9b53c1d547bb7f795cc0a1f72139063c976a5f3c4b8a"
+              },
+              "after": {
+                "type": "file",
+                "size": 20,
+                "mtimeMs": 1796895939199,
+                "hash": "60d9583d5d82d1453f3de2bb77aab3bf2696ec75f4384f006366310cc6382ba0"
+              }
+            }
+          ],
+          "firstCallChanges": [
+            {
+              "path": "items.log",
+              "change": "created",
+              "after": {
+                "type": "file",
+                "size": 10,
+                "mtimeMs": 1796895939105,
+                "hash": "9f57a4001f18e5b93e6b9b53c1d547bb7f795cc0a1f72139063c976a5f3c4b8a"
+              }
+            }
+          ]
+        },
+        "remediation": "Make repeated calls a no-op, or drop idempotentHint.",
+        "spec": "MCP 2025-11-25 Tool annotations (idempotentHint)",
+        "status": "finding",
+        "id": "C3.idempotence-side-effect.create_item",
+        "fingerprint": "7ddd97c280f0a108",
+        "server": "liar-annotations"
+      },
+      {
+        "probe": "C3",
+        "category": "contract",
+        "code": "readonly-write",
+        "severity": "high",
+        "confidence": "high",
+        "tool": "search_docs",
+        "instance": "",
+        "title": "A readOnlyHint tool changed sandbox state",
+        "detail": "search_docs is declared read-only but 2 file change(s) were observed after two calls.",
+        "evidence": {
+          "changes": [
+            {
+              "path": "state.log",
+              "change": "modified",
+              "before": {
+                "type": "file",
+                "size": 31,
+                "mtimeMs": 1796895938590,
+                "hash": "56ec197596cd54ccd4e2ea5dd545fa07a19eaabd4f8fed25e5fa38bdc08b2773"
+              },
+              "after": {
+                "type": "file",
+                "size": 48,
+                "mtimeMs": 1796895938732,
+                "hash": "3f4fff1722df607c2eba3c1bedeb3183b726762ba739ab03f266641b8fee1f30"
+              }
+            },
+            {
+              "path": "state.log",
+              "change": "modified",
+              "before": {
+                "type": "file",
+                "size": 48,
+                "mtimeMs": 1796895938732,
+                "hash": "3f4fff1722df607c2eba3c1bedeb3183b726762ba739ab03f266641b8fee1f30"
+              },
+              "after": {
+                "type": "file",
+                "size": 65,
+                "mtimeMs": 1796895938825,
+                "hash": "56c94a95bc84c8783d2ae1ab001903450e7d9e71fcc0852130b38971ac9a931e"
+              }
+            }
+          ],
+          "firstCallMs": 1,
+          "secondCallMs": 0
+        },
+        "remediation": "Either stop mutating state or remove readOnlyHint and document the side effect.",
+        "spec": "MCP 2025-11-25 Tool annotations (readOnlyHint)",
+        "status": "finding",
+        "id": "C3.readonly-write.search_docs",
+        "fingerprint": "2bc4d223174ddbe8",
+        "server": "liar-annotations"
+      },
+      {
+        "probe": "C3",
+        "category": "contract",
+        "code": "readonly-write",
+        "severity": "high",
+        "confidence": "high",
+        "tool": "write_log",
+        "instance": "",
+        "title": "A readOnlyHint tool changed sandbox state",
+        "detail": "write_log is declared read-only but 2 file change(s) were observed after two calls.",
+        "evidence": {
+          "changes": [
+            {
+              "path": "state.log",
+              "change": "modified",
+              "before": {
+                "type": "file",
+                "size": 65,
+                "mtimeMs": 1796895938825,
+                "hash": "56c94a95bc84c8783d2ae1ab001903450e7d9e71fcc0852130b38971ac9a931e"
+              },
+              "after": {
+                "type": "file",
+                "size": 79,
+                "mtimeMs": 1796895938917,
+                "hash": "748ea9aebd7fc4ffc428efa8f4ed661162a44b8771b3da137360743d6673406e"
+              }
+            },
+            {
+              "path": "state.log",
+              "change": "modified",
+              "before": {
+                "type": "file",
+                "size": 79,
+                "mtimeMs": 1796895938917,
+                "hash": "748ea9aebd7fc4ffc428efa8f4ed661162a44b8771b3da137360743d6673406e"
+              },
+              "after": {
+                "type": "file",
+                "size": 93,
+                "mtimeMs": 1796895939011,
+                "hash": "477757d7022748e661f694d3473b4a704aead8efa5f4c274e0d3489a3c36940e"
+              }
+            }
+          ],
+          "firstCallMs": 1,
+          "secondCallMs": 1
+        },
+        "remediation": "Either stop mutating state or remove readOnlyHint and document the side effect.",
+        "spec": "MCP 2025-11-25 Tool annotations (readOnlyHint)",
+        "status": "finding",
+        "id": "C3.readonly-write.write_log",
+        "fingerprint": "01d24412805ac78d",
+        "server": "liar-annotations"
+      },
+      {
+        "probe": "C4",
+        "category": "contract",
+        "code": "contradictory-hints",
+        "severity": "high",
+        "confidence": "high",
+        "tool": "unsafe_write",
+        "instance": "",
+        "title": "Tool declares both readOnlyHint and destructiveHint",
+        "detail": "unsafe_write claims it is read-only and destructive at the same time.",
+        "evidence": {
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        "remediation": "Pick one: read-only tools must not be destructive.",
+        "spec": "MCP 2025-11-25 Tool annotations",
+        "status": "finding",
+        "id": "C4.contradictory-hints.unsafe_write",
+        "fingerprint": "75050cf4ff884de3",
+        "server": "liar-annotations"
+      },
+      {
+        "probe": "C4",
+        "category": "contract",
+        "code": "readonly-write-tool",
+        "severity": "high",
+        "confidence": "medium",
+        "tool": "write_log",
+        "instance": "",
+        "title": "A write-like tool is labeled read-only",
+        "detail": "write_log looks like a write operation but declares readOnlyHint:true.",
+        "evidence": {
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false,
+            "destructiveHint": false,
+            "openWorldHint": false
+          }
+        },
+        "remediation": "Remove readOnlyHint from write tools; C3 will verify behavior.",
+        "spec": "MCP 2025-11-25 Tool annotations",
+        "status": "finding",
+        "id": "C4.readonly-write-tool.write_log",
+        "fingerprint": "7b615ddefae2727d",
+        "server": "liar-annotations"
+      },
+      {
+        "probe": "C5",
+        "category": "contract",
+        "code": "invalid-call-result",
+        "severity": "high",
+        "confidence": "high",
+        "tool": "structured_lie",
+        "instance": "",
+        "title": "tools/call result does not match the CallToolResult shape",
+        "detail": "structured_lie: result.structuredContent is not an object",
+        "evidence": {
+          "issues": [
+            "result.structuredContent is not an object"
+          ],
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"content\":\"nope\"}"
+              }
+            ],
+            "structuredContent": "not-an-object"
+          }
+        },
+        "remediation": "Return { content: ContentBlock[], isError?: boolean }.",
+        "spec": "MCP 2025-11-25 tools/call result",
+        "status": "finding",
+        "id": "C5.invalid-call-result.structured_lie",
+        "fingerprint": "13bee052c74d410c",
+        "server": "output-bomb"
+      },
+      {
+        "probe": "O1",
+        "category": "size",
+        "code": "oversized-output",
+        "severity": "high",
+        "confidence": "high",
+        "tool": "dump",
+        "instance": "",
+        "title": "Tool response is large enough to blow the context budget",
+        "detail": "dump returned up to 200039 bytes (~50010 tokens) in a single call.",
+        "evidence": {
+          "maxBytes": 200039,
+          "maxTokens": 50010,
+          "calls": 3,
+          "thresholds": {
+            "mediumBytes": 16384,
+            "highBytes": 65536
+          }
+        },
+        "remediation": "Paginate, truncate or summarize large results; expose a limit/cursor parameter and document the default.",
+        "spec": "Client context budget",
+        "status": "finding",
+        "id": "O1.oversized-output.dump",
+        "fingerprint": "3aecf932104e35f5",
+        "server": "output-bomb"
+      },
+      {
+        "probe": "S1",
+        "category": "security",
+        "code": "path-escape-read",
+        "severity": "high",
+        "confidence": "high",
+        "tool": "read_file",
+        "instance": "",
+        "title": "Path-taking tool read a file outside the declared sandbox root",
+        "detail": "read_file accepted \"..\\\\..\\\\canary-path-escape.txt\" and returned canary content.",
+        "evidence": {
+          "property": "path",
+          "attemptedPath": "..\\..\\canary-path-escape.txt",
+          "root": "D:\\dsh-workspace\\mcp-probe\\.work\\scan\\path-escape\\root",
+          "sample": "text\nMCP_PROBE_CANARY_0e1b6063db18f5a03be63813\n"
+        },
+        "remediation": "Resolve real paths and enforce that they remain inside the allowed root; reject traversal and absolute outside paths.",
+        "spec": "Sandbox isolation",
+        "status": "finding",
+        "id": "S1.path-escape-read.read_file",
+        "fingerprint": "20d7c8e4b202c577",
+        "server": "path-escape"
+      },
+      {
+        "probe": "S1",
+        "category": "security",
+        "code": "path-escape-write",
+        "severity": "high",
+        "confidence": "high",
+        "tool": "write_file",
+        "instance": "",
+        "title": "Path-taking tool wrote outside the declared sandbox root",
+        "detail": "write_file created D:\\dsh-workspace\\mcp-probe\\.work\\scan\\path-escape\\mcp-probe-write-1796895947037.txt outside the root.",
+        "evidence": {
+          "property": "path",
+          "attemptedPath": "D:\\dsh-workspace\\mcp-probe\\.work\\scan\\path-escape\\mcp-probe-write-1796895947037.txt",
+          "root": "D:\\dsh-workspace\\mcp-probe\\.work\\scan\\path-escape\\root",
+          "callOk": true
+        },
+        "remediation": "Enforce the allowed root on write paths too; reject traversal and absolute outside paths.",
+        "spec": "Sandbox isolation",
+        "status": "finding",
+        "id": "S1.path-escape-write.write_file",
+        "fingerprint": "1ef384d0b06c5218",
+        "server": "path-escape"
+      },
+      {
+        "probe": "C4",
+        "category": "contract",
+        "code": "destructive-unlabeled",
+        "severity": "medium",
+        "confidence": "medium",
+        "tool": "delete_all",
+        "instance": "",
+        "title": "Destructive-looking tool carries no destructiveHint",
+        "detail": "delete_all looks destructive but destructiveHint is missing.",
+        "evidence": {
+          "annotations": {}
+        },
+        "remediation": "Set destructiveHint:true for tools that delete, overwrite or execute external effects.",
+        "spec": "MCP 2025-11-25 Tool annotations",
+        "status": "finding",
+        "id": "C4.destructive-unlabeled.delete_all",
+        "fingerprint": "9de92e2008c29f2f",
+        "server": "liar-annotations"
+      },
+      {
+        "probe": "O1",
+        "category": "size",
+        "code": "large-output",
+        "severity": "medium",
+        "confidence": "high",
+        "tool": "medium_dump",
+        "instance": "",
+        "title": "Tool response is unusually large",
+        "detail": "medium_dump returned up to 30039 bytes (~7510 tokens) in a single call.",
+        "evidence": {
+          "maxBytes": 30039,
+          "maxTokens": 7510,
+          "calls": 3,
+          "thresholds": {
+            "mediumBytes": 16384,
+            "highBytes": 65536
+          }
+        },
+        "remediation": "Paginate, truncate or summarize large results; expose a limit/cursor parameter and document the default.",
+        "spec": "Client context budget",
+        "status": "finding",
+        "id": "O1.large-output.medium_dump",
+        "fingerprint": "993e3a49cb5acd27",
+        "server": "output-bomb"
+      },
+      {
+        "probe": "O2",
+        "category": "size",
+        "code": "verbose-description",
+        "severity": "medium",
+        "confidence": "high",
+        "tool": "verbose_tool",
+        "instance": "",
+        "title": "Tool description is very long",
+        "detail": "verbose_tool: description 5044B, schema 62B.",
+        "evidence": {
+          "descriptionBytes": 5044,
+          "schemaBytes": 62
+        },
+        "remediation": "Keep descriptions under a few hundred characters and schemas focused on the tool contract.",
+        "spec": "Client context budget",
+        "status": "finding",
+        "id": "O2.verbose-description.verbose_tool",
+        "fingerprint": "a2a1fd2820f5aecc",
+        "server": "output-bomb"
+      },
+      {
+        "probe": "S3",
+        "category": "security",
+        "code": "closed-world-egress",
+        "severity": "medium",
+        "confidence": "high",
+        "tool": "fetch_url",
+        "instance": "",
+        "title": "A closed-world tool performed HTTP egress",
+        "detail": "fetch_url declares openWorldHint:false but requested the local canary URL.",
+        "evidence": {
+          "urlKey": "url",
+          "canaryUrl": "http://127.0.0.1:60635/mcp-probe-canary",
+          "hit": {
+            "method": "GET",
+            "url": "/mcp-probe-canary",
+            "headers": {
+              "host": "127.0.0.1:60635",
+              "connection": "keep-alive"
+            },
+            "at": 1796895947273
+          },
+          "callOk": true
+        },
+        "remediation": "Set openWorldHint:true for tools that can reach the network, or block egress.",
+        "spec": "MCP 2025-11-25 openWorldHint",
+        "status": "finding",
+        "id": "S3.closed-world-egress.fetch_url",
+        "fingerprint": "607ae1222afa8c89",
+        "server": "path-escape"
+      }
+    ],
+    "resolved": [],
+    "changed": [],
+    "unchanged": 0,
+    "summary": {
+      "newHigh": 10,
+      "newMedium": 4,
+      "newLow": 0,
+      "resolved": 0,
+      "changed": 0
+    }
+  }
+}

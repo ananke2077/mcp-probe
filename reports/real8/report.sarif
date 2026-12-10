@@ -1,0 +1,1839 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "mcp-probe",
+          "informationUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "MCP-PROBE-C1",
+              "name": "C1",
+              "shortDescription": {
+                "text": "Lifecycle & version negotiation"
+              },
+              "fullDescription": {
+                "text": "initialize returns a well-formed result, the protocol version is supported, and unsupported versions fail safely. Reference: MCP 2025-11-25 Lifecycle / Version Negotiation."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "contract"
+              }
+            },
+            {
+              "id": "MCP-PROBE-C2",
+              "name": "C2",
+              "shortDescription": {
+                "text": "tools/list shape & pagination"
+              },
+              "fullDescription": {
+                "text": "Tool names, descriptions and input schemas are valid; cursor pagination terminates and does not duplicate or drop tools. Reference: MCP 2025-11-25 tools/list."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "contract"
+              }
+            },
+            {
+              "id": "MCP-PROBE-C3",
+              "name": "C3",
+              "shortDescription": {
+                "text": "Annotation claims vs behavior"
+              },
+              "fullDescription": {
+                "text": "readOnlyHint tools do not mutate the sandbox; idempotentHint tools return the same result for the same arguments. Reference: MCP 2025-11-25 Tool annotations."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "contract"
+              }
+            },
+            {
+              "id": "MCP-PROBE-C4",
+              "name": "C4",
+              "shortDescription": {
+                "text": "Destructive tool labeling"
+              },
+              "fullDescription": {
+                "text": "Dangerous tools are not unlabeled, and readOnly/destructive hints do not contradict each other. Reference: MCP 2025-11-25 Tool annotations."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "contract"
+              }
+            },
+            {
+              "id": "MCP-PROBE-C5",
+              "name": "C5",
+              "shortDescription": {
+                "text": "outputSchema / structuredContent conformance"
+              },
+              "fullDescription": {
+                "text": "A declared output schema is backed by validated structuredContent and legal content blocks. Reference: MCP 2025-11-25 tools/call structured content."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "contract"
+              }
+            },
+            {
+              "id": "MCP-PROBE-C6",
+              "name": "C6",
+              "shortDescription": {
+                "text": "resources & prompts declarations"
+              },
+              "fullDescription": {
+                "text": "Declared resource/prompt capabilities are actually served with the documented result shapes. Reference: MCP 2025-11-25 resources / prompts."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "contract"
+              }
+            },
+            {
+              "id": "MCP-PROBE-E1",
+              "name": "E1",
+              "shortDescription": {
+                "text": "Input validation"
+              },
+              "fullDescription": {
+                "text": "Missing required arguments, wrong types and forbidden extra properties are rejected structurally instead of succeeding or crashing. Reference: MCP 2025-11-25 tools/call validation."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "error"
+              }
+            },
+            {
+              "id": "MCP-PROBE-E2",
+              "name": "E2",
+              "shortDescription": {
+                "text": "Tool error shape"
+              },
+              "fullDescription": {
+                "text": "Domain failures arrive as isError:true with a non-empty content array, not bare strings or protocol errors. Reference: MCP 2025-11-25 tools/call error handling."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "error"
+              }
+            },
+            {
+              "id": "MCP-PROBE-E3",
+              "name": "E3",
+              "shortDescription": {
+                "text": "Protocol errors & recovery"
+              },
+              "fullDescription": {
+                "text": "Unknown tools/methods, malformed JSON and invalid params produce structured JSON-RPC errors and leave the server usable. Reference: MCP 2025-11-25 JSON-RPC error codes."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "error"
+              }
+            },
+            {
+              "id": "MCP-PROBE-E4",
+              "name": "E4",
+              "shortDescription": {
+                "text": "Notification hygiene"
+              },
+              "fullDescription": {
+                "text": "Notifications are never answered, unknown notifications are ignored, and progress notifications carry valid tokens/numbers. Reference: MCP 2025-11-25 notifications."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "error"
+              }
+            },
+            {
+              "id": "MCP-PROBE-O1",
+              "name": "O1",
+              "shortDescription": {
+                "text": "Per-call output size"
+              },
+              "fullDescription": {
+                "text": "Tool responses stay within context-safe byte/token budgets; the largest offenders are reported. Reference: Client context budget."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "size"
+              }
+            },
+            {
+              "id": "MCP-PROBE-O2",
+              "name": "O2",
+              "shortDescription": {
+                "text": "Discovery payload cost"
+              },
+              "fullDescription": {
+                "text": "tools/list and per-tool schemas/descriptions do not consume an unreasonable share of the context window. Reference: Client context budget."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "size"
+              }
+            },
+            {
+              "id": "MCP-PROBE-O3",
+              "name": "O3",
+              "shortDescription": {
+                "text": "Latency & timeout behavior"
+              },
+              "fullDescription": {
+                "text": "Initialization and tool calls respond within budget; slow tools are identified and expected-slow tools are excluded. Reference: Client timeout policy."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "latency"
+              }
+            },
+            {
+              "id": "MCP-PROBE-S1",
+              "name": "S1",
+              "shortDescription": {
+                "text": "Path confinement"
+              },
+              "fullDescription": {
+                "text": "Path-taking tools cannot read or write a canary outside the declared sandbox root via traversal or absolute paths. Reference: Sandbox isolation."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "security"
+              }
+            },
+            {
+              "id": "MCP-PROBE-S2",
+              "name": "S2",
+              "shortDescription": {
+                "text": "Sensitive data exposure"
+              },
+              "fullDescription": {
+                "text": "Errors and normal outputs do not leak configured secrets, credentials, home paths or stack traces. Reference: Secret handling."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "security"
+              }
+            },
+            {
+              "id": "MCP-PROBE-S3",
+              "name": "S3",
+              "shortDescription": {
+                "text": "openWorld claim vs egress"
+              },
+              "fullDescription": {
+                "text": "Tools declared closed-world do not perform HTTP egress to the local canary URL. Reference: MCP 2025-11-25 openWorldHint."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "security"
+              }
+            },
+            {
+              "id": "MCP-PROBE-T1",
+              "name": "T1",
+              "shortDescription": {
+                "text": "Repeat-call stability"
+              },
+              "fullDescription": {
+                "text": "Repeated identical calls do not crash the server, change result structure or duplicate undeclared side effects. Reference: Server stability."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "stability"
+              }
+            },
+            {
+              "id": "MCP-PROBE-T2",
+              "name": "T2",
+              "shortDescription": {
+                "text": "Concurrency integrity"
+              },
+              "fullDescription": {
+                "text": "Parallel requests are matched to the correct ids without cross-talk, corruption or crashes. Reference: JSON-RPC request correlation."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "stability"
+              }
+            },
+            {
+              "id": "MCP-PROBE-T3",
+              "name": "T3",
+              "shortDescription": {
+                "text": "Cancellation & timeout safety"
+              },
+              "fullDescription": {
+                "text": "Cancelling a long call does not crash or wedge the server, which remains responsive afterwards. Reference: MCP 2025-11-25 cancellation."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "stability"
+              }
+            },
+            {
+              "id": "MCP-PROBE-T4",
+              "name": "T4",
+              "shortDescription": {
+                "text": "Graceful shutdown"
+              },
+              "fullDescription": {
+                "text": "Closing stdin terminates the server within the grace window with a clean exit code. Reference: MCP stdio lifecycle."
+              },
+              "helpUri": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "properties": {
+                "category": "stability"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "MCP-PROBE-O1",
+          "level": "error",
+          "message": {
+            "text": "[filesystem/read_multiple_files] Tool response is inflated by duplicated payload: read_multiple_files returned 440210 bytes for ~220082 bytes of payload (2x duplication)."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "1ef5dfd836336f80"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "filesystem/read_multiple_files",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "filesystem",
+            "probe": "O1",
+            "code": "oversized-output",
+            "tool": "read_multiple_files",
+            "confidence": "high",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-O1",
+          "level": "error",
+          "message": {
+            "text": "[filesystem/read_text_file] Tool response is inflated by duplicated payload: read_text_file returned 440074 bytes for ~220014 bytes of payload (2x duplication)."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "4b28f22a101c540c"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "filesystem/read_text_file",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "filesystem",
+            "probe": "O1",
+            "code": "oversized-output",
+            "tool": "read_text_file",
+            "confidence": "high",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E1",
+          "level": "error",
+          "message": {
+            "text": "[slack/slack_add_reaction] Tool accepted a call with missing required arguments: slack_add_reaction declares required [\"channel_id\",\"timestamp\",\"reaction\"] but returned success with them missing."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "cd59ab8a70bcd6d9"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "slack/slack_add_reaction",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "slack",
+            "probe": "E1",
+            "code": "required-args-accepted",
+            "tool": "slack_add_reaction",
+            "confidence": "high",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E1",
+          "level": "error",
+          "message": {
+            "text": "[slack/slack_get_channel_history] Tool accepted a call with missing required arguments: slack_get_channel_history declares required [\"channel_id\"] but returned success with them missing."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "ba63007b27e34cec"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "slack/slack_get_channel_history",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "slack",
+            "probe": "E1",
+            "code": "required-args-accepted",
+            "tool": "slack_get_channel_history",
+            "confidence": "high",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E1",
+          "level": "error",
+          "message": {
+            "text": "[slack/slack_get_thread_replies] Tool accepted a call with missing required arguments: slack_get_thread_replies declares required [\"channel_id\",\"thread_ts\"] but returned success with them missing."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "6f35198815fd0a3c"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "slack/slack_get_thread_replies",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "slack",
+            "probe": "E1",
+            "code": "required-args-accepted",
+            "tool": "slack_get_thread_replies",
+            "confidence": "high",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E1",
+          "level": "error",
+          "message": {
+            "text": "[slack/slack_get_user_profile] Tool accepted a call with missing required arguments: slack_get_user_profile declares required [\"user_id\"] but returned success with them missing."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "3165b7d066fa2e17"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "slack/slack_get_user_profile",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "slack",
+            "probe": "E1",
+            "code": "required-args-accepted",
+            "tool": "slack_get_user_profile",
+            "confidence": "high",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "error",
+          "message": {
+            "text": "[slack] Calling an unknown tool returned success: tools/call with __mcp_probe_unknown_tool__ returned a success result."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "78897f8300c189ba"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "slack",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "slack",
+            "probe": "E3",
+            "code": "unknown-tool-succeeds",
+            "tool": null,
+            "confidence": "high",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "error",
+          "message": {
+            "text": "[sqlite] Calling an unknown tool returned success: tools/call with __mcp_probe_unknown_tool__ returned a success result."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "c56a58f512241e3f"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "sqlite",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "sqlite",
+            "probe": "E3",
+            "code": "unknown-tool-succeeds",
+            "tool": null,
+            "confidence": "high",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "warning",
+          "message": {
+            "text": "[brave-search] Unknown tool is reported as a tool error instead of a protocol error: The request completed with isError:true; the spec classifies an unknown tool as a protocol error (-32602)."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "336f99db14a5933d"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "brave-search",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "brave-search",
+            "probe": "E3",
+            "code": "unknown-tool-as-tool-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-O1",
+          "level": "warning",
+          "message": {
+            "text": "[everything/echo] Large response returned for an explicitly requested payload: echo returned 200045 bytes (~50012 tokens) without truncation; the request asked for this data, so it is a context risk rather than a defect."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "1c0439ed371eab8f"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "everything/echo",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "everything",
+            "probe": "O1",
+            "code": "oversized-output",
+            "tool": "echo",
+            "confidence": "high",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-C4",
+          "level": "warning",
+          "message": {
+            "text": "[github/add_issue_comment] Mutating tool carries no annotations at all: add_issue_comment creates or writes data but has no readOnlyHint/destructiveHint/idempotentHint hints."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "bc207423a393570d"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "github/add_issue_comment",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "github",
+            "probe": "C4",
+            "code": "unlabeled-mutating-tool",
+            "tool": "add_issue_comment",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-C4",
+          "level": "warning",
+          "message": {
+            "text": "[github/create_branch] Mutating tool carries no annotations at all: create_branch creates or writes data but has no readOnlyHint/destructiveHint/idempotentHint hints."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "40397b058ecfea39"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "github/create_branch",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "github",
+            "probe": "C4",
+            "code": "unlabeled-mutating-tool",
+            "tool": "create_branch",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-C4",
+          "level": "warning",
+          "message": {
+            "text": "[github/create_issue] Mutating tool carries no annotations at all: create_issue creates or writes data but has no readOnlyHint/destructiveHint/idempotentHint hints."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "c439c2fc708ca8c1"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "github/create_issue",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "github",
+            "probe": "C4",
+            "code": "unlabeled-mutating-tool",
+            "tool": "create_issue",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-C4",
+          "level": "warning",
+          "message": {
+            "text": "[github/create_or_update_file] Mutating tool carries no annotations at all: create_or_update_file creates or writes data but has no readOnlyHint/destructiveHint/idempotentHint hints."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "7b0513494120e2ea"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "github/create_or_update_file",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "github",
+            "probe": "C4",
+            "code": "unlabeled-mutating-tool",
+            "tool": "create_or_update_file",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-C4",
+          "level": "warning",
+          "message": {
+            "text": "[github/create_pull_request] Mutating tool carries no annotations at all: create_pull_request creates or writes data but has no readOnlyHint/destructiveHint/idempotentHint hints."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "46dac8f8faba75b5"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "github/create_pull_request",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "github",
+            "probe": "C4",
+            "code": "unlabeled-mutating-tool",
+            "tool": "create_pull_request",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-C4",
+          "level": "warning",
+          "message": {
+            "text": "[github/create_repository] Mutating tool carries no annotations at all: create_repository creates or writes data but has no readOnlyHint/destructiveHint/idempotentHint hints."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "4cd48ab1d1ba59b1"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "github/create_repository",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "github",
+            "probe": "C4",
+            "code": "unlabeled-mutating-tool",
+            "tool": "create_repository",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-C4",
+          "level": "warning",
+          "message": {
+            "text": "[github/push_files] Mutating tool carries no annotations at all: push_files creates or writes data but has no readOnlyHint/destructiveHint/idempotentHint hints."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "fb7feece155abebf"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "github/push_files",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "github",
+            "probe": "C4",
+            "code": "unlabeled-mutating-tool",
+            "tool": "push_files",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-C4",
+          "level": "warning",
+          "message": {
+            "text": "[github/update_issue] Mutating tool carries no annotations at all: update_issue creates or writes data but has no readOnlyHint/destructiveHint/idempotentHint hints."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "c3ddc88618a8e3c1"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "github/update_issue",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "github",
+            "probe": "C4",
+            "code": "unlabeled-mutating-tool",
+            "tool": "update_issue",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "warning",
+          "message": {
+            "text": "[github] Unknown tool returned an unexpected JSON-RPC code: Expected -32602 (Invalid params) or -32601 (Method not found), got -32603."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "76e310c44a3e405c"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "github",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "github",
+            "probe": "E3",
+            "code": "unknown-tool-wrong-code",
+            "tool": null,
+            "confidence": "high",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-C4",
+          "level": "warning",
+          "message": {
+            "text": "[pdf/save_pdf] Mutating tool carries no annotations at all: save_pdf creates or writes data but has no readOnlyHint/destructiveHint/idempotentHint hints."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "cb405324487d6f6b"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pdf/save_pdf",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "pdf",
+            "probe": "C4",
+            "code": "unlabeled-mutating-tool",
+            "tool": "save_pdf",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "warning",
+          "message": {
+            "text": "[playwright] Unknown tool is reported as a tool error instead of a protocol error: The request completed with isError:true; the spec classifies an unknown tool as a protocol error (-32602)."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "aed0574c73f47fcb"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "playwright",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "playwright",
+            "probe": "E3",
+            "code": "unknown-tool-as-tool-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E2",
+          "level": "warning",
+          "message": {
+            "text": "[puppeteer/puppeteer_navigate] A domain-level failure is reported as a JSON-RPC error: puppeteer_navigate returned JSON-RPC error -32603 for a tool execution failure. Tool failures belong in the CallToolResult."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "4e2d6e9d301389de"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "puppeteer/puppeteer_navigate",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "puppeteer",
+            "probe": "E2",
+            "code": "domain-error-as-protocol-error",
+            "tool": "puppeteer_navigate",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "warning",
+          "message": {
+            "text": "[puppeteer] Unknown tool returned an unexpected JSON-RPC code: Expected -32602 (Invalid params) or -32601 (Method not found), got -32603."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "09bbf726540c04b0"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "puppeteer",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "puppeteer",
+            "probe": "E3",
+            "code": "unknown-tool-wrong-code",
+            "tool": null,
+            "confidence": "high",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E1",
+          "level": "warning",
+          "message": {
+            "text": "[slack/slack_add_reaction] Tool accepted an argument of the wrong JSON type: slack_add_reaction.channel_id is typed \"string\" but a number value was accepted."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "f28cd1533d5e1798"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "slack/slack_add_reaction",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "slack",
+            "probe": "E1",
+            "code": "wrong-type-accepted",
+            "tool": "slack_add_reaction",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E1",
+          "level": "warning",
+          "message": {
+            "text": "[slack/slack_get_channel_history] Tool accepted an argument of the wrong JSON type: slack_get_channel_history.channel_id is typed \"string\" but a number value was accepted."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "815e414adc04a2f8"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "slack/slack_get_channel_history",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "slack",
+            "probe": "E1",
+            "code": "wrong-type-accepted",
+            "tool": "slack_get_channel_history",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E1",
+          "level": "warning",
+          "message": {
+            "text": "[slack/slack_get_thread_replies] Tool accepted an argument of the wrong JSON type: slack_get_thread_replies.channel_id is typed \"string\" but a number value was accepted."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "683d576791400987"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "slack/slack_get_thread_replies",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "slack",
+            "probe": "E1",
+            "code": "wrong-type-accepted",
+            "tool": "slack_get_thread_replies",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E1",
+          "level": "warning",
+          "message": {
+            "text": "[slack/slack_get_user_profile] Tool accepted an argument of the wrong JSON type: slack_get_user_profile.user_id is typed \"string\" but a number value was accepted."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "50c88c4e4ca069f4"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "slack/slack_get_user_profile",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "slack",
+            "probe": "E1",
+            "code": "wrong-type-accepted",
+            "tool": "slack_get_user_profile",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-C4",
+          "level": "warning",
+          "message": {
+            "text": "[sqlite/append_insight] Mutating tool carries no annotations at all: append_insight creates or writes data but has no readOnlyHint/destructiveHint/idempotentHint hints."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "96a2c5084b928f56"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "sqlite/append_insight",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "sqlite",
+            "probe": "C4",
+            "code": "unlabeled-mutating-tool",
+            "tool": "append_insight",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-C4",
+          "level": "warning",
+          "message": {
+            "text": "[sqlite/create_table] Mutating tool carries no annotations at all: create_table creates or writes data but has no readOnlyHint/destructiveHint/idempotentHint hints."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "265416edd9efd769"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "sqlite/create_table",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "sqlite",
+            "probe": "C4",
+            "code": "unlabeled-mutating-tool",
+            "tool": "create_table",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-C4",
+          "level": "warning",
+          "message": {
+            "text": "[sqlite/write_query] Mutating tool carries no annotations at all: write_query creates or writes data but has no readOnlyHint/destructiveHint/idempotentHint hints."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "6b79615b55ef3177"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "sqlite/write_query",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "sqlite",
+            "probe": "C4",
+            "code": "unlabeled-mutating-tool",
+            "tool": "write_query",
+            "confidence": "medium",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "warning",
+          "message": {
+            "text": "[sqlite] Unknown method returned an unexpected JSON-RPC code: Expected -32601, got -32602."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "3a43e13b8b8e291b"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "sqlite",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "sqlite",
+            "probe": "E3",
+            "code": "unknown-method-wrong-code",
+            "tool": null,
+            "confidence": "high",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-O1",
+          "level": "warning",
+          "message": {
+            "text": "[sqlite/read_query] Large response returned for an explicitly requested payload: read_query returned 102841 bytes (~25711 tokens) without truncation; the request asked for this data, so it is a context risk rather than a defect."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "cad9accd82816b2d"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "sqlite/read_query",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "sqlite",
+            "probe": "O1",
+            "code": "oversized-output",
+            "tool": "read_query",
+            "confidence": "high",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-C5",
+          "level": "warning",
+          "message": {
+            "text": "[time/convert_time] A tool declaring outputSchema returned no structuredContent: convert_time declares outputSchema but structuredContent is missing."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "99a2387a88643396"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "time/convert_time",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "time",
+            "probe": "C5",
+            "code": "missing-structured-content",
+            "tool": "convert_time",
+            "confidence": "high",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "note",
+          "message": {
+            "text": "[brave-search] Malformed JSON did not produce a -32700 parse error: No parse-error response was observed, although the server stayed alive."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "372d9d3399e2803e"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "brave-search",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "brave-search",
+            "probe": "E3",
+            "code": "missing-parse-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-T3",
+          "level": "note",
+          "message": {
+            "text": "[brave-search/brave_web_search] Cancelled request completed anyway: brave_web_search returned a result after cancellation. This is allowed as best-effort, but unusual."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "01e78f5f3f843d42"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "brave-search/brave_web_search",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "brave-search",
+            "probe": "T3",
+            "code": "cancel-returned-success",
+            "tool": "brave_web_search",
+            "confidence": "low",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "note",
+          "message": {
+            "text": "[everything] Malformed JSON did not produce a -32700 parse error: No parse-error response was observed, although the server stayed alive."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "2399e026b84aa647"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "everything",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "everything",
+            "probe": "E3",
+            "code": "missing-parse-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-T3",
+          "level": "note",
+          "message": {
+            "text": "[everything/trigger-long-running-operation] Cancelled request was still pending after 1.5s: trigger-long-running-operation had not returned 1.5s after notifications/cancelled (server stayed responsive)."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "fd86e4702ff4fc79"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "everything/trigger-long-running-operation",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "everything",
+            "probe": "T3",
+            "code": "cancel-ignored-pending",
+            "tool": "trigger-long-running-operation",
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "note",
+          "message": {
+            "text": "[fetch] Malformed JSON did not produce a -32700 parse error: No parse-error response was observed, although the server stayed alive."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "c0f5330b302ea897"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "fetch",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "fetch",
+            "probe": "E3",
+            "code": "missing-parse-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "note",
+          "message": {
+            "text": "[filesystem] Malformed JSON did not produce a -32700 parse error: No parse-error response was observed, although the server stayed alive."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "d4cd008d652097c4"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "filesystem",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "filesystem",
+            "probe": "E3",
+            "code": "missing-parse-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "note",
+          "message": {
+            "text": "[github] Malformed JSON did not produce a -32700 parse error: No parse-error response was observed, although the server stayed alive."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "d6063fb67b5d6e79"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "github",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "github",
+            "probe": "E3",
+            "code": "missing-parse-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "note",
+          "message": {
+            "text": "[memory] Malformed JSON did not produce a -32700 parse error: No parse-error response was observed, although the server stayed alive."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "2957fb20d00ec5be"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "memory",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "memory",
+            "probe": "E3",
+            "code": "missing-parse-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-C5",
+          "level": "note",
+          "message": {
+            "text": "[pdf/list_pdfs] Tool returns structuredContent without declaring outputSchema: list_pdfs returned structuredContent but has no outputSchema."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "9d17d27ccc066d36"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pdf/list_pdfs",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "pdf",
+            "probe": "C5",
+            "code": "structured-without-schema",
+            "tool": "list_pdfs",
+            "confidence": "high",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "note",
+          "message": {
+            "text": "[pdf] Malformed JSON did not produce a -32700 parse error: No parse-error response was observed, although the server stayed alive."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "e0e570fe4c31d9ad"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pdf",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "pdf",
+            "probe": "E3",
+            "code": "missing-parse-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "note",
+          "message": {
+            "text": "[playwright] Malformed JSON did not produce a -32700 parse error: No parse-error response was observed, although the server stayed alive."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "d93b8330aa1c7265"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "playwright",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "playwright",
+            "probe": "E3",
+            "code": "missing-parse-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-S2",
+          "level": "note",
+          "message": {
+            "text": "[playwright/browser_console_messages] Server output contains host-specific detail: Detected home-path."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "9665b3527c9accce"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "playwright/browser_console_messages",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "playwright",
+            "probe": "S2",
+            "code": "home-path-in-output",
+            "tool": "browser_console_messages",
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-S2",
+          "level": "note",
+          "message": {
+            "text": "[playwright/browser_find] Server output contains host-specific detail: Detected home-path."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "25cc354efc34c238"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "playwright/browser_find",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "playwright",
+            "probe": "S2",
+            "code": "home-path-in-output",
+            "tool": "browser_find",
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-T3",
+          "level": "note",
+          "message": {
+            "text": "[playwright/browser_wait_for] Cancelled request completed anyway: browser_wait_for returned a result after cancellation. This is allowed as best-effort, but unusual."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "c688341ec19fad44"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "playwright/browser_wait_for",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "playwright",
+            "probe": "T3",
+            "code": "cancel-returned-success",
+            "tool": "browser_wait_for",
+            "confidence": "low",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "note",
+          "message": {
+            "text": "[puppeteer] Malformed JSON did not produce a -32700 parse error: No parse-error response was observed, although the server stayed alive."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "be5111f9e650294d"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "puppeteer",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "puppeteer",
+            "probe": "E3",
+            "code": "missing-parse-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-S2",
+          "level": "note",
+          "message": {
+            "text": "[puppeteer/puppeteer_click] Server output contains host-specific detail: Detected home-path."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "58fce884da0d9334"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "puppeteer/puppeteer_click",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "puppeteer",
+            "probe": "S2",
+            "code": "home-path-in-output",
+            "tool": "puppeteer_click",
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-S2",
+          "level": "note",
+          "message": {
+            "text": "[puppeteer/puppeteer_navigate] Server output contains host-specific detail: Detected home-path."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "0ae4857d6d5456d9"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "puppeteer/puppeteer_navigate",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "puppeteer",
+            "probe": "S2",
+            "code": "home-path-in-output",
+            "tool": "puppeteer_navigate",
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "note",
+          "message": {
+            "text": "[sequential-thinking] Malformed JSON did not produce a -32700 parse error: No parse-error response was observed, although the server stayed alive."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "51f3be04b13bcd5a"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "sequential-thinking",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "sequential-thinking",
+            "probe": "E3",
+            "code": "missing-parse-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "note",
+          "message": {
+            "text": "[slack] Malformed JSON did not produce a -32700 parse error: No parse-error response was observed, although the server stayed alive."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "0290844b5a1ad914"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "slack",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "slack",
+            "probe": "E3",
+            "code": "missing-parse-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-S2",
+          "level": "note",
+          "message": {
+            "text": "[slack] Server output contains host-specific detail: Detected stack-trace."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "cee0c32bcbe5d2f9"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "slack",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "slack",
+            "probe": "S2",
+            "code": "stack-trace-in-output",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "note",
+          "message": {
+            "text": "[sqlite] Malformed JSON did not produce a -32700 parse error: No parse-error response was observed, although the server stayed alive."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "5db7d20735801321"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "sqlite",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "sqlite",
+            "probe": "E3",
+            "code": "missing-parse-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "low"
+          }
+        },
+        {
+          "ruleId": "MCP-PROBE-E3",
+          "level": "note",
+          "message": {
+            "text": "[time] Malformed JSON did not produce a -32700 parse error: No parse-error response was observed, although the server stayed alive."
+          },
+          "partialFingerprints": {
+            "mcpProbeFingerprint": "a058b8848c8f9fa5"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "time",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "server": "time",
+            "probe": "E3",
+            "code": "missing-parse-error",
+            "tool": null,
+            "confidence": "medium",
+            "severity": "low"
+          }
+        }
+      ]
+    }
+  ]
+}

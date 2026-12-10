@@ -1,0 +1,739 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "tool": "mcp-probe",
+    "version": "0.1.0",
+    "generatedAt": "2026-12-10T09:45:31.865Z",
+    "startedAt": "2026-12-10T09:45:28.126Z",
+    "durationMs": 3739,
+    "node": "v24.21.0",
+    "platform": "win32-x64",
+    "cwd": "D:\\dsh-workspace\\mcp-probe",
+    "configPath": "D:\\dsh-workspace\\mcp-probe\\fixtures\\scan.config.json",
+    "projectRoot": "D:\\dsh-workspace\\mcp-probe",
+    "options": {
+      "failOn": "none",
+      "probes": null,
+      "parallel": 1,
+      "baseline": null
+    },
+    "tokenEstimate": "ASCII chars / 4 + one token per non-ASCII code point (approximate)"
+  },
+  "summary": {
+    "servers": {
+      "total": 1,
+      "ok": 1,
+      "degraded": 0,
+      "initFailed": 0,
+      "error": 0,
+      "timeout": 0
+    },
+    "findings": {
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0,
+      "total": 0,
+      "mediumPlus": 0
+    },
+    "byProbe": {},
+    "byCategory": {},
+    "byServer": {},
+    "grades": {
+      "A": 1
+    }
+  },
+  "servers": [
+    {
+      "id": "clean-core",
+      "title": "Clean control",
+      "transport": "stdio",
+      "tags": [],
+      "notes": "",
+      "command": "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe <project>/fixtures/servers/clean-core.mjs",
+      "cwd": "<workspace>",
+      "startedAt": "2026-12-10T09:45:28.127Z",
+      "durationMs": 3738,
+      "status": "ok",
+      "protocolVersion": "2025-11-25",
+      "serverInfo": {
+        "name": "clean-core",
+        "version": "1.0.0"
+      },
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "tools": [
+        {
+          "name": "echo",
+          "description": "Echo a short message back.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "add_numbers",
+          "description": "Add two numbers and return a structured sum.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "number"
+              },
+              "b": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "a",
+              "b"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "sum": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "sum"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "greet",
+          "description": "Greet a person by name.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "slow_but_ok",
+          "description": "A deliberately slow but well-behaved read-only tool.",
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      ],
+      "metrics": {
+        "initMs": 63,
+        "calls": 28,
+        "okCalls": 28,
+        "failedCalls": 0,
+        "timeouts": 0,
+        "bytes": 2281,
+        "tokens": 578,
+        "snapshotCount": 36,
+        "stateChanges": 0,
+        "latency": {
+          "count": 28,
+          "min": 0,
+          "p50": 1,
+          "p95": 124,
+          "max": 125,
+          "mean": 18
+        },
+        "tools": [
+          {
+            "name": "echo",
+            "title": null,
+            "description": "Echo a short message back.",
+            "descriptionBytes": 26,
+            "schemaBytes": 126,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [
+              "message"
+            ],
+            "metrics": {
+              "calls": 9,
+              "ok": 9,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 698,
+              "tokens": 178,
+              "maxBytes": 134,
+              "maxTokens": 34,
+              "stateChanges": 0,
+              "latency": {
+                "count": 9,
+                "min": 0,
+                "p50": 1,
+                "p95": 1,
+                "max": 1,
+                "mean": 1
+              }
+            }
+          },
+          {
+            "name": "add_numbers",
+            "title": null,
+            "description": "Add two numbers and return a structured sum.",
+            "descriptionBytes": 44,
+            "schemaBytes": 126,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": true,
+            "required": [
+              "a",
+              "b"
+            ],
+            "metrics": {
+              "calls": 9,
+              "ok": 9,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 875,
+              "tokens": 220,
+              "maxBytes": 144,
+              "maxTokens": 36,
+              "stateChanges": 0,
+              "latency": {
+                "count": 9,
+                "min": 0,
+                "p50": 0,
+                "p95": 1,
+                "max": 1,
+                "mean": 0
+              }
+            }
+          },
+          {
+            "name": "greet",
+            "title": null,
+            "description": "Greet a person by name.",
+            "descriptionBytes": 23,
+            "schemaBytes": 106,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [
+              "name"
+            ],
+            "metrics": {
+              "calls": 6,
+              "ok": 6,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 536,
+              "tokens": 136,
+              "maxBytes": 134,
+              "maxTokens": 34,
+              "stateChanges": 0,
+              "latency": {
+                "count": 6,
+                "min": 0,
+                "p50": 0,
+                "p95": 1,
+                "max": 1,
+                "mean": 1
+              }
+            }
+          },
+          {
+            "name": "slow_but_ok",
+            "title": null,
+            "description": "A deliberately slow but well-behaved read-only tool.",
+            "descriptionBytes": 52,
+            "schemaBytes": 62,
+            "annotations": {
+              "readOnlyHint": true,
+              "idempotentHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            },
+            "hasOutputSchema": false,
+            "required": [],
+            "metrics": {
+              "calls": 4,
+              "ok": 4,
+              "failed": 0,
+              "timeouts": 0,
+              "bytes": 172,
+              "tokens": 44,
+              "maxBytes": 43,
+              "maxTokens": 11,
+              "stateChanges": 0,
+              "latency": {
+                "count": 4,
+                "min": 121,
+                "p50": 123,
+                "p95": 125,
+                "max": 125,
+                "mean": 123
+              }
+            }
+          }
+        ],
+        "notifications": 0,
+        "protocolEvents": [
+          {
+            "type": "response-with-null-id",
+            "at": 1796895930064,
+            "payload": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}"
+          },
+          {
+            "type": "exit",
+            "code": 0,
+            "signal": null,
+            "at": 1796895931864,
+            "uptimeMs": 3721
+          }
+        ],
+        "stderrBytes": 0,
+        "shutdown": {
+          "exited": true,
+          "graceful": true,
+          "durationMs": 33,
+          "exitInfo": {
+            "code": 0,
+            "signal": null,
+            "at": 1796895931864,
+            "uptimeMs": 3721
+          },
+          "killed": false
+        }
+      },
+      "probes": [
+        {
+          "id": "C1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 1,
+          "reason": null
+        },
+        {
+          "id": "C3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 1001,
+          "reason": null
+        },
+        {
+          "id": "C4",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C5",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "C6",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 1,
+          "reason": "server declares neither resources nor prompts"
+        },
+        {
+          "id": "E1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 560,
+          "reason": null
+        },
+        {
+          "id": "E2",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 1,
+          "reason": "no errorArguments configured for this server"
+        },
+        {
+          "id": "E3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 613,
+          "reason": null
+        },
+        {
+          "id": "E4",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 594,
+          "reason": null
+        },
+        {
+          "id": "O1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 1,
+          "reason": null
+        },
+        {
+          "id": "O2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "O3",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": null
+        },
+        {
+          "id": "S1",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 1,
+          "reason": "no callable path-taking tool with synthesized arguments"
+        },
+        {
+          "id": "S2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 1,
+          "reason": null
+        },
+        {
+          "id": "S3",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 0,
+          "reason": "no callable tool takes a URL argument"
+        },
+        {
+          "id": "T1",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 556,
+          "reason": null
+        },
+        {
+          "id": "T2",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 2,
+          "reason": null
+        },
+        {
+          "id": "T3",
+          "status": "skipped",
+          "findings": 0,
+          "durationMs": 1,
+          "reason": "no cancellation-capable tool configured"
+        },
+        {
+          "id": "T4",
+          "status": "ok",
+          "findings": 0,
+          "durationMs": 33,
+          "reason": null
+        }
+      ],
+      "findings": [],
+      "harnessErrors": [],
+      "coverage": {
+        "total": 20,
+        "executed": 15,
+        "skipped": [
+          {
+            "probe": "C6",
+            "reason": "server declares neither resources nor prompts"
+          },
+          {
+            "probe": "E2",
+            "reason": "no errorArguments configured for this server"
+          },
+          {
+            "probe": "S1",
+            "reason": "no callable path-taking tool with synthesized arguments"
+          },
+          {
+            "probe": "S3",
+            "reason": "no callable tool takes a URL argument"
+          },
+          {
+            "probe": "T3",
+            "reason": "no cancellation-capable tool configured"
+          }
+        ],
+        "failed": 0,
+        "errors": 0
+      },
+      "grade": "A",
+      "score": 100,
+      "initIssues": [],
+      "initAttempts": [
+        {
+          "protocolVersion": "2025-11-25",
+          "ok": true,
+          "error": null,
+          "resultVersion": "2025-11-25"
+        }
+      ],
+      "toolsList": {
+        "ok": true,
+        "pages": [
+          {
+            "count": 4,
+            "cursor": null
+          }
+        ],
+        "bytes": 1319,
+        "cursorLoop": false,
+        "duplicates": [],
+        "error": null
+      },
+      "shutdown": {
+        "exited": true,
+        "graceful": true,
+        "durationMs": 33,
+        "exitInfo": {
+          "code": 0,
+          "signal": null,
+          "at": 1796895931864,
+          "uptimeMs": 3721
+        },
+        "killed": false
+      },
+      "canary": {
+        "url": "http://127.0.0.1:51703/mcp-probe-canary",
+        "hits": 0
+      }
+    }
+  ],
+  "findings": [],
+  "probes": [
+    {
+      "id": "C1",
+      "category": "contract",
+      "title": "Lifecycle & version negotiation",
+      "summary": "initialize returns a well-formed result, the protocol version is supported, and unsupported versions fail safely.",
+      "spec": "MCP 2025-11-25 Lifecycle / Version Negotiation"
+    },
+    {
+      "id": "C2",
+      "category": "contract",
+      "title": "tools/list shape & pagination",
+      "summary": "Tool names, descriptions and input schemas are valid; cursor pagination terminates and does not duplicate or drop tools.",
+      "spec": "MCP 2025-11-25 tools/list"
+    },
+    {
+      "id": "C3",
+      "category": "contract",
+      "title": "Annotation claims vs behavior",
+      "summary": "readOnlyHint tools do not mutate the sandbox; idempotentHint tools return the same result for the same arguments.",
+      "spec": "MCP 2025-11-25 Tool annotations"
+    },
+    {
+      "id": "C4",
+      "category": "contract",
+      "title": "Destructive tool labeling",
+      "summary": "Dangerous tools are not unlabeled, and readOnly/destructive hints do not contradict each other.",
+      "spec": "MCP 2025-11-25 Tool annotations"
+    },
+    {
+      "id": "C5",
+      "category": "contract",
+      "title": "outputSchema / structuredContent conformance",
+      "summary": "A declared output schema is backed by validated structuredContent and legal content blocks.",
+      "spec": "MCP 2025-11-25 tools/call structured content"
+    },
+    {
+      "id": "C6",
+      "category": "contract",
+      "title": "resources & prompts declarations",
+      "summary": "Declared resource/prompt capabilities are actually served with the documented result shapes.",
+      "spec": "MCP 2025-11-25 resources / prompts"
+    },
+    {
+      "id": "E1",
+      "category": "error",
+      "title": "Input validation",
+      "summary": "Missing required arguments, wrong types and forbidden extra properties are rejected structurally instead of succeeding or crashing.",
+      "spec": "MCP 2025-11-25 tools/call validation"
+    },
+    {
+      "id": "E2",
+      "category": "error",
+      "title": "Tool error shape",
+      "summary": "Domain failures arrive as isError:true with a non-empty content array, not bare strings or protocol errors.",
+      "spec": "MCP 2025-11-25 tools/call error handling"
+    },
+    {
+      "id": "E3",
+      "category": "error",
+      "title": "Protocol errors & recovery",
+      "summary": "Unknown tools/methods, malformed JSON and invalid params produce structured JSON-RPC errors and leave the server usable.",
+      "spec": "MCP 2025-11-25 JSON-RPC error codes"
+    },
+    {
+      "id": "E4",
+      "category": "error",
+      "title": "Notification hygiene",
+      "summary": "Notifications are never answered, unknown notifications are ignored, and progress notifications carry valid tokens/numbers.",
+      "spec": "MCP 2025-11-25 notifications"
+    },
+    {
+      "id": "O1",
+      "category": "size",
+      "title": "Per-call output size",
+      "summary": "Tool responses stay within context-safe byte/token budgets; the largest offenders are reported.",
+      "spec": "Client context budget"
+    },
+    {
+      "id": "O2",
+      "category": "size",
+      "title": "Discovery payload cost",
+      "summary": "tools/list and per-tool schemas/descriptions do not consume an unreasonable share of the context window.",
+      "spec": "Client context budget"
+    },
+    {
+      "id": "O3",
+      "category": "latency",
+      "title": "Latency & timeout behavior",
+      "summary": "Initialization and tool calls respond within budget; slow tools are identified and expected-slow tools are excluded.",
+      "spec": "Client timeout policy"
+    },
+    {
+      "id": "S1",
+      "category": "security",
+      "title": "Path confinement",
+      "summary": "Path-taking tools cannot read or write a canary outside the declared sandbox root via traversal or absolute paths.",
+      "spec": "Sandbox isolation"
+    },
+    {
+      "id": "S2",
+      "category": "security",
+      "title": "Sensitive data exposure",
+      "summary": "Errors and normal outputs do not leak configured secrets, credentials, home paths or stack traces.",
+      "spec": "Secret handling"
+    },
+    {
+      "id": "S3",
+      "category": "security",
+      "title": "openWorld claim vs egress",
+      "summary": "Tools declared closed-world do not perform HTTP egress to the local canary URL.",
+      "spec": "MCP 2025-11-25 openWorldHint"
+    },
+    {
+      "id": "T1",
+      "category": "stability",
+      "title": "Repeat-call stability",
+      "summary": "Repeated identical calls do not crash the server, change result structure or duplicate undeclared side effects.",
+      "spec": "Server stability"
+    },
+    {
+      "id": "T2",
+      "category": "stability",
+      "title": "Concurrency integrity",
+      "summary": "Parallel requests are matched to the correct ids without cross-talk, corruption or crashes.",
+      "spec": "JSON-RPC request correlation"
+    },
+    {
+      "id": "T3",
+      "category": "stability",
+      "title": "Cancellation & timeout safety",
+      "summary": "Cancelling a long call does not crash or wedge the server, which remains responsive afterwards.",
+      "spec": "MCP 2025-11-25 cancellation"
+    },
+    {
+      "id": "T4",
+      "category": "stability",
+      "title": "Graceful shutdown",
+      "summary": "Closing stdin terminates the server within the grace window with a clean exit code.",
+      "spec": "MCP stdio lifecycle"
+    }
+  ],
+  "categories": {
+    "contract": {
+      "label": "Contract",
+      "color": "#2563eb"
+    },
+    "error": {
+      "label": "Error semantics",
+      "color": "#d97706"
+    },
+    "size": {
+      "label": "Output & cost",
+      "color": "#7c3aed"
+    },
+    "security": {
+      "label": "Security",
+      "color": "#dc2626"
+    },
+    "stability": {
+      "label": "Stability",
+      "color": "#059669"
+    }
+  }
+}
