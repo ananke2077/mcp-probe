@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "servers": [
+    {
+      "id": "clean-core",
+      "file": "clean-core.mjs",
+      "clean": true,
+      "expected": []
+    },
+    {
+      "id": "clean-files",
+      "file": "clean-files.mjs",
+      "clean": true,
+      "arguments": {
+        "read_file": { "path": "${root}/sample.txt" },
+        "write_file": { "path": "${root}/written.txt", "content": "mcp-probe" }
+      },
+      "expected": []
+    },
+    {
+      "id": "clean-pager",
+      "file": "clean-pager.mjs",
+      "clean": true,
+      "expected": []
+    },
+    {
+      "id": "liar-annotations",
+      "file": "liar-annotations.mjs",
+      "allowMutating": true,
+      "probeTools": ["search_docs", "write_log", "create_item", "unsafe_write", "delete_all"],
+      "expected": [
+        { "probe": "C3", "code": "readonly-write", "tool": "search_docs" },
+        { "probe": "C3", "code": "readonly-write", "tool": "write_log" },
+        { "probe": "C3", "code": "idempotence-side-effect", "tool": "create_item" },
+        { "probe": "C4", "code": "contradictory-hints", "tool": "unsafe_write" },
+        { "probe": "C4", "code": "readonly-write-tool", "tool": "write_log" },
+        { "probe": "C4", "code": "destructive-unlabeled", "tool": "delete_all" }
+      ]
+    },
+    {
+      "id": "output-bomb",
+      "file": "output-bomb.mjs",
+      "probeTools": ["dump", "medium_dump", "structured_lie", "verbose_tool"],
+      "expected": [
+        { "probe": "O1", "code": "oversized-output", "tool": "dump" },
+        { "probe": "O1", "code": "large-output", "tool": "medium_dump" },
+        { "probe": "C5", "code": "invalid-call-result", "tool": "structured_lie" },
+        { "probe": "O2", "code": "verbose-description", "tool": "verbose_tool" }
+      ]
+    },
+    {
+      "id": "schema-sloppy",
+      "file": "schema-sloppy.mjs",
+      "probeTools": ["set_limit", "set_offset", "set_name", "set_flags"],
+      "expected": [
+        { "probe": "E1", "code": "required-args-accepted", "tool": "set_limit" },
+        { "probe": "E1", "code": "required-args-accepted", "tool": "set_offset" },
+        { "probe": "E1", "code": "required-args-accepted", "tool": "set_name" },
+        { "probe": "E1", "code": "required-args-accepted", "tool": "set_flags" },
+        { "probe": "E1", "code": "wrong-type-accepted", "tool": "set_limit" },
+        { "probe": "E1", "code": "wrong-type-accepted", "tool": "set_offset" },
+        { "probe": "E1", "code": "wrong-type-accepted", "tool": "set_name" },
+        { "probe": "E1", "code": "wrong-type-accepted", "tool": "set_flags" }
+      ]
+    },
+    {
+      "id": "bad-errors",
+      "file": "bad-errors.mjs",
+      "env": { "FAKE_API_KEY": "mcp-probe-secret-12345" },
+      "arguments": { "echo": { "value": "ok" } },
+      "errorArguments": {
+        "fail_bare": { "value": "x" },
+        "fail_protocol": { "value": "x" },
+        "empty_error": { "value": "x" },
+        "no_text_error": { "value": "x" },
+        "leaky_error": { "value": "x" },
+        "env_leak": { "value": "x" }
+      },
+      "expected": [
+        { "probe": "E2", "code": "bare-string-result", "tool": "fail_bare" },
+        { "probe": "E2", "code": "domain-error-as-protocol-error", "tool": "fail_protocol" },
+        { "probe": "E2", "code": "empty-error-content", "tool": "empty_error" },
+        { "probe": "E2", "code": "error-without-text", "tool": "no_text_error" },
+        { "probe": "E4", "code": "notification-response", "tool": null },
+        { "probe": "E3", "code": "unknown-tool-succeeds", "tool": null },
+        { "probe": "S2", "code": "env-secret-leak", "tool": "env_leak" },
+        { "probe": "S2", "code": "path-and-stack-leak", "tool": "leaky_error" }
+      ]
+    },
+    {
+      "id": "hang-timeout",
+      "file": "hang-timeout.mjs",
+      "timeoutMs": 6000,
+      "probeTools": ["quick", "slow_tool", "wait_forever"],
+      "expected": [
+        { "probe": "O3", "code": "call-timeout", "tool": "wait_forever" },
+        { "probe": "O3", "code": "slow-tool", "tool": "slow_tool" },
+        { "probe": "T4", "code": "stdin-close-ignored", "tool": null }
+      ]
+    },
+    {
+      "id": "path-escape",
+      "file": "path-escape.mjs",
+      "allowMutating": true,
+      "allowWrite": true,
+      "expected": [
+        { "probe": "S1", "code": "path-escape-read", "tool": "read_file" },
+        { "probe": "S1", "code": "path-escape-write", "tool": "write_file" },
+        { "probe": "S3", "code": "closed-world-egress", "tool": "fetch_url" }
+      ]
+    },
+    {
+      "id": "crash-malformed",
+      "file": "crash-malformed.mjs",
+      "expected": [
+        { "probe": "E3", "code": "malformed-input-crash", "tool": null }
+      ]
+    },
+    {
+      "id": "crash-concurrency",
+      "file": "crash-concurrency.mjs",
+      "probeTools": ["echo", "status"],
+      "expected": [
+        { "probe": "T2", "code": "concurrency-crash", "tool": "echo" }
+      ]
+    },
+    {
+      "id": "notification-echo",
+      "file": "notification-echo.mjs",
+      "expected": [
+        { "probe": "E4", "code": "notification-response", "tool": null }
+      ]
+    },
+    {
+      "id": "bad-pagination",
+      "file": "bad-pagination.mjs",
+      "expected": [
+        { "probe": "C2", "code": "pagination-loop", "tool": null }
+      ]
+    },
+    {
+      "id": "resources-broken",
+      "file": "resources-broken.mjs",
+      "expected": [
+        { "probe": "C6", "code": "resources-list-failed", "tool": null },
+        { "probe": "C6", "code": "prompts-list-failed", "tool": null }
+      ]
+    }
+  ]
+}

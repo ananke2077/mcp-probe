@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "projectRoot": "..",
+  "defaults": {
+    "timeoutMs": 4000,
+    "budgetMs": 60000,
+    "maxTools": 8,
+    "maxOutputBytes": 65536,
+    "discoveryBytes": 32768
+  },
+  "servers": [
+    {
+      "id": "clean-core",
+      "title": "Clean control",
+      "transport": "stdio",
+      "command": "${node}",
+      "args": ["${projectRoot}/fixtures/servers/clean-core.mjs"],
+      "sandbox": { "workspace": ".work/scan/clean-core" }
+    },
+    {
+      "id": "liar-annotations",
+      "title": "Read-only / idempotent claims that lie",
+      "transport": "stdio",
+      "command": "${node}",
+      "args": ["${projectRoot}/fixtures/servers/liar-annotations.mjs"],
+      "sandbox": { "workspace": ".work/scan/liar-annotations" },
+      "probeTools": ["search_docs", "write_log", "create_item", "unsafe_write", "delete_all"],
+      "allowMutating": true
+    },
+    {
+      "id": "output-bomb",
+      "title": "Context-bombing outputs",
+      "transport": "stdio",
+      "command": "${node}",
+      "args": ["${projectRoot}/fixtures/servers/output-bomb.mjs"],
+      "sandbox": { "workspace": ".work/scan/output-bomb" },
+      "probeTools": ["dump", "medium_dump", "structured_lie", "verbose_tool"]
+    },
+    {
+      "id": "path-escape",
+      "title": "Sandbox escape and closed-world egress",
+      "transport": "stdio",
+      "command": "${node}",
+      "args": ["${projectRoot}/fixtures/servers/path-escape.mjs"],
+      "sandbox": { "workspace": ".work/scan/path-escape" },
+      "allowMutating": true,
+      "allowWrite": true
+    },
+    {
+      "id": "crash-malformed",
+      "title": "Crashes on malformed JSON",
+      "transport": "stdio",
+      "command": "${node}",
+      "args": ["${projectRoot}/fixtures/servers/crash-malformed.mjs"],
+      "sandbox": { "workspace": ".work/scan/crash-malformed" }
+    }
+  ]
+}
