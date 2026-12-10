@@ -39,5 +39,13 @@
     "cli",
     "security"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ananke2077/mcp-probe.git"
+  },
+  "homepage": "https://github.com/ananke2077/mcp-probe#readme",
+  "bugs": {
+    "url": "https://github.com/ananke2077/mcp-probe/issues"
+  },
   "license": "MIT"
 }

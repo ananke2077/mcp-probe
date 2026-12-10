@@ -8,3 +8,4 @@ servers/servers.local.json
 servers/servers.generated.json
 *.log
 .DS_Store
+.npmrc
