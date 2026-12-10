@@ -1,5 +1,3 @@
-# v0.1.0 — behavior-level contract testing for MCP servers
-
 First public release. Static linters read a server's source or its advertised schemas; `mcp-probe` starts the real server, performs the real handshake, makes real tool calls, and reports where the declared contract and the observed behavior disagree.
 
 ## Highlights
