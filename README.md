@@ -172,7 +172,7 @@ The corpus is deliberately separate from third-party servers: injected defects m
 
 - 13/13 initialized, 13/13 effective (at least one successful call)
 - **33 medium+ = 21 behavioral + 12 annotation risks** (8 high, 25 medium), 0 false positives after triage
-- max single-server duration 21 s; all 20 probes executed
+- max single-server duration 21 s; all 20 probes defined and every applicable probe executed
 - highlights: filesystem duplicates 220 KB into a 440 KB response, Slack accepts missing required arguments as success, unknown tools return success on Slack/SQLite, unlabeled mutating GitHub/PDF/SQLite tools, `convert_time` declaring an output schema without structured content
 
 ## Safety

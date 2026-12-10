@@ -194,21 +194,18 @@ export async function scanServer(server, config, options = {}, logger = console)
   } catch (error) {
     report.status = 'error';
     report.durationMs = Date.now() - startedAt;
+    report.findings = [];
+    report.grade = null;
+    report.score = null;
+    report.initError = report.initError || {
+      category: 'harness',
+      message: error.message,
+      attempts: [],
+      stderr: client?.transport?.stderr?.slice(0, 2000) || '',
+      exit: client?.exited || null,
+      at: new Date().toISOString(),
+    };
     report.harnessErrors.push({ probe: null, message: error.message, stack: String(error.stack || '').slice(0, 2000) });
-    if (report.findings.length === 0) {
-      report.findings = [makeFinding({
-        server,
-        probe: 'C1',
-        code: 'harness-error',
-        severity: 'info',
-        confidence: 'high',
-        title: 'The probe harness could not finish this server',
-        detail: error.message,
-        evidence: { stderr: client?.transport?.stderr?.slice(0, 1500) || '' },
-        remediation: 'Check the server command/args and re-run with --verbose.',
-        spec: 'mcp-probe harness',
-      })];
-    }
     return report;
   } finally {
     if (ctx && !ctx.shutdownDone) {
