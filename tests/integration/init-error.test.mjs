@@ -50,7 +50,7 @@ test('init errors do not fail the gate; --strict-init exits 2', async () => {
       sandbox: { workspace: path.join(ROOT, '.work', 'scan', 'init-error-cli') },
     }],
   });
-  const outDir = path.join(ROOT, 'reports', 'test-init-error');
+  const outDir = path.join(WORK, 'test-init-error-report');
   const relaxed = await runScan({ config: configPath, out: outDir, format: 'json', 'fail-on': 'high', quiet: true });
   assert.equal(relaxed.exitCode, 0);
   assert.equal(relaxed.payload.findings.length, 0);
