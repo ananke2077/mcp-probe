@@ -1,0 +1,115 @@
+name: mcp-probe
+description: Run behavior-level contract probes against MCP servers and enforce a baseline gate.
+author: mcp-probe contributors
+
+inputs:
+  config:
+    description: Path to the server configuration JSON.
+    required: true
+    default: .mcp-probe/servers.json
+  baseline:
+    description: Optional previous report/baseline to diff against.
+    required: false
+    default: ''
+  fail-on:
+    description: high|medium|low|none. New findings at or above this severity fail the job.
+    required: false
+    default: high
+  output-dir:
+    description: Directory for report.json, report.html, report.sarif and summary.md.
+    required: false
+    default: mcp-probe-report
+  format:
+    description: Comma-separated formats (json,html,sarif).
+    required: false
+    default: json,html,sarif
+  node-version:
+    description: Node.js version used to run mcp-probe.
+    required: false
+    default: '24'
+  install-command:
+    description: Optional shell command to install the servers under test (runs before the scan).
+    required: false
+    default: ''
+  sarif:
+    description: Upload report.sarif to code scanning when supported.
+    required: false
+    default: 'true'
+  comment:
+    description: Post the summary as a PR comment.
+    required: false
+    default: 'false'
+
+outputs:
+  report-json:
+    description: Path to report.json
+    value: ${{ inputs.output-dir }}/report.json
+  report-html:
+    description: Path to report.html
+    value: ${{ inputs.output-dir }}/report.html
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Install servers under test
+      if: ${{ inputs.install-command != '' }}
+      shell: bash
+      run: |
+        set -euo pipefail
+        bash -lc "${{ inputs.install-command }}"
+
+    - name: Run mcp-probe
+      id: probe
+      shell: bash
+      run: |
+        set -euo pipefail
+        args=(scan --config "${{ inputs.config }}" --out "${{ inputs.output-dir }}" --format "${{ inputs.format }}" --fail-on "${{ inputs.fail-on }}")
+        if [ -n "${{ inputs.baseline }}" ]; then
+          args+=(--baseline "${{ inputs.baseline }}")
+        fi
+        node "$GITHUB_ACTION_PATH/bin/mcp-probe.mjs" "${args[@]}"
+
+    - name: Publish job summary
+      if: always()
+      shell: bash
+      run: |
+        if [ -f "${{ inputs.output-dir }}/summary.md" ]; then
+          cat "${{ inputs.output-dir }}/summary.md" >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+    - name: Upload report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: mcp-probe-report
+        path: ${{ inputs.output-dir }}
+        if-no-files-found: warn
+
+    - name: Upload SARIF
+      if: always() && inputs.sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.output-dir }}/report.sarif
+      continue-on-error: true
+
+    - name: Comment on pull request
+      if: always() && inputs.comment == 'true' && github.event_name == 'pull_request'
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const fs = require('fs');
+          const summaryPath = '${{ inputs.output-dir }}/summary.md';
+          const body = fs.existsSync(summaryPath)
+            ? fs.readFileSync(summaryPath, 'utf8').slice(0, 60000)
+            : 'mcp-probe did not produce a summary.';
+          await github.rest.issues.createComment({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            issue_number: context.payload.pull_request.number,
+            body,
+          });

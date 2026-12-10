@@ -1,0 +1,84 @@
+name: mcp-probe
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: write
+
+jobs:
+  selftest:
+    name: selftest (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Unit and integration tests
+        run: node scripts/run-tests.mjs tests/unit tests/integration
+      - name: Labeled-corpus benchmark
+        run: node bin/mcp-probe.mjs bench
+      - name: Upload bench results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-${{ matrix.os }}
+          path: |
+            bench/results
+            bench/.tmp/report
+          if-no-files-found: warn
+
+  dogfood:
+    name: dogfood the fixtures
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run mcp-probe action against the labeled fixtures
+        uses: ./
+        with:
+          config: fixtures/scan.config.json
+          output-dir: reports/ci
+          fail-on: none
+          comment: 'true'
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: example-report
+          path: reports/ci
+          if-no-files-found: warn
+
+  real-servers:
+    name: real MCP servers (optional)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - name: Install official servers
+        working-directory: servers
+        run: pnpm install --ignore-scripts
+      - name: Scan the official server matrix
+        run: node bin/mcp-probe.mjs scan --config servers/servers.example.json --out reports/real --format json,html,sarif --fail-on none
+      - name: Upload real-server report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-server-report
+          path: reports/real
+          if-no-files-found: warn
