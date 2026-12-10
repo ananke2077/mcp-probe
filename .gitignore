@@ -1,0 +1,10 @@
+node_modules/
+.work/
+bench/.tmp/
+servers/node_modules/
+servers/.venv/
+servers/.venv-legacy/
+servers/servers.local.json
+servers/servers.generated.json
+*.log
+.DS_Store
