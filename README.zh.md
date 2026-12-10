@@ -52,7 +52,8 @@ GitHub Action 见根目录 `action.yml` 与 [CI.md](CI.md)。
 ## 开发
 
 ```bash
-node --test tests/
+node scripts/run-tests.mjs tests/unit tests/integration
+node scripts/run-tests.mjs tests/unit
 node bin/mcp-probe.mjs bench
 node bin/mcp-probe.mjs list-probes
 ```

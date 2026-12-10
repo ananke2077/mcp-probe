@@ -186,7 +186,8 @@ The corpus is deliberately separate from third-party servers: injected defects m
 ## Development
 
 ```bash
-node --test tests/       # unit + integration tests
+node scripts/run-tests.mjs tests/unit tests/integration   # 22 tests
+node scripts/run-tests.mjs tests/unit                    # unit only, for restricted sandboxes
 node bin/mcp-probe.mjs bench
 node bin/mcp-probe.mjs list-probes
 ```
