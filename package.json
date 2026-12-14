@@ -1,6 +1,6 @@
 {
   "name": "@ananke2077/mcp-probe",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Behavior-level contract testing for MCP servers: 20 runtime probes, evidence-backed HTML/JSON reports, baseline regression and a CI gate.",
   "type": "module",
   "bin": {
@@ -13,6 +13,9 @@
     "bin",
     "src",
     "fixtures",
+    "scripts",
+    "bench/results",
+    "tests",
     "README.md",
     "README.zh.md",
     "LICENSE",
@@ -25,7 +28,7 @@
     "test": "node scripts/run-tests.mjs tests/unit tests/integration",
     "test:unit": "node scripts/run-tests.mjs tests/unit",
     "test:integration": "node scripts/run-tests.mjs tests/integration",
-    "bench": "node bench/run-bench.mjs",
+    "bench": "node bin/mcp-probe.mjs bench",
     "scan": "node bin/mcp-probe.mjs scan",
     "doctor": "node bin/mcp-probe.mjs doctor"
   },

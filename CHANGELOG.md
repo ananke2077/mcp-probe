@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2
+
+- Supersedes the staged 0.1.1. Includes `scripts/`, `bench/results/` and `tests/` in the npm tarball so `npm test`, `npm run test:unit` and `npm run bench` work from an installed package.
+- Fix the `bench` npm script to call `node bin/mcp-probe.mjs bench`.
+- No runtime behavior or probe changes.
+
+## 0.1.1
+
+- Staged only; superseded by 0.1.2 (the first tarball still pointed `bench` at a missing file and included `bench/.tmp`).
+
 ## 0.1.0
 
 - 20 runtime probes across contract, error semantics, output cost, security and stability.
