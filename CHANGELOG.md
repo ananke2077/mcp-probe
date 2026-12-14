@@ -8,7 +8,7 @@
 
 ## 0.1.1
 
-- Staged only; superseded by 0.1.2 (the first tarball still pointed `bench` at a missing file and included `bench/.tmp`).
+- Published briefly; superseded by 0.1.2 and deprecated on npm (the first tarball still pointed `bench` at a missing file and included `bench/.tmp`).
 
 ## 0.1.0
 
